@@ -1,0 +1,20 @@
+{
+  "name": "Aprende Jugando con Abi",
+  "short_name": "Aprende con Abi",
+  "description": "Juego educativo para aprender letras, palabras y matemáticas jugando.",
+  "lang": "es",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#a8e6ff",
+  "theme_color": "#35b6ff",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

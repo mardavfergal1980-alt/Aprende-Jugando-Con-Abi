@@ -1,0 +1,1609 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#35b6ff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Aprende con Abi">
+<title>Aprende Jugando con Abi</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --ink:#26306b;--pink:#ff5d8f;--orange:#ff9f2e;--yellow:#ffd93d;--green:#3ecf6e;
+  --blue:#35b6ff;--violet:#8b6cff;--red:#ff6b6b;--card:#ffffff;
+  --shadow:0 6px 0 rgba(38,48,107,.18);
+}
+html,body{margin:0;padding:0}
+body{
+  font-family:ui-rounded,"Comic Sans MS","Chalkboard SE","Segoe UI Rounded",system-ui,sans-serif;
+  color:var(--ink);min-height:100vh;
+  background:
+    radial-gradient(circle at 12% 8%,#fff7ae 0 52px,transparent 54px),
+    radial-gradient(circle at 88% 14%,rgba(255,255,255,.85) 0 34px,transparent 36px),
+    radial-gradient(circle at 78% 30%,rgba(255,255,255,.6) 0 24px,transparent 26px),
+    linear-gradient(180deg,#6fd3ff 0%,#a8e6ff 34%,#d8f7d0 72%,#a9e98a 100%);
+  background-attachment:fixed;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+.wrap{max-width:760px;margin:0 auto;padding:14px 14px 34px}
+.topbar{display:flex;align-items:center;gap:10px;margin:4px 0 12px}
+.pill{background:#fff;border-radius:999px;padding:8px 16px;font-weight:800;font-size:20px;box-shadow:var(--shadow);display:flex;align-items:center;gap:6px}
+.pill .star{color:#ffb400;font-size:24px}
+.spacer{flex:1}
+.iconbtn{width:54px;height:54px;border:none;border-radius:18px;background:#fff;font-size:26px;cursor:pointer;box-shadow:var(--shadow)}
+.iconbtn:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(38,48,107,.18)}
+.hero{text-align:center;margin:6px 0 16px}
+.hero .mascot{font-size:76px;line-height:1;filter:drop-shadow(0 8px 0 rgba(38,48,107,.15));animation:bob 2.2s ease-in-out infinite;display:inline-block}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+.hero h1{font-size:clamp(30px,7vw,46px);margin:6px 0 2px;color:#fff;text-shadow:0 3px 0 #2b7fd4,0 6px 14px rgba(38,48,107,.35);letter-spacing:.5px}
+.hero p{margin:0;font-size:19px;font-weight:700;color:#174a7c}
+.bigbtn{display:block;width:100%;border:none;cursor:pointer;border-radius:26px;padding:20px 18px;margin:14px 0;
+  font-family:inherit;font-size:clamp(24px,6vw,32px);font-weight:900;color:#fff;text-align:center;
+  background:linear-gradient(180deg,#ff7ba9,#ff4d84);box-shadow:0 8px 0 #c22e5e,0 16px 24px rgba(38,48,107,.25)}
+.bigbtn:active{transform:translateY(5px);box-shadow:0 3px 0 #c22e5e}
+.bigbtn small{display:block;font-size:16px;font-weight:700;opacity:.95;margin-top:4px}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+@media(min-width:640px){.menu{grid-template-columns:1fr 1fr 1fr}}
+.tile{border:none;cursor:pointer;border-radius:24px;padding:18px 10px 14px;font-family:inherit;color:#fff;text-align:center;min-height:132px;box-shadow:0 7px 0 rgba(38,48,107,.22)}
+.tile:active{transform:translateY(4px);box-shadow:0 3px 0 rgba(38,48,107,.22)}
+.tile .ic{font-size:48px;line-height:1.1;display:block;filter:drop-shadow(0 4px 0 rgba(0,0,0,.15))}
+.tile .t{font-size:19px;font-weight:900;display:block;margin-top:6px;line-height:1.15}
+.tile .s{font-size:13.5px;font-weight:700;opacity:.95;display:block;margin-top:3px}
+.c-pink{background:linear-gradient(180deg,#ff8fb3,#ff5d8f)} .c-orange{background:linear-gradient(180deg,#ffb35c,#ff8a1e)}
+.c-green{background:linear-gradient(180deg,#63e08a,#2fbf5a)} .c-blue{background:linear-gradient(180deg,#5cc8ff,#1e9bf0)}
+.c-violet{background:linear-gradient(180deg,#a98bff,#7c5cff)} .c-red{background:linear-gradient(180deg,#ff8a8a,#f74f4f)}
+.c-teal{background:linear-gradient(180deg,#3fe0c5,#12b5a5)} .c-yellow{background:linear-gradient(180deg,#ffe066,#ffb400)}
+.screen{display:none}.screen.on{display:block}
+.ghead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.backbtn{border:none;background:#fff;border-radius:18px;min-width:56px;height:56px;font-size:26px;cursor:pointer;box-shadow:var(--shadow);font-family:inherit;font-weight:900;color:var(--ink)}
+.gtitle{font-size:clamp(24px,6vw,34px);font-weight:900;color:#fff;text-shadow:0 3px 0 rgba(38,48,107,.35);flex:1;line-height:1.1}
+.card{background:var(--card);border-radius:28px;padding:18px 16px;box-shadow:0 10px 0 rgba(38,48,107,.14),0 18px 30px rgba(38,48,107,.18)}
+.instr{font-size:20px;font-weight:800;text-align:center;margin:2px 0 6px;line-height:1.3}
+.sub{text-align:center;font-size:16px;font-weight:700;color:#5a67a8;margin:0 0 10px}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+.btn{border:none;cursor:pointer;font-family:inherit;font-weight:900;border-radius:20px;padding:14px 20px;font-size:19px;color:#fff;min-height:56px;box-shadow:0 6px 0 rgba(38,48,107,.25)}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(38,48,107,.25)}
+.btn.green{background:linear-gradient(180deg,#63e08a,#2fbf5a)} .btn.blue{background:linear-gradient(180deg,#5cc8ff,#1e9bf0)}
+.btn.orange{background:linear-gradient(180deg,#ffb35c,#ff8a1e)} .btn.violet{background:linear-gradient(180deg,#a98bff,#7c5cff)}
+.btn.pink{background:linear-gradient(180deg,#ff8fb3,#ff5d8f)} .btn.grey{background:linear-gradient(180deg,#aeb8dd,#8492c4)}
+.btn:disabled{opacity:.45}
+.progress{display:flex;gap:8px;justify-content:center;margin:10px 0}
+.dot{width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.55);border:3px solid #fff}
+.dot.done{background:var(--yellow)} .dot.now{background:var(--pink);transform:scale(1.25)}
+/* tienda */
+.shelves{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:430px){.shelves{grid-template-columns:1fr 1fr;gap:10px}}
+.shelf{background:linear-gradient(180deg,#ffe3b3,#ffc978);border-radius:18px;padding:10px 8px 8px;box-shadow:inset 0 -8px 0 #e09a3e,0 5px 0 rgba(38,48,107,.15)}
+.shelf.done{background:linear-gradient(180deg,#c9f7d4,#8fe8a8);box-shadow:inset 0 -8px 0 #3fae62,0 5px 0 rgba(38,48,107,.15)}
+.slots{display:flex;gap:6px;justify-content:center}
+.slot{flex:1;aspect-ratio:.92;border-radius:14px;background:rgba(255,255,255,.55);border:3px dashed rgba(160,100,20,.35);
+  display:flex;align-items:center;justify-content:center;font-size:clamp(34px,10vw,52px);cursor:pointer;padding:0;font-family:inherit}
+.slot.full{border-style:solid;border-color:rgba(255,255,255,.9);background:#fff;box-shadow:0 4px 0 rgba(38,48,107,.15)}
+.slot.sel{outline:5px solid var(--pink);transform:scale(1.06)}
+.slot:disabled{cursor:default}
+/* palabra */
+.pic{font-size:96px;text-align:center;line-height:1.15;filter:drop-shadow(0 8px 0 rgba(38,48,107,.12))}
+.letters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.lbox{width:58px;height:68px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:900;
+  background:#eef2ff;color:var(--ink);box-shadow:inset 0 -6px 0 rgba(38,48,107,.12)}
+.lbox.blank{background:#fff3c4;color:#c98a00;border:4px dashed #ffb400}
+.lbox.filled{background:#d9f9e3;color:#177245;border:4px solid var(--green);animation:pop .35s}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+.tiles{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.ltile{width:62px;height:62px;border:none;border-radius:18px;font-family:inherit;font-size:32px;font-weight:900;color:#fff;cursor:pointer;box-shadow:0 6px 0 rgba(38,48,107,.28)}
+.ltile:active{transform:translateY(4px)}
+.ltile.used{opacity:.25;pointer-events:none}
+.shake{animation:shake .4s}@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.syl{font-size:24px;font-weight:900;text-align:center;color:#7c5cff;letter-spacing:1px}
+/* abecedario */
+.abc{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(min-width:640px){.abc{grid-template-columns:repeat(6,1fr)}}
+.abcbtn{border:none;cursor:pointer;border-radius:20px;padding:12px 4px 8px;font-family:inherit;color:#fff;box-shadow:0 6px 0 rgba(38,48,107,.25);min-height:92px}
+.abcbtn:active{transform:translateY(4px)}
+.abcbtn .L{font-size:36px;font-weight:900;display:block;line-height:1}
+.abcbtn .l{font-size:20px;font-weight:800;opacity:.95}
+.abcbtn .e{font-size:26px;display:block}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.chip{border:none;cursor:pointer;font-family:inherit;font-size:22px;font-weight:900;padding:12px 18px;border-radius:999px;background:#eef2ff;color:var(--ink);box-shadow:0 5px 0 rgba(38,48,107,.18);min-height:54px}
+.chip:active{transform:translateY(3px)}
+/* sopa */
+.soup{display:grid;gap:6px;justify-content:center;margin:12px auto;width:fit-content}
+.scell{width:52px;height:52px;border:none;border-radius:14px;background:#eef2ff;font-family:inherit;font-size:27px;font-weight:900;color:var(--ink);cursor:pointer;box-shadow:0 4px 0 rgba(38,48,107,.15);padding:0}
+@media(max-width:400px){.scell{width:46px;height:46px;font-size:24px}}
+.scell.pick{background:var(--yellow)} .scell.found{background:var(--green);color:#fff} .scell.hint{outline:5px solid var(--pink)}
+.wlist{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.witem{background:#eef2ff;border-radius:999px;padding:8px 16px;font-size:19px;font-weight:900}
+.witem.found{background:#d9f9e3;color:#177245;text-decoration:line-through}
+/* mate */
+.eq{font-size:clamp(40px,11vw,60px);font-weight:900;text-align:center;margin:10px 0;letter-spacing:2px}
+.opts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.opt{border:none;cursor:pointer;font-family:inherit;min-width:92px;padding:16px 10px;border-radius:22px;font-size:34px;font-weight:900;color:#fff;box-shadow:0 7px 0 rgba(38,48,107,.28)}
+.opt:active{transform:translateY(4px)} .opt.good{background:linear-gradient(180deg,#63e08a,#2fbf5a)!important}
+.opt.bad{opacity:.4}
+.count{font-size:34px;text-align:center;line-height:1.5;word-break:break-all;padding:6px}
+.count .gone{opacity:.25;filter:grayscale(1)}
+.helpbox{background:#fff8dd;border:3px dashed #ffb400;border-radius:20px;padding:14px;margin:12px 0;font-size:19px;font-weight:800;text-align:center;line-height:1.45}
+.tabla{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(min-width:640px){.tabla{grid-template-columns:repeat(5,1fr)}}
+/* bloques */
+.blocks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:420px;margin:12px auto}
+.bcell{aspect-ratio:1;border-radius:16px;background:#e6efff;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;color:#fff;box-shadow:inset 0 -6px 0 rgba(38,48,107,.15)}
+.bcell.empty{background:#eef2ff;box-shadow:none;border:3px dashed #c4cff2}
+.bcell.new{animation:pop .35s}
+.dropbtns{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:420px;margin:0 auto}
+.dropbtn{border:none;cursor:pointer;border-radius:16px;padding:12px 0;font-size:26px;background:#fff;box-shadow:0 5px 0 rgba(38,48,107,.2);font-family:inherit;min-height:56px}
+/* tornillos */
+.plankwrap{position:relative;max-width:380px;margin:14px auto;aspect-ratio:1;background:linear-gradient(180deg,#fff6ff,#ffe3f1);border-radius:26px;overflow:hidden;box-shadow:inset 0 0 0 5px #ffd1e3}
+.bigletter{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:170px;font-weight:900;color:var(--violet)}
+.bigletter small{font-size:30px;color:var(--ink)}
+.plank{position:absolute;left:0;right:0;height:26%;background:repeating-linear-gradient(90deg,#d99a55 0 46px,#c9853f 46px 50px);border-top:4px solid #a96a2c;border-bottom:4px solid #a96a2c;transition:transform .7s ease,opacity .7s;z-index:2}
+.plank.fall{transform:translateY(340px) rotate(14deg);opacity:0}
+.screw{position:absolute;width:56px;height:56px;border-radius:50%;border:4px solid #8d99b8;background:radial-gradient(circle at 35% 30%,#fff,#c7d0e8 60%,#93a3c4);font-size:30px;font-weight:900;color:#5a67a8;cursor:pointer;z-index:3;font-family:inherit;box-shadow:0 4px 0 rgba(38,48,107,.3);padding:0}
+.screw.out{animation:screwout .55s forwards;pointer-events:none}
+@keyframes screwout{to{transform:rotate(540deg) scale(1.6);opacity:0}}
+/* nave */
+.sky{position:relative;height:400px;border-radius:26px;overflow:hidden;background:linear-gradient(180deg,#1b2a6b,#3a5fd9 55%,#7cc7ff)}
+.sky .st{position:absolute;color:#fff;opacity:.9}
+.balloon{position:absolute;width:92px;height:92px;border:none;border-radius:50% 50% 50% 50%/55% 55% 45% 45%;font-family:inherit;font-size:32px;font-weight:900;color:#fff;cursor:pointer;box-shadow:inset -10px -12px 0 rgba(0,0,0,.14);transition:transform .15s;padding:0}
+.balloon:active{transform:scale(.92)}
+.balloon.pop{animation:pop .3s forwards}
+.ship{position:absolute;bottom:8px;font-size:64px;transform:translateX(-50%);transition:left .35s ease;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35));z-index:3}
+.beam{position:absolute;width:6px;background:linear-gradient(180deg,#fff,#ffd93d);border-radius:3px;z-index:2;box-shadow:0 0 14px #ffd93d}
+/* castillo */
+.castles{display:flex;gap:14px;justify-content:center;align-items:flex-end;margin:10px 0}
+.castle{flex:1;max-width:240px;border:none;cursor:pointer;font-family:inherit;border-radius:24px;padding:14px 8px;color:#fff;box-shadow:0 8px 0 rgba(38,48,107,.28)}
+.castle:active{transform:translateY(4px)}
+.castle .emo{font-size:72px;display:block;line-height:1.1}
+.castle .num{font-size:44px;font-weight:900;display:block}
+.castle .helpers{font-size:22px;letter-spacing:2px;min-height:30px;display:block}
+.castle.win{outline:6px solid var(--yellow)}
+/* cubito */
+.arena{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;max-width:430px;margin:12px auto;background:linear-gradient(180deg,#eaf6ff,#d9f2ff);padding:10px;border-radius:24px}
+.acell{aspect-ratio:1;border:none;border-radius:16px;background:rgba(255,255,255,.75);font-family:inherit;font-size:30px;font-weight:900;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.acell.cube{background:linear-gradient(180deg,#ffb35c,#ff7a1e);color:#fff;font-size:36px;box-shadow:0 6px 0 rgba(38,48,107,.3);animation:bob 1.6s ease-in-out infinite}
+.acell.letter{background:#fff3c4;box-shadow:inset 0 -5px 0 rgba(201,138,0,.35)}
+.acell.target{background:#ffd93d;outline:4px solid var(--pink)}
+.arrows{display:grid;grid-template-columns:64px 64px 64px;gap:8px;justify-content:center;margin-top:8px}
+.arrow{height:60px;border:none;border-radius:18px;background:#fff;font-size:28px;cursor:pointer;box-shadow:0 5px 0 rgba(38,48,107,.2);font-family:inherit}
+.arrow:active{transform:translateY(3px)}
+/* celebración */
+.cele{text-align:center;padding:10px 0}
+.cele .big{font-size:92px;animation:bob 1.4s ease-in-out infinite;display:inline-block}
+.cele h2{font-size:36px;margin:6px 0}
+.stars3{font-size:52px;letter-spacing:8px}
+.confetti{position:fixed;top:-20px;width:12px;height:18px;z-index:60;pointer-events:none;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.toast{opacity:0;pointer-events:none;position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%) translateY(90px);
+  background:var(--ink);color:#fff;font-weight:800;font-size:18px;padding:14px 22px;border-radius:999px;z-index:70;transition:transform .35s;max-width:92vw;text-align:center;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.footer-note{text-align:center;font-weight:700;color:#2c5f8a;margin-top:18px;font-size:15px}
+/* ludo educativo */
+.ludo{position:relative;max-width:520px;margin:10px auto;aspect-ratio:1;border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 8px 0 rgba(38,48,107,.18)}
+.home{position:absolute;width:40%;height:40%;display:flex;align-items:center;justify-content:center}
+.home .inner{background:#fff;border-radius:20px;width:72%;height:72%;display:grid;grid-template-columns:1fr 1fr;place-items:center;padding:8%}
+.home .dotc{width:70%;aspect-ratio:1;border-radius:50%;box-shadow:inset 0 -5px 0 rgba(0,0,0,.18)}
+.h-tl{top:0;left:0;background:#35b6ff}.h-tr{top:0;right:0;background:#ffb400}
+.h-bl{bottom:0;left:0;background:#ff5d5d}.h-br{bottom:0;right:0;background:#3ecf6e}
+.centerstar{position:absolute;left:40%;top:40%;width:20%;height:20%;display:flex;align-items:center;justify-content:center;font-size:44px;
+  background:conic-gradient(from 45deg,#ffb400 0 25%,#3ecf6e 0 50%,#ff5d5d 0 75%,#35b6ff 0)}
+.track{position:absolute;inset:0}
+.cell{position:absolute;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;color:#8a97c9;
+  background:#fff;border:2px solid #dbe4ff;border-radius:7px;transform:translate(-50%,-50%)}
+.cell.special{background:#fff3c4;color:#c98a00}
+.pawn{position:absolute;transform:translate(-50%,-78%);font-size:34px;z-index:5;filter:drop-shadow(0 4px 3px rgba(0,0,0,.35));transition:left .45s ease,top .45s ease;pointer-events:none}
+.pawn.cpu{font-size:28px}
+.dice{width:96px;height:96px;border:none;border-radius:24px;background:linear-gradient(180deg,#fff,#ffe9f3);cursor:pointer;
+  font-family:inherit;font-size:52px;font-weight:900;color:var(--pink);box-shadow:0 8px 0 #d98bb0,0 14px 22px rgba(38,48,107,.25)}
+.dice:active{transform:translateY(5px);box-shadow:0 3px 0 #d98bb0}
+.dice.rolling{animation:roll .5s}
+@keyframes roll{0%{transform:rotate(0)}30%{transform:rotate(18deg) scale(1.1)}60%{transform:rotate(-14deg)}100%{transform:rotate(0)}}
+.dots{display:grid;grid-template-columns:repeat(3,16px);gap:5px;justify-content:center}
+.dots i{width:16px;height:16px;border-radius:50%;background:transparent}
+.dots i.on{background:var(--pink)}
+/* tres en raya */
+.ttt{display:grid;grid-template-columns:repeat(3,96px);gap:10px;justify-content:center;margin:14px auto}
+@media(max-width:380px){.ttt{grid-template-columns:repeat(3,86px)}}
+.ttt button{height:96px;border:none;border-radius:22px;background:#eef2ff;font-family:inherit;font-size:52px;font-weight:900;cursor:pointer;box-shadow:0 6px 0 rgba(38,48,107,.18);padding:0}
+.ttt button.x{color:var(--pink);background:#ffe3ee}.ttt button.o{color:var(--blue);background:#dff3ff}
+.ttt button.win{background:#d9f9e3;outline:5px solid var(--green)}
+/* tubos de colores */
+.tubes{display:flex;gap:16px;justify-content:center;align-items:flex-end;margin:16px 0;flex-wrap:wrap}
+.tube{width:74px;height:196px;border:5px solid #b9c6ea;border-top:none;border-radius:0 0 30px 30px;background:rgba(220,238,255,.5);
+  display:flex;flex-direction:column-reverse;overflow:hidden;cursor:pointer;padding:0;position:relative}
+.tube.sel{outline:5px solid var(--pink);transform:translateY(-10px)}
+.tube .layer{height:44px;width:100%;box-shadow:inset 0 6px 0 rgba(255,255,255,.45)}
+.tube.done{border-color:var(--green)}
+/* fichas iguales */
+.tiles-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:430px;margin:14px auto}
+.tg{aspect-ratio:1;border:none;border-radius:20px;background:linear-gradient(180deg,#fff,#ffeef6);font-size:44px;cursor:pointer;
+  box-shadow:0 6px 0 rgba(38,48,107,.2),inset 0 0 0 3px #ffd1e3;font-family:inherit;padding:0}
+.tg.sel{outline:5px solid var(--pink);transform:scale(1.05)}
+.tg.gone{opacity:0;pointer-events:none;transform:scale(.5)}
+.tray{display:flex;gap:8px;justify-content:center;min-height:64px;background:#eef2ff;border-radius:18px;padding:8px;max-width:430px;margin:0 auto}
+.tray .tg{width:56px;height:56px;font-size:34px;aspect-ratio:auto}
+/* pasador */
+.pinwrap{position:relative;max-width:400px;margin:12px auto;height:420px;background:linear-gradient(180deg,#ffe9d6,#ffd9b8);border-radius:26px;overflow:hidden;box-shadow:inset 0 0 0 5px #f0b27a}
+.jar{position:absolute;left:50%;top:26px;transform:translateX(-50%);width:210px;height:190px;border:7px solid #7cc7ff;border-top:none;border-radius:0 0 90px 90px;background:rgba(255,255,255,.45)}
+.ball{position:absolute;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:#fff;box-shadow:inset -6px -8px 0 rgba(0,0,0,.16);transition:top .8s cubic-bezier(.3,1.4,.5,1)}
+.pinbar{position:absolute;left:8%;right:8%;height:20px;border-radius:10px;background:linear-gradient(180deg,#c7d0e8,#8492c4);cursor:pointer;border:none;box-shadow:0 4px 0 rgba(38,48,107,.3);font-family:inherit}
+.pinbar::after{content:"◀ sacame";position:absolute;right:-2px;top:-26px;font-size:14px;font-weight:900;color:#5a67a8}
+.pinbar.out{transform:translateX(115%);opacity:0;transition:all .6s}
+.bucket{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);font-size:76px;line-height:1}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="pill"><span class="star">★</span><span id="starCount">0</span></div>
+    <div class="spacer"></div>
+    <button class="iconbtn" id="voiceBtn" aria-label="Voz sí o no" title="Voz">🔊</button>
+    <button class="iconbtn" id="soundBtn" aria-label="Sonidos sí o no" title="Sonidos">🎵</button>
+  </div>
+
+  <!-- MENÚ -->
+  <section class="screen on" id="screen-home">
+    <div class="hero">
+      <span class="mascot">🦊</span>
+      <h1>¡A jugar y aprender!</h1>
+      <p>Jugá, ganá una llave y completá las palabras</p>
+    </div>
+    <button class="bigbtn" id="adventureBtn">▶ ¡EMPEZAR LA AVENTURA!<small>Un juego, después las letras que faltan y una cuenta</small></button>
+    <div class="menu" id="menu"></div>
+    <p class="footer-note">Tocá el parlante 🔊 para escuchar y repetí en voz alta.</p>
+  </section>
+
+  <!-- JUEGO -->
+  <section class="screen" id="screen-game">
+    <div class="ghead">
+      <button class="backbtn" id="backBtn" aria-label="Volver">←</button>
+      <div class="gtitle" id="gameTitle">Juego</div>
+      <button class="iconbtn" id="sayBtn" aria-label="Escuchar la consigna">🔊</button>
+    </div>
+    <div class="progress" id="progress" style="display:none"></div>
+    <div class="card" id="gameCard"></div>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ============ utilidades ============ */
+var $=function(id){return document.getElementById(id)};
+function rnd(n){return Math.floor(Math.random()*n)}
+function pick(a){return a[rnd(a.length)]}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=rnd(i+1),t=a[i];a[i]=a[j];a[j]=t}return a}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+var COLORS=["#ff5d8f","#ff9f2e","#3ecf6e","#35b6ff","#8b6cff","#ff6b6b","#12b5a5","#ffb400"];
+var stars=0, voiceOn=true, soundOn=true, lastSay="";
+function addStars(n){stars+=n;$("starCount").textContent=stars}
+var toastT=null;
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("show")},2600)}
+
+/* ============ voz ============ */
+function speak(text){
+  lastSay=text;
+  if(!voiceOn||!("speechSynthesis" in window))return;
+  try{
+    speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(text);
+    u.lang="es-ES";u.rate=0.82;u.pitch=1.12;
+    var vs=speechSynthesis.getVoices(),v=null;
+    for(var i=0;i<vs.length;i++){if(/^es/i.test(vs[i].lang)){v=vs[i];if(/es[-_](ES|MX|AR|PY)/i.test(vs[i].lang))break}}
+    if(v)u.voice=v;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+if("speechSynthesis" in window){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){speechSynthesis.getVoices()}}
+
+/* ============ sonidos ============ */
+var AC=null;
+function tone(f,t0,d,type){
+  if(!soundOn)return;
+  try{
+    if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();
+    if(AC.state==="suspended")AC.resume();
+    var o=AC.createOscillator(),g=AC.createGain(),now=AC.currentTime+t0;
+    o.type=type||"sine";o.frequency.value=f;
+    g.gain.setValueAtTime(0.0001,now);g.gain.exponentialRampToValueAtTime(0.22,now+0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001,now+d);
+    o.connect(g);g.connect(AC.destination);o.start(now);o.stop(now+d+0.05);
+  }catch(e){}
+}
+function sfx(name){
+  if(name==="pop"){tone(620,0,.12,"triangle");tone(930,.05,.12,"triangle")}
+  else if(name==="good"){tone(523,0,.16);tone(659,.11,.16);tone(784,.22,.24)}
+  else if(name==="win"){var n=[523,659,784,1047,784,1047];for(var i=0;i<n.length;i++)tone(n[i],i*.13,.22,"triangle")}
+  else if(name==="bad"){tone(300,0,.18,"sine");tone(240,.12,.22,"sine")}
+  else if(name==="click"){tone(800,0,.06,"triangle")}
+}
+function confetti(){
+  for(var i=0;i<46;i++){
+    var c=document.createElement("div");c.className="confetti";
+    c.style.left=(Math.random()*100)+"vw";c.style.background=pick(COLORS);
+    c.style.animationDuration=(1.6+Math.random()*1.6)+"s";c.style.animationDelay=(Math.random()*.5)+"s";
+    document.body.appendChild(c);
+    (function(el){setTimeout(function(){el.remove()},3800)})(c);
+  }
+}
+var PRAISE=["¡Muy bien!","¡Genial!","¡Eso es!","¡Bravo!","¡Qué capa sos!","¡Perfecto!"];
+function praise(){return pick(PRAISE)}
+
+/* ============ datos ============ */
+var WORDS=[
+ {w:"mamá",e:"👩",s:"ma-má",cat:"familia"},{w:"papá",e:"👨",s:"pa-pá",cat:"familia"},
+ {w:"bebé",e:"👶",s:"be-bé",cat:"familia"},{w:"tía",e:"💁‍♀️",s:"tí-a",cat:"familia"},
+ {w:"gato",e:"🐱",s:"ga-to",cat:"animales"},{w:"perro",e:"🐶",s:"pe-rro",cat:"animales"},
+ {w:"pato",e:"🦆",s:"pa-to",cat:"animales"},{w:"oso",e:"🐻",s:"o-so",cat:"animales"},
+ {w:"león",e:"🦁",s:"le-ón",cat:"animales"},{w:"vaca",e:"🐮",s:"va-ca",cat:"animales"},
+ {w:"pez",e:"🐠",s:"pez",cat:"animales"},{w:"rana",e:"🐸",s:"ra-na",cat:"animales"},
+ {w:"mono",e:"🐵",s:"mo-no",cat:"animales"},{w:"pájaro",e:"🐦",s:"pá-ja-ro",cat:"animales"},
+ {w:"lápiz",e:"✏️",s:"lá-piz",cat:"escuela"},{w:"libro",e:"📚",s:"li-bro",cat:"escuela"},
+ {w:"mesa",e:"🪑",s:"me-sa",cat:"escuela"},{w:"mochila",e:"🎒",s:"mo-chi-la",cat:"escuela"},
+ {w:"pelota",e:"⚽",s:"pe-lo-ta",cat:"escuela"},{w:"cuaderno",e:"📓",s:"cua-der-no",cat:"escuela"},
+ {w:"manzana",e:"🍎",s:"man-za-na",cat:"comida"},{w:"banana",e:"🍌",s:"ba-na-na",cat:"comida"},
+ {w:"pan",e:"🍞",s:"pan",cat:"comida"},{w:"leche",e:"🥛",s:"le-che",cat:"comida"},
+ {w:"queso",e:"🧀",s:"que-so",cat:"comida"},{w:"huevo",e:"🥚",s:"hue-vo",cat:"comida"},
+ {w:"pera",e:"🍐",s:"pe-ra",cat:"comida"},{w:"uva",e:"🍇",s:"u-va",cat:"comida"},
+ {w:"sol",e:"☀️",s:"sol",cat:"naturaleza"},{w:"luna",e:"🌙",s:"lu-na",cat:"naturaleza"},
+ {w:"flor",e:"🌸",s:"flor",cat:"naturaleza"},{w:"árbol",e:"🌳",s:"ár-bol",cat:"naturaleza"},
+ {w:"nube",e:"☁️",s:"nu-be",cat:"naturaleza"},{w:"mar",e:"🌊",s:"mar",cat:"naturaleza"},
+ {w:"casa",e:"🏠",s:"ca-sa",cat:"casa"},{w:"cama",e:"🛏️",s:"ca-ma",cat:"casa"},
+ {w:"puerta",e:"🚪",s:"puer-ta",cat:"casa"},{w:"vaso",e:"🥤",s:"va-so",cat:"casa"},
+ {w:"rojo",e:"🔴",s:"ro-jo",cat:"colores"},{w:"azul",e:"🔵",s:"a-zul",cat:"colores"},
+ {w:"verde",e:"🟢",s:"ver-de",cat:"colores"},{w:"rosa",e:"🩷",s:"ro-sa",cat:"colores"},
+ {w:"mano",e:"✋",s:"ma-no",cat:"cuerpo"},{w:"ojo",e:"👁️",s:"o-jo",cat:"cuerpo"},
+ {w:"pie",e:"🦶",s:"pie",cat:"cuerpo"},{w:"boca",e:"👄",s:"bo-ca",cat:"cuerpo"}
+];
+var ABC=[
+ ["A","a","a","abeja","🐝"],["B","be","bbb","bebé","👶"],["C","ce","ccc","casa","🏠"],
+ ["D","de","ddd","dedo","☝️"],["E","e","e","elefante","🐘"],["F","efe","fff","flor","🌸"],
+ ["G","ge","ggg","gato","🐱"],["H","hache","no suena","huevo","🥚"],["I","i","i","isla","🏝️"],
+ ["J","jota","jjj","jirafa","🦒"],["K","ka","kkk","kiwi","🥝"],["L","ele","lll","luna","🌙"],
+ ["M","eme","mmm","mamá","👩"],["N","ene","nnn","nube","☁️"],["Ñ","eñe","ñññ","ñandú","🪶"],
+ ["O","o","o","oso","🐻"],["P","pe","ppp","papá","👨"],["Q","cu","qqq","queso","🧀"],
+ ["R","erre","rrr","rana","🐸"],["S","ese","sss","sol","☀️"],["T","te","ttt","tortuga","🐢"],
+ ["U","u","u","uva","🍇"],["V","ve","vvv","vaca","🐮"],["W","doble ve","www","wifi","📶"],
+ ["X","equis","xxx","xilofón","🎵"],["Y","ye","yyy","yoyo","🪀"],["Z","zeta","zzz","zapato","👟"]
+];
+var NUMW=["cero","uno","dos","tres","cuatro","cinco","seis","siete","ocho","nueve","diez","once","doce","trece","catorce","quince","dieciséis","diecisiete","dieciocho","diecinueve","veinte"];
+function numWord(n){
+  if(n<=20)return NUMW[n];
+  var d=["","","veinti","treinta","cuarenta","cincuenta","sesenta","setenta","ochenta","noventa"];
+  var t=Math.floor(n/10),u=n%10;
+  if(t===2)return u?("veinti"+NUMW[u]):"veinte";
+  return d[t]+(u?(" y "+NUMW[u]):"");
+}
+function stripAccents(s){return s.replace(/á/g,"a").replace(/é/g,"e").replace(/í/g,"i").replace(/ó/g,"o").replace(/ú/g,"u")}
+
+/* ============ navegación ============ */
+var currentWin=null, adventure=null;
+function show(id){
+  var sc=document.querySelectorAll(".screen");
+  for(var i=0;i<sc.length;i++)sc[i].classList.remove("on");
+  $(id).classList.add("on");window.scrollTo(0,0);
+}
+function openGame(title){
+  $("gameTitle").textContent=title;show("screen-game");
+  if(!adventure)$("progress").style.display="none";
+}
+function card(){return $("gameCard")}
+function setProgress(step,total){
+  var p=$("progress");p.style.display="flex";p.innerHTML="";
+  for(var i=0;i<total;i++){var d=document.createElement("div");d.className="dot"+(i<step?" done":i===step?" now":"");p.appendChild(d)}
+}
+function repeatBox(sayText,onDone){
+  return '<div class="row" style="margin-top:14px">'
+    +'<button class="btn blue" data-act="listen">🔊 Escuchar</button>'
+    +'<button class="btn green" data-act="said">🗣️ ¡Ya lo dije!</button></div>'
+    +'<p class="sub">Escuchá y repetí en voz alta</p>';
+}
+function wireRepeat(sayText,onDone){
+  var l=card().querySelector('[data-act="listen"]'),s=card().querySelector('[data-act="said"]');
+  if(l)l.onclick=function(){speak(sayText)};
+  if(s)s.onclick=function(){sfx("good");addStars(1);if(onDone)onDone()};
+}
+function celebrate(title,msg,sayText,nextLabel,onNext){
+  sfx("win");confetti();addStars(3);
+  card().innerHTML='<div class="cele"><span class="big">🏆</span>'
+    +'<div class="stars3">⭐⭐⭐</div><h2>'+esc(title)+'</h2>'
+    +'<p class="instr">'+esc(msg)+'</p>'
+    +repeatBox(sayText)
+    +'<div class="row" style="margin-top:8px"><button class="btn pink" id="nextBtn" style="font-size:23px;padding:16px 30px">'+esc(nextLabel)+'</button></div></div>';
+  speak(sayText);
+  wireRepeat(sayText,null);
+  $("nextBtn").onclick=function(){sfx("click");onNext()};
+}
+function finishGame(title,msg,sayText,againFn){
+  if(adventure){adventureNext(title,msg,sayText);return}
+  celebrate(title,msg,sayText,"▶ Jugar otra vez",againFn);
+}
+
+/* ============ AVENTURA ============ */
+var MINI=[
+ {id:"ludo",name:"Ludo de las letras",fn:function(q,w){gameLudo(q,w)}},
+ {id:"tienda",name:"Ordenar la tienda",fn:function(q,w){gameTienda(q,w)}},
+ {id:"tornillos",name:"Tornillos mágicos",fn:function(q,w){gameTornillos(q,w)}},
+ {id:"nave",name:"Nave de globos",fn:function(q,w){gameNave(q,w)}},
+ {id:"cubito",name:"Cubito come-letras",fn:function(q,w){gameCubito(q,w)}},
+ {id:"bloques",name:"Bloques de números",fn:function(q,w){gameBloques(q,w)}},
+ {id:"castillo",name:"El castillo",fn:function(q,w){gameCastillo(q,w)}},
+ {id:"sopa",name:"Sopa de letras",fn:function(q,w){gameSopa(q,w)}},
+ {id:"tresraya",name:"Tres en raya",fn:function(q,w){gameTresRaya(q,w)}},
+ {id:"tubos",name:"Colores en tubos",fn:function(q,w){gameTubos(q,w)}},
+ {id:"fichas",name:"Juntar 3 fichas",fn:function(q,w){gameFichas(q,w)}},
+ {id:"pasador",name:"Sacar el pasador",fn:function(q,w){gamePasador(q,w)}}
+];
+function startAdventure(){
+  var mini=pick(MINI);
+  adventure={step:0,mini:mini,word:pick(WORDS)};
+  openGame("🗺️ La aventura");
+  adventureStep();
+}
+function adventureStep(){
+  setProgress(adventure.step,3);
+  if(adventure.step===0){
+    $("gameTitle").textContent="🎮 "+adventure.mini.name;
+    toast("Primero jugá y ganá la llave 🔑");
+    adventure.mini.fn(true,function(){adventureNext("¡Ganaste la llave! 🔑","Ahora se abre el cofre de las letras.","¡Ganaste la llave! Ahora completá las letras que faltan.")});
+  }else if(adventure.step===1){
+    $("gameTitle").textContent="✏️ Completá la palabra";
+    gamePalabra(adventure.word,function(){adventureNext("¡Palabra completa!","Ahora un desafío de cuentas.","¡Palabra completa! Ahora un desafío de cuentas.")});
+  }else if(adventure.step===2){
+    $("gameTitle").textContent="🧮 Desafío de cuentas";
+    gameMate(pick(["suma","resta","tabla","problema"]),true,function(){adventureNext("¡Aventura completa!","Jugaste, leíste y contaste. ¡Sos una campeona!","¡Aventura completa! Jugaste, leíste y contaste. ¡Sos una campeona!")});
+  }
+}
+function adventureNext(title,msg,sayText){
+  if(!adventure)return;
+  var last=adventure.step>=2;
+  celebrate(title,msg,sayText,last?"▶ Otra aventura":"▶ Seguir",function(){
+    if(last){adventure=null;startAdventure()}
+    else{adventure.step++;adventureStep()}
+  });
+}
+
+/* ============ COMPLETAR PALABRA m_m_ ============ */
+function gamePalabra(wordObj,onWin){
+  var word=wordObj||pick(WORDS);
+  var letters=word.w.split("");
+  var blanks=[];
+  letters.forEach(function(ch,i){if("aeiouáéíóú".indexOf(ch)>=0)blanks.push(i)});
+  if(blanks.length===0)blanks=[letters.length-1];
+  if(blanks.length>3)blanks=blanks.slice(0,3);
+  var need=blanks.map(function(i){return letters[i]});
+  var pool="aeioubcdfglmnprst";
+  var opts=need.slice();
+  while(opts.length<Math.min(6,need.length+3)){var c=pool[rnd(pool.length)];if(opts.indexOf(c)<0)opts.push(c)}
+  opts=shuffle(opts);
+  var filled={},nextBlank=0,errors=0;
+  function render(){
+    var boxes=letters.map(function(ch,i){
+      if(blanks.indexOf(i)>=0){
+        if(filled[i])return '<div class="lbox filled">'+esc(ch)+'</div>';
+        return '<div class="lbox blank">_</div>';
+      }
+      return '<div class="lbox">'+esc(ch)+'</div>';
+    }).join("");
+    var tiles=opts.map(function(c,i){
+      return '<button class="ltile'+(c===null?" used":"")+'" data-i="'+i+'" style="background:'+COLORS[i%COLORS.length]+'">'+esc(c||"·")+'</button>';
+    }).join("");
+    card().innerHTML='<p class="instr">Completá las letras que faltan</p>'
+      +'<div class="pic">'+word.e+'</div>'
+      +'<div class="letters">'+boxes+'</div>'
+      +'<p class="sub">Tocá la letra que va en el espacio</p>'
+      +'<div class="tiles">'+tiles+'</div>'
+      +'<div class="row"><button class="btn orange" id="hintBtn">💡 Ayudame</button>'
+      +'<button class="btn blue" id="listenBtn">🔊 Escuchar la palabra</button></div>';
+    $("listenBtn").onclick=function(){speak(word.s.replace(/-/g,", ")+". "+word.w)};
+    $("hintBtn").onclick=function(){
+      var i=blanks[nextBlank],ch=letters[i];
+      toast("Falta la letra "+ch.toUpperCase());
+      speak("Te ayudo. Falta la letra "+ch+". "+word.s.replace(/-/g,", "));
+    };
+    var btns=card().querySelectorAll(".ltile");
+    btns.forEach(function(b){
+      b.onclick=function(){
+        var i=+b.getAttribute("data-i"),c=opts[i];
+        var target=blanks[nextBlank];
+        if(c===letters[target]){
+          filled[target]=true;opts[i]=null;nextBlank++;sfx("pop");
+          speak(c);
+          if(nextBlank>=blanks.length){win()}
+          else render();
+        }else{
+          errors++;sfx("bad");b.classList.add("shake");
+          speak("Esa no. Probá otra letra.");
+          if(errors>=2)setTimeout(function(){$("hintBtn")&&$("hintBtn").click()},700);
+        }
+      };
+    });
+  }
+  function win(){
+    render();
+    var say=praise()+" La palabra es "+word.w+". "+word.s.replace(/-/g,", ")+". Repetí conmigo: "+word.w;
+    setTimeout(function(){
+      card().innerHTML='<div class="cele"><div class="pic">'+word.e+'</div>'
+        +'<div class="letters">'+letters.map(function(ch){return '<div class="lbox filled">'+esc(ch)+'</div>'}).join("")+'</div>'
+        +'<div class="syl">'+esc(word.s)+'</div><h2>¡'+esc(word.w)+'!</h2>'
+        +repeatBox(say)
+        +'<div class="row"><button class="btn pink" id="contBtn" style="font-size:22px">▶ Seguir</button></div></div>';
+      sfx("win");confetti();addStars(3);speak(say);wireRepeat(say,null);
+      $("contBtn").onclick=function(){onWin()};
+    },650);
+  }
+  render();
+  speak("Completá las letras que faltan. Es "+word.s.replace(/-/g,", "));
+}
+
+/* ============ ORDENAR LA TIENDA ============ */
+function gameTienda(quick,onWin){
+  var items=[
+    {e:"🎒",w:"mochila",s:"mo-chi-la"},{e:"🍎",w:"manzana",s:"man-za-na"},
+    {e:"⚽",w:"pelota",s:"pe-lo-ta"},{e:"🧸",w:"osito",s:"o-si-to"},
+    {e:"🍌",w:"banana",s:"ba-na-na"},{e:"📚",w:"libro",s:"li-bro"}
+  ];
+  var types=shuffle(items).slice(0,quick?3:4);
+  var bag=[];types.forEach(function(t){for(var i=0;i<3;i++)bag.push(t)});
+  bag=shuffle(bag);
+  var shelfCount=quick?4:6, shelves=[];
+  for(var s=0;s<shelfCount;s++)shelves.push([null,null,null]);
+  var idx=0;
+  for(s=0;s<shelfCount&&idx<bag.length;s++)for(var k=0;k<3&&idx<bag.length;k++){
+    if(s===shelfCount-1&&quick)break;
+    shelves[s][k]=bag[idx++];
+  }
+  // dejar huecos para poder mover
+  if(!quick){shelves[5]=[null,null,null]}
+  var sel=null,doneTypes={};
+  function shelfDone(sh){return sh[0]&&sh[0]===sh[1]&&sh[1]===sh[2]}
+  function render(){
+    var html='<p class="instr">Ordená la tienda: juntá 3 iguales en cada estante</p><p class="sub">Tocá un objeto y después tocá dónde va</p><div class="shelves">';
+    shelves.forEach(function(sh,si){
+      html+='<div class="shelf'+(shelfDone(sh)?" done":"")+'"><div class="slots">';
+      sh.forEach(function(it,ki){
+        var isSel=sel&&sel[0]===si&&sel[1]===ki;
+        html+='<button class="slot'+(it?" full":"")+(isSel?" sel":"")+'" data-s="'+si+'" data-k="'+ki+'" '+(shelfDone(sh)?"disabled":"")+'>'+(it?it.e:"")+'</button>';
+      });
+      html+='</div></div>';
+    });
+    html+='</div><div class="row" style="margin-top:14px"><button class="btn orange" id="hintBtn">💡 Ayudame</button></div>';
+    card().innerHTML=html;
+    $("hintBtn").onclick=function(){
+      speak("Buscá tres iguales. Tocá uno y llevalo con sus amigos.");
+      toast("Buscá 3 iguales y juntalos 💡");
+    };
+    card().querySelectorAll(".slot").forEach(function(b){
+      b.onclick=function(){
+        var si=+b.getAttribute("data-s"),ki=+b.getAttribute("data-k");
+        if(!sel){
+          if(shelves[si][ki]){sel=[si,ki];sfx("click");speak(shelves[si][ki].w);render()}
+          return;
+        }
+        if(sel[0]===si&&sel[1]===ki){sel=null;render();return}
+        var tmp=shelves[si][ki];
+        shelves[si][ki]=shelves[sel[0]][sel[1]];
+        shelves[sel[0]][sel[1]]=tmp;
+        sel=null;sfx("pop");
+        checkDone();render();
+      };
+    });
+  }
+  function checkDone(){
+    var all=true;
+    shelves.forEach(function(sh){
+      if(shelfDone(sh)&&!doneTypes[sh[0].w]){
+        doneTypes[sh[0].w]=true;addStars(1);sfx("good");
+        speak("¡Tres! "+sh[0].s.replace(/-/g,", ")+". "+sh[0].w+". Repetí: "+sh[0].w);
+        toast("⭐ ¡3 de "+sh[0].w+"!");
+      }
+    });
+    types.forEach(function(t){if(!doneTypes[t.w])all=false});
+    if(all)setTimeout(function(){onWin()},900);
+  }
+  render();
+  speak("Ordená la tienda. Juntá tres objetos iguales en cada estante.");
+}
+
+/* ============ SOPA DE LETRAS ============ */
+function gameSopa(quick,onWin){
+  var themes={familia:["MAMÁ","PAPÁ","BEBÉ","TÍA"],animales:["GATO","PATO","OSO","RANA","LEÓN","VACA"],
+    escuela:["MESA","LIBRO","LÁPIZ"],comida:["PAN","PERA","UVA","QUESO"],colores:["ROJO","AZUL","ROSA"]};
+  var themeName=pick(Object.keys(themes));
+  var words=shuffle(themes[themeName]).slice(0,quick?2:3);
+  var N=6,grid=[],placed=[];
+  for(var r=0;r<N;r++){grid.push([]);for(var c=0;c<N;c++)grid[r].push(null)}
+  words.forEach(function(w){
+    var plain=stripAccents(w),done=false,tries=0;
+    while(!done&&tries<80){
+      tries++;
+      var horiz=Math.random()<0.6;
+      var rr=rnd(horiz?N:N-plain.length+1),cc=rnd(horiz?N-plain.length+1:N);
+      var ok=true;
+      for(var i=0;i<plain.length;i++){
+        var cell=horiz?grid[rr][cc+i]:grid[rr+i][cc];
+        if(cell&&cell!==plain[i])ok=false;
+      }
+      if(!ok)continue;
+      var cells=[];
+      for(i=0;i<plain.length;i++){
+        var R=horiz?rr:rr+i,C=horiz?cc+i:cc;
+        grid[R][C]=plain[i];cells.push([R,C]);
+      }
+      placed.push({w:w,plain:plain,cells:cells,found:false});done=true;
+    }
+  });
+  var alpha="ABCDEFGHIJKLMNÑOPRSTUV";
+  for(r=0;r<N;r++)for(c=0;c<N;c++)if(!grid[r][c])grid[r][c]=alpha[rnd(alpha.length)];
+  var pickSeq=[];
+  function render(hintCell){
+    var html='<p class="instr">Sopa de letras: '+esc(themeName)+'</p><p class="sub">Tocá las letras de la palabra, una por una</p><div class="wlist">';
+    placed.forEach(function(p){html+='<span class="witem'+(p.found?" found":"")+'">'+esc(p.w)+'</span>'});
+    html+='</div><div class="soup" style="grid-template-columns:repeat('+N+',auto)">';
+    for(var r=0;r<N;r++)for(var c=0;c<N;c++){
+      var cls="scell";
+      placed.forEach(function(p){if(p.found)p.cells.forEach(function(cl){if(cl[0]===r&&cl[1]===c)cls+=" found"})});
+      pickSeq.forEach(function(cl){if(cl[0]===r&&cl[1]===c)cls+=" pick"});
+      if(hintCell&&hintCell[0]===r&&hintCell[1]===c)cls+=" hint";
+      html+='<button class="'+cls+'" data-r="'+r+'" data-c="'+c+'">'+grid[r][c]+'</button>';
+    }
+    html+='</div><div class="row"><button class="btn orange" id="lampBtn">💡 Ayudame</button></div>';
+    card().innerHTML=html;
+    $("lampBtn").onclick=function(){
+      var p=placed.filter(function(x){return !x.found})[0];
+      if(p){speak("Buscá "+p.w+". Empieza con la letra "+p.plain[0]);render(p.cells[0])}
+    };
+    card().querySelectorAll(".scell").forEach(function(b){
+      b.onclick=function(){
+        var r=+b.getAttribute("data-r"),c=+b.getAttribute("data-c");
+        pickSeq.push([r,c]);sfx("click");speak(grid[r][c]);
+        var seq=pickSeq.map(function(cl){return grid[cl[0]][cl[1]]}).join("");
+        var match=placed.filter(function(p){return !p.found&&p.plain===seq})[0];
+        var prefix=placed.some(function(p){return !p.found&&p.plain.indexOf(seq)===0});
+        if(match){
+          match.found=true;pickSeq=[];addStars(2);sfx("good");
+          speak(praise()+" Encontraste "+match.w+". Repetí: "+match.w);
+          render();
+          if(placed.every(function(p){return p.found}))setTimeout(onWin,1100);
+        }else if(!prefix){
+          sfx("bad");pickSeq=[];setTimeout(render,250);render();
+        }else render();
+      };
+    });
+  }
+  render();
+  speak("Sopa de letras de "+themeName+". Buscá: "+words.join(", "));
+}
+
+/* ============ ABECEDARIO ============ */
+function gameAbecedario(){
+  var html='<p class="instr">Tocá una letra para escucharla</p><div class="abc">';
+  ABC.forEach(function(a,i){
+    html+='<button class="abcbtn" data-i="'+i+'" style="background:'+COLORS[i%COLORS.length]+'">'
+      +'<span class="e">'+a[4]+'</span><span class="L">'+a[0]+'</span><span class="l">'+a[0].toLowerCase()+'</span></button>';
+  });
+  html+='</div><div id="abcDetail"></div>';
+  card().innerHTML=html;
+  speak("El abecedario. Tocá una letra para escucharla.");
+  card().querySelectorAll(".abcbtn").forEach(function(b){
+    b.onclick=function(){
+      var a=ABC[+b.getAttribute("data-i")];
+      sfx("pop");
+      var isVowel="AEIOU".indexOf(a[0])>=0;
+      var syl=isVowel?"":["a","e","i","o","u"].map(function(v){return a[0].toLowerCase()+v}).join(" ");
+      var say="La letra "+a[0]+". Se llama "+a[1]+". Suena "+a[2]+". "+a[0]+" de "+a[3]+". Repetí: "+a[0]+", "+a[3]+(syl?". Y juntas: "+syl.split(" ").join(", "):"");
+      speak(say);
+      var chips=isVowel?"":'<div class="chips">'+["a","e","i","o","u"].map(function(v){
+        return '<button class="chip" data-syl="'+a[0].toLowerCase()+v+'">'+a[0].toLowerCase()+v+'</button>'}).join("")+'</div>';
+      $("abcDetail").innerHTML='<div class="helpbox"><span style="font-size:64px">'+a[4]+'</span><br>'
+        +'<span style="font-size:44px">'+a[0]+' '+a[0].toLowerCase()+'</span><br>'
+        +a[0]+' de <b>'+esc(a[3])+'</b> · suena «'+esc(a[2])+'»'+chips
+        +'<div class="row"><button class="btn blue" id="abcListen">🔊 Escuchar otra vez</button>'
+        +'<button class="btn green" id="abcSaid">🗣️ ¡Ya lo dije!</button></div></div>';
+      $("abcListen").onclick=function(){speak(say)};
+      $("abcSaid").onclick=function(){sfx("good");addStars(1);toast("⭐ ¡Muy bien!")};
+      $("abcDetail").querySelectorAll("[data-syl]").forEach(function(ch){
+        ch.onclick=function(){speak(ch.getAttribute("data-syl")+". Repetí: "+ch.getAttribute("data-syl"))};
+      });
+      $("abcDetail").scrollIntoView({behavior:"smooth",block:"nearest"});
+    };
+  });
+}
+
+/* ============ MATEMÁTICAS ============ */
+function mateMenu(){
+  card().innerHTML='<p class="instr">¿Qué querés practicar?</p>'
+    +'<div class="menu" style="margin-top:6px">'
+    +'<button class="tile c-green" data-m="suma"><span class="ic">➕</span><span class="t">Sumar</span></button>'
+    +'<button class="tile c-red" data-m="resta"><span class="ic">➖</span><span class="t">Restar</span></button>'
+    +'<button class="tile c-violet" data-m="tabla"><span class="ic">✖️</span><span class="t">Tablas</span></button>'
+    +'<button class="tile c-orange" data-m="problema"><span class="ic">🧩</span><span class="t">Problemitas</span></button>'
+    +'</div>';
+  speak("Matemáticas. ¿Qué querés practicar? Sumar, restar, tablas o problemitas.");
+  card().querySelectorAll("[data-m]").forEach(function(b){
+    b.onclick=function(){
+      var m=b.getAttribute("data-m");
+      $("gameTitle").textContent="🧮 "+{suma:"Sumar",resta:"Restar",tabla:"Tablas de multiplicar",problema:"Problemitas"}[m];
+      if(m==="tabla")tablaMenu();
+      else gameMate(m,false,function(){finishGame("¡Cuentas listas!","Resolviste todas. ¡Campeona de los números!","¡Cuentas listas! Repetí la última solución en voz alta.",function(){mateMenu()})});
+    };
+  });
+}
+function tablaMenu(){
+  var html='<p class="instr">Elegí una tabla para aprenderla cantando</p><div class="tabla">';
+  for(var t=2;t<=10;t++)html+='<button class="tile" data-t="'+t+'" style="background:'+COLORS[t%COLORS.length]+';min-height:96px"><span class="t" style="font-size:34px">× '+t+'</span><span class="s">tabla del '+t+'</span></button>';
+  html+='</div>';
+  card().innerHTML=html;
+  speak("Elegí una tabla. Del dos al diez.");
+  card().querySelectorAll("[data-t]").forEach(function(b){
+    b.onclick=function(){tablaLearn(+b.getAttribute("data-t"))};
+  });
+}
+function tablaLearn(t){
+  var rows="";
+  for(var i=1;i<=10;i++)rows+='<button class="chip" data-i="'+i+'" style="font-size:21px">'+t+' × '+i+' = '+(t*i)+'</button>';
+  card().innerHTML='<p class="instr">Tabla del '+t+'</p><p class="sub">Tocá cada cuenta, escuchala y repetila</p>'
+    +'<div class="chips">'+rows+'</div>'
+    +'<div class="row" style="margin-top:12px"><button class="btn violet" id="singBtn">🎵 Escuchar toda la tabla</button>'
+    +'<button class="btn pink" id="quizBtn">🎮 ¡A jugar con la tabla!</button></div>';
+  speak("Tabla del "+t+". Tocá cada cuenta y repetila.");
+  card().querySelectorAll("[data-i]").forEach(function(b){
+    b.onclick=function(){
+      var i=+b.getAttribute("data-i");
+      speak(numWord(t)+" por "+numWord(i)+" es "+numWord(t*i)+". Repetí: "+numWord(t)+" por "+numWord(i)+" es "+numWord(t*i));
+      sfx("pop");
+    };
+  });
+  $("singBtn").onclick=function(){
+    var parts=[];for(var i=1;i<=10;i++)parts.push(numWord(t)+" por "+numWord(i)+" es "+numWord(t*i));
+    speak("Tabla del "+t+". "+parts.join(". "));
+  };
+  $("quizBtn").onclick=function(){
+    gameMate("tabla",false,function(){finishGame("¡Tabla aprendida!","Ya sabés la tabla del "+t+".","¡Tabla aprendida! La tabla del "+numWord(t)+".",function(){tablaMenu()})},t);
+  };
+}
+function makeProblem(){
+  var objs=[{e:"🍎",n:"manzanas"},{e:"⚽",n:"pelotas"},{e:"🎈",n:"globos"},{e:"🍪",n:"galletitas"},{e:"🐶",n:"perritos"},{e:"🌸",n:"flores"},{e:"✏️",n:"lápices"},{e:"🧸",n:"ositos"}];
+  var names=["Luna","Mateo","Sofía","Benjamín","Valentina","Thiago"];
+  var o=pick(objs),name=pick(names),kind=rnd(3),a,b,ans,text,help,say;
+  if(kind===0){a=2+rnd(8);b=1+rnd(8);ans=a+b;
+    text=name+" tiene "+a+" "+o.n+" y le regalan "+b+" más. ¿Cuántas tiene ahora?";
+    help="Contá todas juntas: "+o.e.repeat(a)+" ➕ "+o.e.repeat(b);
+    say=numWord(a)+" más "+numWord(b)+" es "+numWord(ans);
+  }else if(kind===1){a=5+rnd(10);b=1+rnd(a-1);ans=a-b;
+    text=name+" tiene "+a+" "+o.n+" y regala "+b+". ¿Cuántas le quedan?";
+    help="Tachá las que regala: "+o.e.repeat(ans)+'<span class="gone">'+o.e.repeat(b)+"</span>";
+    say=numWord(a)+" menos "+numWord(b)+" es "+numWord(ans);
+  }else{a=2+rnd(4);b=2+rnd(4);ans=a*b;
+    text="Hay "+a+" cajas con "+b+" "+o.n+" en cada caja. ¿Cuántas hay en total?";
+    var rows=[];for(var i=0;i<a;i++)rows.push(o.e.repeat(b));
+    help="Contá por grupos:<br>"+rows.join("<br>");
+    say=numWord(a)+" por "+numWord(b)+" es "+numWord(ans);
+  }
+  return {text:text,emoji:o.e,ans:ans,help:help,say:say,eqSay:say};
+}
+function gameMate(mode,quick,onWin,fixedTable){
+  var total=quick?1:5,done=0;
+  function newQ(){
+    var a,b,ans,eq,eqSay,visual="",helpHtml="",question="";
+    if(mode==="suma"){a=1+rnd(10);b=1+rnd(10);ans=a+b;eq=a+" + "+b+" = ?";
+      eqSay="¿Cuánto es "+numWord(a)+" más "+numWord(b)+"?";
+      visual='<div class="count">'+"🍓".repeat(a)+' <b>+</b> '+"🍓".repeat(b)+"</div>";
+      helpHtml="Contá todas las frutillas de a una, tocándolas con el dedo.<br>"+("🍓".repeat(ans));
+    }else if(mode==="resta"){a=3+rnd(12);b=1+rnd(a-1);ans=a-b;eq=a+" − "+b+" = ?";
+      eqSay="¿Cuánto es "+numWord(a)+" menos "+numWord(b)+"?";
+      visual='<div class="count">'+"⭐".repeat(a)+"</div>";
+      helpHtml="Tenés "+a+" estrellas y sacás "+b+". Contá las que quedan:<br>"+"⭐".repeat(ans)+'<span class="gone">'+"⭐".repeat(b)+"</span>";
+    }else if(mode==="tabla"){a=fixedTable||(2+rnd(8));b=1+rnd(10);ans=a*b;eq=a+" × "+b+" = ?";
+      eqSay="¿Cuánto es "+numWord(a)+" por "+numWord(b)+"?";
+      var rows=[];for(var i=0;i<a;i++)rows.push("●".repeat(b));
+      visual='<div class="count" style="color:#8b6cff;font-size:26px;line-height:1.35">'+rows.join("<br>")+"</div>";
+      helpHtml=numWord(a)+" veces "+numWord(b)+". Sumá de a "+numWord(b)+":<br>"+
+        Array.from({length:a},function(_,i){return (i+1)*b}).join(", ");
+    }else{
+      var p=makeProblem();ans=p.ans;question=p.text;eq="?";eqSay=p.text;
+      visual='<div class="pic" style="font-size:72px">'+p.emoji+"</div>";
+      helpHtml=p.help+"<br>La cuenta es: <b>"+p.say+"</b>";
+      var probSay=p.say;
+    }
+    var solutionSay=(mode==="problema"?probSay:
+      (mode==="suma"?numWord(a)+" más "+numWord(b)+" es "+numWord(ans):
+       mode==="resta"?numWord(a)+" menos "+numWord(b)+" es "+numWord(ans):
+       numWord(a)+" por "+numWord(b)+" es "+numWord(ans)));
+    var opts=[ans];
+    while(opts.length<4){var d=ans+pick([-3,-2,-1,1,2,3,10,-10]);if(d>=0&&opts.indexOf(d)<0)opts.push(d)}
+    opts=shuffle(opts);
+    var triedHelp=false;
+    card().innerHTML='<p class="sub">Cuenta '+(done+1)+" de "+total+"</p>"
+      +(question?'<p class="instr">'+esc(question)+"</p>":"")
+      +(mode!=="problema"?'<div class="eq">'+eq+"</div>":"")
+      +visual
+      +'<div class="opts">'+opts.map(function(o,i){return '<button class="opt" data-v="'+o+'" style="background:'+COLORS[i%COLORS.length]+'">'+o+"</button>"}).join("")+"</div>"
+      +'<div id="helpArea"></div>'
+      +'<div class="row"><button class="btn orange" id="helpBtn">🙋 No sé, ayudame</button>'
+      +'<button class="btn blue" id="listenBtn">🔊 Escuchar</button></div>';
+    speak(eqSay);
+    $("listenBtn").onclick=function(){speak(eqSay)};
+    $("helpBtn").onclick=function(){
+      triedHelp=true;sfx("pop");
+      $("helpArea").innerHTML='<div class="helpbox">💡 '+helpHtml+'</div>';
+      speak("Te ayudo paso a paso. "+(mode==="problema"?solutionSay+". Ahora tocá la respuesta.":"Contá conmigo y después tocá la respuesta."));
+    };
+    card().querySelectorAll(".opt").forEach(function(btn){
+      btn.onclick=function(){
+        var v=+btn.getAttribute("data-v");
+        if(v===ans){
+          btn.classList.add("good");sfx("good");addStars(triedHelp?1:2);
+          var say=praise()+" "+solutionSay+". Repetí conmigo: "+solutionSay;
+          $("helpArea").innerHTML='<div class="helpbox" style="background:#e6f9ec;border-color:#3ecf6e">✅ <b>'+esc(solutionSay)+"</b>"+repeatBox(say)+"</div>";
+          speak(say);wireRepeat(say,null);
+          card().querySelectorAll(".opt").forEach(function(x){x.disabled=true});
+          setTimeout(function(){
+            done++;
+            if(done>=total)onWin();else newQ();
+          },3400);
+        }else{
+          btn.classList.add("bad");btn.disabled=true;sfx("bad");
+          speak("Esa no es. Probá otra, o tocá «No sé, ayudame».");
+        }
+      };
+    });
+  }
+  newQ();
+}
+
+/* ============ BLOQUES DE NÚMEROS (tipo 2048) ============ */
+function gameBloques(quick,onWin){
+  var COLS=4,ROWS=5,goal=quick?16:32;
+  var grid=[];for(var r=0;r<ROWS;r++){grid.push([0,0,0,0])}
+  var next=pick([2,2,2,4]),score=0;
+  var BCOL={2:"#35b6ff",4:"#3ecf6e",8:"#ffd93d",16:"#ff9f2e",32:"#ff5d8f",64:"#8b6cff",128:"#ff6b6b",256:"#12b5a5"};
+  function render(newCell){
+    var html='<p class="instr">Soltá bloques y juntá los iguales</p>'
+      +'<p class="sub">Meta: llegar al <b>'+goal+'</b> · Puntos: '+score+'</p>'
+      +'<div class="row"><span style="font-size:19px;font-weight:900">Siguiente:</span>'
+      +'<span class="bcell" style="width:56px;height:56px;background:'+BCOL[next]+'">'+next+'</span></div>'
+      +'<div class="blocks">';
+    for(var r=0;r<ROWS;r++)for(var c=0;c<COLS;c++){
+      var v=grid[r][c];
+      html+='<div class="bcell'+(v?"":" empty")+(newCell&&newCell[0]===r&&newCell[1]===c?" new":"")+'" '+(v?'style="background:'+(BCOL[v]||"#26306b")+'"':"")+">"+(v||"")+"</div>";
+    }
+    html+='</div><div class="dropbtns">';
+    for(var c2=0;c2<COLS;c2++)html+='<button class="dropbtn" data-c="'+c2+'">⬇️</button>';
+    html+='</div>';
+    card().innerHTML=html;
+    card().querySelectorAll(".dropbtn").forEach(function(b){
+      b.onclick=function(){drop(+b.getAttribute("data-c"))};
+    });
+  }
+  function drop(c){
+    var r=ROWS-1;while(r>=0&&grid[r][c]!==0)r--;
+    if(r<0){sfx("bad");toast("Esa columna está llena 🙈");speak("Esa columna está llena. Probá otra.");return}
+    grid[r][c]=next;sfx("pop");
+    var mergedSay=null;
+    // fusionar hacia abajo y lados
+    var changed=true,guard=0;
+    while(changed&&guard++<20){
+      changed=false;
+      for(var rr=ROWS-1;rr>=0;rr--)for(var cc=0;cc<COLS;cc++){
+        if(!grid[rr][cc])continue;
+        var dirs=[[1,0],[0,1]];
+        for(var d=0;d<2;d++){
+          var nr=rr+dirs[d][0],nc=cc+dirs[d][1];
+          if(nr<ROWS&&nc<COLS&&grid[nr][nc]===grid[rr][cc]){
+            var v=grid[rr][cc]*2;
+            grid[nr][nc]=v;grid[rr][cc]=0;score+=v;
+            mergedSay=numWord(v/2)+" más "+numWord(v/2)+" es "+numWord(v);
+            changed=true;
+          }
+        }
+      }
+      // gravedad
+      for(var c3=0;c3<COLS;c3++){
+        var stack=[];
+        for(var r3=ROWS-1;r3>=0;r3--)if(grid[r3][c3])stack.push(grid[r3][c3]);
+        for(r3=ROWS-1;r3>=0;r3--)grid[r3][c3]=stack[ROWS-1-r3]||0;
+      }
+    }
+    next=pick([2,2,2,4,4,8]);
+    render([r,c]);
+    if(mergedSay){sfx("good");speak(mergedSay+". Repetí: "+mergedSay)}
+    var max=0,full=true;
+    grid.forEach(function(row){row.forEach(function(v){if(v>max)max=v;if(!v)full=false})});
+    if(max>=goal){addStars(3);setTimeout(onWin,900)}
+    else if(full){toast("¡Tablero lleno! Empezamos de nuevo");speak("Tablero lleno. Empezamos de nuevo.");setTimeout(function(){gameBloques(quick,onWin)},1400)}
+  }
+  render(null);
+  speak("Bloques de números. Tocá una flecha para soltar el bloque. Juntá dos iguales: dos más dos es cuatro.");
+}
+
+/* ============ TORNILLOS MÁGICOS ============ */
+function gameTornillos(quick,onWin){
+  var a=pick(ABC);
+  var planks=[{top:2,screws:[8,82]},{top:27,screws:[45]},{top:52,screws:[8,82]},{top:77,screws:[45]}];
+  var left=planks.reduce(function(n,p){return n+p.screws.length},0);
+  var html='<p class="instr">Sacá los tornillos y descubrí la letra escondida</p><div class="plankwrap">'
+    +'<div class="bigletter">'+a[0]+'<small>'+a[4]+" "+esc(a[3])+"</small></div>";
+  planks.forEach(function(p,pi){
+    html+='<div class="plank" id="plank'+pi+'" style="top:'+p.top+'%"></div>';
+    p.screws.forEach(function(x){
+      html+='<button class="screw" data-p="'+pi+'" style="left:calc('+x+'% - 28px);top:calc('+(p.top+4)+'% )" aria-label="tornillo">✚</button>';
+    });
+  });
+  html+='</div><p class="sub" id="screwCount">Quedan '+left+" tornillos</p>";
+  card().innerHTML=html;
+  speak("Sacá todos los tornillos para descubrir la letra escondida.");
+  var perPlank=planks.map(function(p){return p.screws.length});
+  card().querySelectorAll(".screw").forEach(function(b){
+    b.onclick=function(){
+      b.classList.add("out");sfx("pop");left--;
+      var pi=+b.getAttribute("data-p");perPlank[pi]--;
+      if(perPlank[pi]===0)$("plank"+pi).classList.add("fall");
+      $("screwCount").textContent=left>0?("Quedan "+left+" tornillos"):"¡Descubriste la letra!";
+      speak(numWord(left));
+      if(left===0){
+        addStars(3);sfx("win");confetti();
+        setTimeout(function(){
+          speak("¡Es la letra "+a[0]+"! Suena "+a[2]+". "+a[0]+" de "+a[3]+". Repetí: "+a[0]+", "+a[3]);
+          toast("⭐ ¡La "+a[0]+" de "+a[3]+"!");
+        },500);
+        setTimeout(onWin,3200);
+      }
+    };
+  });
+}
+
+/* ============ NAVE DE GLOBOS ============ */
+function gameNave(quick,onWin){
+  var total=quick?3:5,done=0,timers=[];
+  function cleanup(){timers.forEach(clearInterval);timers=[]}
+  function round(){
+    var kind=pick(["letra","suma","resta"]);
+    var q,ans,opts,sayQ,sayA;
+    if(kind==="letra"){
+      var a=pick(ABC);ans=a[0];
+      q="Tocá el globo con la letra "+a[0]+" de "+a[3];
+      sayQ="Tocá el globo con la letra "+a[0]+", de "+a[3];
+      sayA="La letra "+a[0]+" de "+a[3];
+      opts=[ans];while(opts.length<3){var l=pick(ABC)[0];if(opts.indexOf(l)<0)opts.push(l)}
+    }else if(kind==="suma"){
+      var x=1+rnd(9),y=1+rnd(9);ans=x+y;q="¿Cuánto es "+x+" + "+y+"?";
+      sayQ="¿Cuánto es "+numWord(x)+" más "+numWord(y)+"? Tocá el globo correcto.";
+      sayA=numWord(x)+" más "+numWord(y)+" es "+numWord(ans);
+      opts=[ans];while(opts.length<3){var d=ans+pick([-2,-1,1,2]);if(d>=0&&opts.indexOf(d)<0)opts.push(d)}
+    }else{
+      var x2=4+rnd(10),y2=1+rnd(x2-1);ans=x2-y2;q="¿Cuánto es "+x2+" − "+y2+"?";
+      sayQ="¿Cuánto es "+numWord(x2)+" menos "+numWord(y2)+"? Tocá el globo correcto.";
+      sayA=numWord(x2)+" menos "+numWord(y2)+" es "+numWord(ans);
+      opts=[ans];while(opts.length<3){var d2=ans+pick([-2,-1,1,2]);if(d2>=0&&opts.indexOf(d2)<0)opts.push(d2)}
+    }
+    opts=shuffle(opts);
+    var starsHtml="";
+    for(var i=0;i<26;i++)starsHtml+='<span class="st" style="left:'+(Math.random()*96)+'%;top:'+(Math.random()*70)+'%">✦</span>';
+    card().innerHTML='<p class="instr">'+esc(q)+'</p><p class="sub">Globo '+(done+1)+" de "+total+'</p>'
+      +'<div class="sky" id="sky">'+starsHtml+'<div class="ship" id="ship" style="left:50%">🚀</div></div>';
+    speak(sayQ);
+    var sky=$("sky");
+    opts.forEach(function(o,i){
+      var b=document.createElement("button");b.className="balloon";b.textContent=o;
+      b.style.background=COLORS[(i*2+done)%COLORS.length];
+      var x=8+i*32,y=210+((i*53)%70);
+      b.style.left=x+"%";b.style.top=y+"px";
+      sky.appendChild(b);
+      var dir=i%2?1:-1;
+      var t=setInterval(function(){
+        y-=0.55;x+=dir*0.09;
+        if(y<8)y=250;if(x<2||x>76)dir*=-1;
+        b.style.top=y+"px";b.style.left=x+"%";
+      },30);
+      timers.push(t);
+      b.onclick=function(){
+        var ship=$("ship");ship.style.left=(x+8)+"%";
+        var beam=document.createElement("div");beam.className="beam";
+        beam.style.left="calc("+(x+8)+"% - 3px)";beam.style.top=(y+70)+"px";
+        beam.style.height=Math.max(20,320-(y+70))+"px";
+        sky.appendChild(beam);tone(1200,0,.15,"sawtooth");
+        setTimeout(function(){beam.remove()},320);
+        if(String(o)===String(ans)){
+          cleanup();b.classList.add("pop");b.textContent="💥";sfx("good");addStars(2);
+          speak(praise()+" "+sayA+". Repetí: "+sayA);
+          done++;
+          setTimeout(function(){if(done>=total)onWin();else round()},1700);
+        }else{
+          sfx("bad");b.classList.add("shake");
+          speak("Ese globo no. Escuchá otra vez: "+sayQ);
+          setTimeout(function(){b.classList.remove("shake")},450);
+        }
+      };
+    });
+  }
+  round();
+}
+
+/* ============ CASTILLO ============ */
+function gameCastillo(quick,onWin){
+  var total=quick?3:5,done=0,myHelpers=0;
+  function round(){
+    var mode=done%2===0?"mas":"suma";
+    var a,b,ans,q,sayQ;
+    if(mode==="mas"){
+      a=3+rnd(25);b=3+rnd(25);if(a===b)b++;
+      ans=Math.max(a,b);q="¿Qué castillo tiene MÁS ayudantes?";
+      sayQ="¿Qué castillo tiene más ayudantes? El azul tiene "+numWord(a)+" y el rojo tiene "+numWord(b)+".";
+    }else{
+      a=2+rnd(12);b=2+rnd(12);ans=a+b;
+      q="Tu castillo tiene "+a+" ayudantes y llegan "+b+" más. ¿Cuántos hay ahora? Tocá tu castillo si sabés… ¡primero elegí el número!";
+      sayQ="Tu castillo tiene "+numWord(a)+" ayudantes y llegan "+numWord(b)+" más. ¿Cuántos hay ahora?";
+    }
+    var opts=[ans];
+    if(mode==="suma"){while(opts.length<3){var d=ans+pick([-2,-1,1,2]);if(d>0&&opts.indexOf(d)<0)opts.push(d)}opts=shuffle(opts)}
+    function helpers(n){return "🧑".repeat(Math.min(10,Math.ceil(n/3)))}
+    card().innerHTML='<p class="instr">'+esc(q)+'</p><p class="sub">Ronda '+(done+1)+" de "+total+" · Tus ayudantes: "+myHelpers+'</p>'
+      +'<div class="castles">'
+      +'<button class="castle" id="cA" style="background:linear-gradient(180deg,#5cc8ff,#1e7fd4)"><span class="emo">🏰</span><span class="helpers">'+helpers(a)+'</span><span class="num">'+a+'</span>Tu castillo</button>'
+      +(mode==="mas"
+        ?'<button class="castle" id="cB" style="background:linear-gradient(180deg,#ff8a8a,#e83e3e)"><span class="emo">🏰</span><span class="helpers">'+helpers(b)+'</span><span class="num">'+b+'</span>Castillo amigo</button>'
+        :'<div class="castle" style="background:linear-gradient(180deg,#63e08a,#2fbf5a);cursor:default"><span class="emo">🚶🚶🚶</span><span class="helpers">'+helpers(b)+'</span><span class="num">+'+b+'</span>llegan ayudantes</div>')
+      +'</div>'
+      +(mode==="suma"?'<div class="opts">'+opts.map(function(o,i){return '<button class="opt" data-v="'+o+'" style="background:'+COLORS[i%COLORS.length]+'">'+o+"</button>"}).join("")+"</div>":"")
+      +'<div id="helpArea"></div><div class="row"><button class="btn orange" id="helpBtn">🙋 No sé, ayudame</button></div>';
+    speak(sayQ);
+    $("helpBtn").onclick=function(){
+      var help=mode==="mas"
+        ?("Contá y compará: "+a+" contra "+b+". El número más grande gana. "+Math.max(a,b)+" es más que "+Math.min(a,b)+".")
+        :("Contá desde "+a+" y seguí "+b+" más: "+Array.from({length:b},function(_,i){return a+i+1}).join(", ")+".");
+      $("helpArea").innerHTML='<div class="helpbox">💡 '+esc(help)+"</div>";
+      speak("Te ayudo. "+help);
+    };
+    function correct(el,say){
+      if(el)el.classList.add("win");
+      sfx("good");addStars(2);myHelpers+=ans;
+      speak(praise()+" "+say+". Repetí: "+say);
+      done++;
+      setTimeout(function(){if(done>=total)onWin();else round()},2100);
+    }
+    if(mode==="mas"){
+      $("cA").onclick=function(){
+        if(a>b)correct($("cA"),numWord(a)+" es más que "+numWord(b));
+        else{sfx("bad");$("cA").classList.add("shake");speak("Mirá bien los números. ¿Cuál es más grande, "+numWord(a)+" o "+numWord(b)+" ?")}
+      };
+      $("cB").onclick=function(){
+        if(b>a)correct($("cB"),numWord(b)+" es más que "+numWord(a));
+        else{sfx("bad");$("cB").classList.add("shake");speak("Mirá bien los números. ¿Cuál es más grande, "+numWord(a)+" o "+numWord(b)+" ?")}
+      };
+    }else{
+      card().querySelectorAll(".opt").forEach(function(btn){
+        btn.onclick=function(){
+          if(+btn.getAttribute("data-v")===ans){btn.classList.add("good");correct($("cA"),numWord(a)+" más "+numWord(b)+" es "+numWord(ans))}
+          else{btn.classList.add("bad");btn.disabled=true;sfx("bad");speak("Esa no. Contá los ayudantes o tocá «No sé, ayudame».")}
+        };
+      });
+    }
+  }
+  round();
+}
+
+/* ============ CUBITO COME-LETRAS ============ */
+function gameCubito(quick,onWin){
+  var word=pick(WORDS.filter(function(w){return stripAccents(w.w).length<=5}));
+  var target=stripAccents(word.w).toUpperCase().split("");
+  var N=5,cube={r:2,c:2},step=0,size=1;
+  var cells={};
+  var spots=shuffle([[0,0],[0,4],[4,0],[4,4],[0,2],[2,0],[2,4],[4,2],[1,1],[3,3],[1,3],[3,1]]);
+  target.forEach(function(ch,i){cells[spots[i][0]+","+spots[i][1]]={ch:ch,order:i}});
+  var decoys="BCDFGLMNPRST".split("").filter(function(ch){return target.indexOf(ch)<0});
+  for(var i=target.length;i<spots.length&&i<target.length+3;i++)
+    cells[spots[i][0]+","+spots[i][1]]={ch:pick(decoys),order:-1};
+  function render(){
+    var html='<p class="instr">Mové el cubito y comé las letras de <b>'+esc(word.w.toUpperCase())+'</b> '+word.e+'</p>'
+      +'<p class="sub">Ahora buscá la letra <b style="font-size:24px;color:#ff5d8f">'+target[step]+'</b> · '
+      +target.map(function(ch,i){return i<step?"✅"+ch:i===step?"👉"+ch:"⬜"+ch}).join(" ")+'</p>'
+      +'<div class="arena">';
+    for(var r=0;r<N;r++)for(var c=0;c<N;c++){
+      var key=r+","+c,cell=cells[key];
+      if(cube.r===r&&cube.c===c)html+='<button class="acell cube" data-r="'+r+'" data-c="'+c+'" style="font-size:'+(30+size*4)+'px">🟧</button>';
+      else if(cell)html+='<button class="acell letter'+(cell.order===step?" target":"")+'" data-r="'+r+'" data-c="'+c+'">'+cell.ch+"</button>";
+      else html+='<button class="acell" data-r="'+r+'" data-c="'+c+'"></button>';
+    }
+    html+='</div><div class="arrows"><span></span><button class="arrow" data-d="-1,0">⬆️</button><span></span>'
+      +'<button class="arrow" data-d="0,-1">⬅️</button><button class="arrow" data-d="1,0">⬇️</button><button class="arrow" data-d="0,1">➡️</button></div>';
+    card().innerHTML=html;
+    card().querySelectorAll(".acell").forEach(function(b){
+      b.onclick=function(){
+        var r=+b.getAttribute("data-r"),c=+b.getAttribute("data-c");
+        if(r<cube.r)move(-1,0);else if(r>cube.r)move(1,0);
+        else if(c<cube.c)move(0,-1);else if(c>cube.c)move(0,1);
+      };
+    });
+    card().querySelectorAll(".arrow").forEach(function(b){
+      b.onclick=function(){var d=b.getAttribute("data-d").split(",");move(+d[0],+d[1])};
+    });
+  }
+  function move(dr,dc){
+    var nr=cube.r+dr,nc=cube.c+dc;
+    if(nr<0||nr>=N||nc<0||nc>=N){sfx("bad");return}
+    cube={r:nr,c:nc};sfx("click");
+    var key=nr+","+nc,cell=cells[key];
+    if(cell){
+      if(cell.order===step){
+        delete cells[key];step++;size++;addStars(1);sfx("good");
+        speak(cell.ch+" de "+word.w);
+        if(step>=target.length){
+          render();confetti();
+          setTimeout(function(){
+            speak(praise()+" El cubito comió "+target.join(", ")+". ¡"+word.w+"! Repetí: "+word.w);
+            onWin();
+          },900);
+          return;
+        }
+      }else{
+        sfx("bad");
+        toast("Esa es la "+cell.ch+". Buscá la "+target[step]+" 💡");
+        speak("Esa es la "+cell.ch+". Buscá la letra "+target[step]);
+      }
+    }
+    render();
+  }
+  render();
+  speak("Mové el cubito con las flechas y comé las letras de "+word.w+" en orden. Primero la "+target[0]);
+}
+
+/* ============ LUDO EDUCATIVO ============ */
+function gameLudo(quick,onWin){
+  // recorrido cuadrado de 24 casillas alrededor del tablero
+  var path=[];
+  var i;
+  for(i=0;i<7;i++)path.push([6.5+i*14.5,46.5]);           // abajo izq -> centro (fila)
+  // construimos un anillo simple en %: perímetro del cuadrado central
+  path=[];
+  var coords=[];
+  for(i=0;i<6;i++)coords.push([44+i*2.4,6+i*6.2]);        // no usado
+  // Anillo de 28 casillas sobre la cruz del tablero (posiciones en %)
+  var ring=[
+    [46.7,6.7],[53.3,6.7],[60,6.7],[60,13.3],[60,20],[60,26.7],[60,33.3],
+    [66.7,40],[73.3,40],[80,40],[86.7,40],[93.3,40],
+    [93.3,46.7],[93.3,53.3],
+    [86.7,60],[80,60],[73.3,60],[66.7,60],[60,66.7],[60,73.3],[60,80],[60,86.7],[60,93.3],
+    [53.3,93.3],[46.7,93.3],
+    [40,86.7],[40,80],[40,73.3],[40,66.7],
+    [33.3,60],[26.7,60],[20,60],[13.3,60],[6.7,60],
+    [6.7,53.3],[6.7,46.7],
+    [13.3,40],[20,40],[26.7,40],[33.3,40],
+    [40,33.3],[40,26.7],[40,20],[40,13.3],[40,6.7]
+  ];
+  var TOTAL=ring.length;
+  var specials={}; // casilla -> tipo
+  [4,11,18,25,32,39].forEach(function(n){specials[n]="letra"});
+  [7,15,22,29,36,43].forEach(function(n){specials[n]="cuenta"});
+  [2,20,34].forEach(function(n){specials[n]="estrella"});
+  var me=0,cpu=TOTAL-8,turn="me",busy=false,rounds=0;
+  var goalRounds=quick?2:4; // desafíos completados para ganar la partida corta
+  var challengesDone=0;
+  function pawnPos(idx,off){
+    var p=ring[((idx%TOTAL)+TOTAL)%TOTAL];
+    return {x:p[0]+(off||0),y:p[1]};
+  }
+  function render(diceVal,msg){
+    var cellsHtml=ring.map(function(p,i){
+      var t=specials[i];
+      var label=t==="letra"?"✏️":t==="cuenta"?"🧮":t==="estrella"?"⭐":"";
+      return '<div class="cell'+(t?" special":"")+'" style="left:'+p[0]+'%;top:'+p[1]+'%;width:6.4%;height:6.4%">'+label+"</div>";
+    }).join("");
+    var mp=pawnPos(me,-1.4),cp=pawnPos(cpu,1.4);
+    var dotsMap={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+    var dots="";
+    for(var d=0;d<9;d++)dots+="<i"+(diceVal&&dotsMap[diceVal].indexOf(d)>=0?' class="on"':"")+"></i>";
+    card().innerHTML='<p class="instr">🎲 Ludo de las letras</p>'
+      +'<p class="sub">'+esc(msg||"Tocá el dado grande para avanzar. En las casillas ✏️ y 🧮 hay desafíos.")+'</p>'
+      +'<p class="sub">Desafíos ganados: <b>'+challengesDone+" de "+goalRounds+'</b> · Vos 🦊 · La compu 🤖</p>'
+      +'<div class="ludo">'
+      +'<div class="home h-tl"><div class="inner"><span class="dotc" style="background:#1e7fd4"></span><span class="dotc" style="background:#1e7fd4"></span><span class="dotc" style="background:#1e7fd4"></span><span class="dotc" style="background:#1e7fd4"></span></div></div>'
+      +'<div class="home h-tr"><div class="inner"><span class="dotc" style="background:#e08a00"></span><span class="dotc" style="background:#e08a00"></span><span class="dotc" style="background:#e08a00"></span><span class="dotc" style="background:#e08a00"></span></div></div>'
+      +'<div class="home h-bl"><div class="inner"><span class="dotc" style="background:#d92b2b"></span><span class="dotc" style="background:#d92b2b"></span><span class="dotc" style="background:#d92b2b"></span><span class="dotc" style="background:#d92b2b"></span></div></div>'
+      +'<div class="home h-br"><div class="inner"><span class="dotc" style="background:#1f9d4d"></span><span class="dotc" style="background:#1f9d4d"></span><span class="dotc" style="background:#1f9d4d"></span><span class="dotc" style="background:#1f9d4d"></span></div></div>'
+      +'<div class="centerstar">⭐</div>'+cellsHtml
+      +'<div class="pawn" style="left:'+mp.x+'%;top:'+mp.y+'%">🦊</div>'
+      +'<div class="pawn cpu" style="left:'+cp.x+'%;top:'+cp.y+'%">🤖</div>'
+      +'</div>'
+      +'<div class="row" style="margin-top:12px"><button class="dice" id="diceBtn" aria-label="Tirar el dado">'+(diceVal?'<span class="dots">'+dots+'</span>':'<span style="font-size:54px">🎲</span>')+'</button>'
+      +'<div style="font-size:19px;font-weight:900;max-width:230px">'+(turn==="me"?"👉 Tu turno: tocá el dado":"🤖 Turno de la compu…")+'</div></div>';
+    var btn=$("diceBtn");
+    if(btn)btn.onclick=function(){if(turn==="me"&&!busy)roll()};
+  }
+  function animatePawn(who,steps,done){
+    var n=0;
+    var iv=setInterval(function(){
+      if(who==="me")me=(me+1)%TOTAL;else cpu=(cpu+1)%TOTAL;
+      n++;tone(500+n*60,0,.08,"triangle");
+      render(steps,who==="me"?("Avanzás "+n+" de "+steps+"…"):("La compu avanza "+n+" de "+steps+"…"));
+      if(n>=steps){clearInterval(iv);done()}
+    },420);
+  }
+  function roll(){
+    busy=true;
+    var val=1+rnd(6);
+    var btn=$("diceBtn");if(btn)btn.classList.add("rolling");
+    sfx("pop");
+    setTimeout(function(){
+      render(val,"¡Salió el "+val+"! Contá: "+Array.from({length:val},function(_,i){return i+1}).join(", "));
+      speak("¡Salió el "+numWord(val)+"! Avanzá "+numWord(val)+" casillas.");
+      setTimeout(function(){
+        animatePawn("me",val,function(){
+          busy=false;
+          landOn(me);
+        });
+      },650);
+    },520);
+  }
+  function landOn(idx){
+    var t=specials[idx];
+    if(t==="estrella"){
+      addStars(3);sfx("win");confetti();
+      render(null,"⭐ ¡Casilla estrella! Ganaste 3 estrellas.");
+      speak("¡Casilla estrella! Ganaste tres estrellas.");
+      setTimeout(cpuTurn,1600);
+    }else if(t==="letra"){
+      render(null,"✏️ ¡Desafío de letras!");
+      speak("Caíste en el desafío de letras. Completá la palabra.");
+      setTimeout(function(){
+        gamePalabra(pick(WORDS),function(){
+          challengesDone++;addStars(2);
+          if(challengesDone>=goalRounds){winLudo();return}
+          render(null,"✅ Desafío ganado ("+challengesDone+" de "+goalRounds+"). Ahora juega la compu.");
+          setTimeout(cpuTurn,1500);
+        });
+      },1200);
+    }else if(t==="cuenta"){
+      render(null,"🧮 ¡Desafío de cuentas!");
+      speak("Caíste en el desafío de cuentas.");
+      setTimeout(function(){
+        gameMate(pick(["suma","resta","tabla","problema"]),true,function(){
+          challengesDone++;addStars(2);
+          if(challengesDone>=goalRounds){winLudo();return}
+          render(null,"✅ Desafío ganado ("+challengesDone+" de "+goalRounds+"). Ahora juega la compu.");
+          setTimeout(cpuTurn,1500);
+        });
+      },1200);
+    }else{
+      render(null,"Casilla tranquila. Ahora juega la compu 🤖");
+      setTimeout(cpuTurn,1200);
+    }
+  }
+  function cpuTurn(){
+    turn="cpu";rounds++;
+    var val=1+rnd(6);
+    render(val,"🤖 La compu tiró el dado… ¡salió el "+val+"!");
+    speak("Turno de la compu. Salió el "+numWord(val)+".");
+    setTimeout(function(){
+      animatePawn("cpu",val,function(){
+        turn="me";
+        render(val,"👉 Tu turno otra vez. Tocá el dado.");
+        speak("Tu turno. Tocá el dado.");
+      });
+    },900);
+  }
+  function winLudo(){
+    confetti();sfx("win");addStars(5);
+    speak("¡Ganaste el Ludo de las letras! Completaste "+numWord(goalRounds)+" desafíos. ¡Campeona!");
+    setTimeout(onWin,900);
+  }
+  render(null);
+  speak("Ludo de las letras. Tocá el dado grande para avanzar. Si caés en una casilla con lápiz, completás una palabra. Si caés en la calculadora, resolvés una cuenta.");
+}
+
+/* ============ TRES EN RAYA ============ */
+function gameTresRaya(quick,onWin){
+  var board=Array(9).fill(""),over=false,wins=0,need=quick?1:2;
+  var lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  function winner(b){
+    for(var i=0;i<lines.length;i++){var L=lines[i];
+      if(b[L[0]]&&b[L[0]]===b[L[1]]&&b[L[1]]===b[L[2]])return{w:b[L[0]],line:L}}
+    return b.indexOf("")<0?{w:"empate"}:null;
+  }
+  function cpuMove(){
+    var empty=board.map(function(v,i){return v?"":i}).filter(function(v){return v!==""});
+    // a veces juega bien, a veces al azar (para que la nena gane seguido)
+    function findWin(sym){
+      for(var i=0;i<empty.length;i++){var b=board.slice();b[empty[i]]=sym;var w=winner(b);if(w&&w.w===sym)return empty[i]}
+      return -1;
+    }
+    var m=findWin("O");
+    if(m<0&&Math.random()<0.75)m=findWin("X");
+    if(m<0)m=pick(empty);
+    board[m]="O";
+  }
+  function render(msg,winLine){
+    card().innerHTML='<p class="instr">Tres en raya: vos sos la ❌ rosa</p>'
+      +'<p class="sub">'+esc(msg||"Tocá una casilla. Juntá 3 en línea para ganar.")+" · Ganadas: "+wins+" de "+need+'</p>'
+      +'<div class="ttt">'+board.map(function(v,i){
+        return '<button data-i="'+i+'" class="'+(v==="X"?"x":v==="O"?"o":"")+(winLine&&winLine.indexOf(i)>=0?" win":"")+'">'+(v==="X"?"✖":v==="O"?"●":"")+"</button>";
+      }).join("")+"</div>";
+    card().querySelectorAll(".ttt button").forEach(function(b){
+      b.onclick=function(){
+        var i=+b.getAttribute("data-i");
+        if(over||board[i])return;
+        board[i]="X";sfx("pop");speak("Equis");
+        var w=winner(board);
+        if(w)return endRound(w);
+        render("🤖 Piensa la compu…");
+        setTimeout(function(){
+          cpuMove();sfx("click");
+          var w2=winner(board);
+          if(w2)return endRound(w2);
+          render("👉 Tu turno");
+        },650);
+      };
+    });
+  }
+  function endRound(w){
+    over=true;
+    if(w.w==="X"){
+      wins++;addStars(3);sfx("win");confetti();
+      render("🏆 ¡Ganaste! Tres en raya.",w.line);
+      speak("¡Ganaste! Tres en raya. Repetí: tres en raya.");
+      setTimeout(function(){
+        if(wins>=need)onWin();
+        else{board=Array(9).fill("");over=false;render("Otra partida. ¡Vos empezás!")}
+      },2200);
+    }else if(w.w==="O"){
+      render("🤖 Ganó la compu esta vez. ¡Otra vez, vos podés!",w.line);
+      speak("Ganó la compu esta vez. Otra vez, vos podés.");
+      setTimeout(function(){board=Array(9).fill("");over=false;render("Nueva partida. ¡Vos empezás!")},2200);
+    }else{
+      render("🤝 ¡Empate! Nadie ganó.");
+      speak("Empate. Otra partida.");
+      setTimeout(function(){board=Array(9).fill("");over=false;render("Nueva partida. ¡Vos empezás!")},2000);
+    }
+  }
+  render();
+  speak("Tres en raya. Vos sos la equis rosa. Tocá una casilla y juntá tres en línea.");
+}
+
+/* ============ ORDENAR COLORES EN TUBOS ============ */
+function gameTubos(quick,onWin){
+  var palette=[
+    {c:"#ff5d8f",n:"rosa"},{c:"#35b6ff",n:"celeste"},{c:"#3ecf6e",n:"verde"},{c:"#ffd93d",n:"amarillo"}
+  ];
+  var cols=shuffle(palette).slice(0,quick?3:4);
+  // cada color 4 capas repartidas; 2 tubos vacíos
+  var layers=[];cols.forEach(function(col){for(var i=0;i<4;i++)layers.push(col)});
+  layers=shuffle(layers);
+  var tubes=[];
+  for(var t=0;t<cols.length;t++)tubes.push(layers.slice(t*4,t*4+4));
+  tubes.push([]);tubes.push([]);
+  var sel=-1;
+  function isDone(tube){return tube.length===4&&tube.every(function(l){return l===tube[0]})}
+  function render(){
+    var html='<p class="instr">Ordená los colores en los tubos</p>'
+      +'<p class="sub">Tocá un tubo y después otro para pasar el color de arriba. Cada tubo tiene que quedar de un solo color.</p>'
+      +'<div class="tubes">';
+    tubes.forEach(function(tube,i){
+      html+='<button class="tube'+(sel===i?" sel":"")+(isDone(tube)?" done":"")+'" data-i="'+i+'" aria-label="tubo '+(i+1)+'">'
+        +tube.map(function(l){return '<span class="layer" style="background:'+l.c+'"></span>'}).join("")
+        +"</button>";
+    });
+    html+='</div><div class="row"><button class="btn orange" id="hintBtn">💡 Ayudame</button>'
+      +'<button class="btn grey" id="resetBtn">↩️ Empezar de nuevo</button></div>';
+    card().innerHTML=html;
+    $("hintBtn").onclick=function(){
+      speak("Pasá el color de arriba a un tubo que tenga el mismo color arriba, o a un tubo vacío.");
+      toast("Mismo color sobre mismo color 💡");
+    };
+    $("resetBtn").onclick=function(){gameTubos(quick,onWin)};
+    card().querySelectorAll(".tube").forEach(function(b){
+      b.onclick=function(){
+        var i=+b.getAttribute("data-i");
+        if(sel<0){
+          if(tubes[i].length){sel=i;sfx("click");speak(tubes[i][tubes[i].length-1].n);render()}
+          return;
+        }
+        if(sel===i){sel=-1;render();return}
+        var from=tubes[sel],to=tubes[i];
+        if(!from.length){sel=-1;render();return}
+        var top=from[from.length-1];
+        if(to.length>=4||(to.length&&to[to.length-1]!==top)){
+          sfx("bad");toast("Ahí no va ese color 🙈");
+          speak("Ahí no va el "+top.n+". Buscá el mismo color o un tubo vacío.");
+          sel=-1;render();return;
+        }
+        // pasar todas las capas iguales de arriba que entren
+        var moved=0;
+        while(from.length&&from[from.length-1]===top&&to.length<4){to.push(from.pop());moved++}
+        sel=-1;sfx("pop");speak(top.n);
+        if(isDone(to)){addStars(2);sfx("good");speak(praise()+" Tubo "+top.n+" completo. Repetí: "+top.n);toast("⭐ ¡Tubo "+top.n+" listo!")}
+        render();
+        if(tubes.every(function(tb){return tb.length===0||isDone(tb)})){
+          setTimeout(function(){
+            speak("¡Todos los colores ordenados! "+cols.map(function(c){return c.n}).join(", ")+". Repetí los colores.");
+            onWin();
+          },900);
+        }
+      };
+    });
+  }
+  render();
+  speak("Ordená los colores en los tubos. Tocá un tubo y después otro para pasar el color de arriba.");
+}
+
+/* ============ CONECTAR / JUNTAR FICHAS IGUALES ============ */
+function gameFichas(quick,onWin){
+  var fruits=[
+    {e:"🍒",w:"cereza"},{e:"🍓",w:"frutilla"},{e:"🍋",w:"limón"},{e:"🍎",w:"manzana"},
+    {e:"🥕",w:"zanahoria"},{e:"🍇",w:"uva"},{e:"🍌",w:"banana"},{e:"🍐",w:"pera"}
+  ];
+  var kinds=shuffle(fruits).slice(0,quick?4:6);
+  var bag=[];kinds.forEach(function(k){for(var i=0;i<3;i++)bag.push(k)});
+  bag=shuffle(bag);
+  var tray=[],removed=0;
+  function render(){
+    var html='<p class="instr">Juntá 3 fichas iguales</p>'
+      +'<p class="sub">Tocá fichas para bajarlas a la bandeja. Con 3 iguales, desaparecen.</p>'
+      +'<div class="tiles-grid">'
+      +bag.map(function(k,i){
+        return '<button class="tg'+(k?"":" gone")+'" data-i="'+i+'">'+(k?k.e:"")+"</button>";
+      }).join("")
+      +'</div><p class="sub">Tu bandeja</p><div class="tray">'
+      +(tray.length?tray.map(function(k){return '<span class="tg">'+k.e+"</span>"}).join(""):'<span style="font-size:17px;font-weight:800;color:#8492c4;align-self:center">vacía</span>')
+      +"</div>";
+    card().innerHTML=html;
+    card().querySelectorAll(".tiles-grid .tg").forEach(function(b){
+      b.onclick=function(){
+        var i=+b.getAttribute("data-i"),k=bag[i];
+        if(!k)return;
+        if(tray.length>=6){sfx("bad");toast("Bandeja llena 🙈");speak("La bandeja está llena. Buscá tres iguales.");return}
+        bag[i]=null;tray.push(k);sfx("pop");speak(k.w);
+        var count=tray.filter(function(x){return x===k}).length;
+        if(count===3){
+          tray=tray.filter(function(x){return x!==k});
+          removed+=3;addStars(2);sfx("good");
+          speak(praise()+" Tres de "+k.w+". Repetí: "+k.w);
+          toast("⭐ ¡3 de "+k.w+"!");
+        }
+        render();
+        if(removed>=kinds.length*3)setTimeout(onWin,800);
+      };
+    });
+  }
+  render();
+  speak("Juntá tres fichas iguales. Tocá las frutas para bajarlas a la bandeja.");
+}
+
+/* ============ SACAR EL PASADOR ============ */
+function gamePasador(quick,onWin){
+  var word=pick(WORDS.filter(function(w){return stripAccents(w.w).length<=4}));
+  var letters=stripAccents(word.w).toUpperCase().split("");
+  var balls=letters.map(function(ch,i){return{ch:ch,order:i}});
+  // posiciones dentro del frasco
+  var pos=[[52,34],[118,30],[84,84],[40,96],[128,92],[84,140]];
+  var pinTop=218,pulled=false;
+  var html='<p class="instr">Sacá el pasador y caen las letras de <b>'+esc(word.w.toUpperCase())+'</b> '+word.e+'</p>'
+    +'<p class="sub">Tocá el pasador gris. Después ordená las letras que caen.</p>'
+    +'<div class="pinwrap"><div class="jar"></div>'
+    +balls.map(function(b,i){
+      return '<div class="ball" id="ball'+i+'" style="left:'+pos[i][0]+'px;top:'+pos[i][1]+'px;background:'+COLORS[i%COLORS.length]+'">'+b.ch+"</div>";
+    }).join("")
+    +'<button class="pinbar" id="pin" style="top:'+pinTop+'px" aria-label="sacar el pasador"></button>'
+    +'<div class="bucket">🧺</div></div><div id="pinAfter"></div>';
+  card().innerHTML=html;
+  speak("Sacá el pasador para que caigan las letras de "+word.w+".");
+  $("pin").onclick=function(){
+    if(pulled)return;pulled=true;
+    $("pin").classList.add("out");sfx("pop");tone(400,0,.2,"triangle");
+    balls.forEach(function(b,i){
+      var el=$("ball"+i);
+      setTimeout(function(){
+        el.style.top=(300+((i%3)*8))+"px";
+        el.style.left=(140+((i*37)%110))+"px";
+        tone(700+i*90,0,.12,"triangle");
+      },i*160);
+    });
+    setTimeout(function(){orderLetters()},900);
+  };
+  function orderLetters(){
+    var shuffled=shuffle(balls),step=0;
+    speak("Cayeron las letras. Ahora tocalas en orden para formar "+word.w+". Primero la "+letters[0]);
+    $("pinAfter").innerHTML='<p class="instr">Tocá las letras en orden: '+esc(word.w.toUpperCase())+'</p>'
+      +'<div class="tiles">'+shuffled.map(function(b,i){
+        return '<button class="ltile" data-i="'+i+'" style="background:'+COLORS[i%COLORS.length]+'">'+b.ch+"</button>";
+      }).join("")+"</div>";
+    $("pinAfter").querySelectorAll(".ltile").forEach(function(btn){
+      btn.onclick=function(){
+        var b=shuffled[+btn.getAttribute("data-i")];
+        if(b.order===step){
+          btn.classList.add("used");step++;sfx("good");speak(b.ch);
+          if(step>=letters.length){
+            addStars(3);confetti();
+            speak(praise()+" Formaste "+word.w+". Repetí: "+word.w);
+            setTimeout(onWin,1500);
+          }
+        }else{
+          sfx("bad");btn.classList.add("shake");
+          speak("Esa es la "+b.ch+". Buscá la "+letters[step]);
+          setTimeout(function(){btn.classList.remove("shake")},450);
+        }
+      };
+    });
+  }
+}
+
+/* ============ MENÚ PRINCIPAL ============ */
+var MENU=[
+ {ic:"🎲",t:"Ludo de las letras",s:"dado, fichas y desafíos",cls:"c-violet",title:"🎲 Ludo de las letras",
+  run:function(){var again=function(){gameLudo(false,function(){finishGame("¡Ganaste el Ludo!","Completaste los desafíos del tablero.","¡Ganaste el Ludo de las letras!",again)})};again()}},
+ {ic:"🔤",t:"Abecedario",s:"todas las letras con voz",cls:"c-pink",title:"🔤 El abecedario",
+  run:function(){gameAbecedario()}},
+ {ic:"✏️",t:"Completar palabras",s:"m _ m _ → mamá",cls:"c-orange",title:"✏️ Completá la palabra",
+  run:function(){gamePalabra(pick(WORDS),function(){finishGame("¡Palabra completa!","Leíste la palabra entera.","¡Palabra completa!",function(){gamePalabra(pick(WORDS),function(){finishGame("¡Otra palabra!","Seguís leyendo genial.","¡Otra palabra completa!",function(){show("screen-home")})})})})}},
+ {ic:"🧮",t:"Matemáticas",s:"sumar, restar, tablas",cls:"c-green",title:"🧮 Matemáticas",
+  run:function(){mateMenu()}},
+ {ic:"🛒",t:"Ordenar la tienda",s:"juntá 3 iguales",cls:"c-blue",title:"🛒 Ordenar la tienda",
+  run:function(){gameTienda(false,function(){finishGame("¡Tienda ordenada!","Juntaste todos los objetos.","¡Tienda ordenada!",function(){gameTienda(false,function(){finishGame("¡Tienda ordenada!","Otra vez perfecta.","¡Tienda ordenada!",function(){show("screen-home")})})})})}},
+ {ic:"🔍",t:"Sopa de letras",s:"buscá palabras",cls:"c-teal",title:"🔍 Sopa de letras",
+  run:function(){gameSopa(false,function(){finishGame("¡Sopa completa!","Encontraste todas las palabras.","¡Sopa de letras completa!",function(){show("screen-home")})})}},
+ {ic:"❌⭕",t:"Tres en raya",s:"contra la compu",cls:"c-red",title:"❌ Tres en raya",
+  run:function(){gameTresRaya(false,function(){finishGame("¡Campeona del tres en raya!","Le ganaste a la compu.","¡Campeona del tres en raya!",function(){show("screen-home")})})}},
+ {ic:"🧪",t:"Colores en tubos",s:"ordená los colores",cls:"c-violet",title:"🧪 Colores en tubos",
+  run:function(){gameTubos(false,function(){finishGame("¡Colores ordenados!","Cada tubo quedó de un color.","¡Colores ordenados!",function(){show("screen-home")})})}},
+ {ic:"🍒",t:"Juntar 3 fichas",s:"frutas iguales",cls:"c-pink",title:"🍒 Juntar 3 fichas",
+  run:function(){gameFichas(false,function(){finishGame("¡Todas las fichas!","Juntaste de a tres.","¡Todas las fichas juntadas!",function(){show("screen-home")})})}},
+ {ic:"📌",t:"Sacar el pasador",s:"caen las letras",cls:"c-yellow",title:"📌 Sacar el pasador",
+  run:function(){gamePasador(false,function(){finishGame("¡Palabra formada!","Ordenaste las letras que cayeron.","¡Palabra formada!",function(){show("screen-home")})})}},
+ {ic:"🔩",t:"Tornillos mágicos",s:"descubrí la letra",cls:"c-orange",title:"🔩 Tornillos mágicos",
+  run:function(){gameTornillos(false,function(){finishGame("¡Letra descubierta!","Sacaste todos los tornillos.","¡Letra descubierta!",function(){show("screen-home")})})}},
+ {ic:"🚀",t:"Nave de globos",s:"reventá el correcto",cls:"c-blue",title:"🚀 Nave de globos",
+  run:function(){gameNave(false,function(){finishGame("¡Misión cumplida!","Reventaste los globos correctos.","¡Misión cumplida!",function(){show("screen-home")})})}},
+ {ic:"🧊",t:"Bloques de números",s:"2 + 2 = 4",cls:"c-teal",title:"🧊 Bloques de números",
+  run:function(){gameBloques(false,function(){finishGame("¡Bloque gigante!","Llegaste a la meta.","¡Bloque gigante! Llegaste a la meta.",function(){show("screen-home")})})}},
+ {ic:"🏰",t:"El castillo",s:"contá ayudantes",cls:"c-green",title:"🏰 El castillo",
+  run:function(){gameCastillo(false,function(){finishGame("¡Castillo defendido!","Contaste todos los ayudantes.","¡Castillo defendido!",function(){show("screen-home")})})}},
+ {ic:"🟧",t:"Cubito come-letras",s:"comé la palabra",cls:"c-red",title:"🟧 Cubito come-letras",
+  run:function(){gameCubito(false,function(){finishGame("¡Cubito contento!","Se comió la palabra entera.","¡Cubito contento!",function(){show("screen-home")})})}}
+];
+function buildMenu(){
+  $("menu").innerHTML=MENU.map(function(m,i){
+    return '<button class="tile '+m.cls+'" data-i="'+i+'"><span class="ic">'+m.ic+'</span><span class="t">'+m.t+'</span><span class="s">'+m.s+"</span></button>";
+  }).join("");
+  $("menu").querySelectorAll(".tile").forEach(function(b){
+    b.onclick=function(){
+      var m=MENU[+b.getAttribute("data-i")];
+      adventure=null;sfx("click");
+      openGame(m.title);m.run();
+    };
+  });
+}
+$("adventureBtn").onclick=function(){sfx("click");startAdventure()};
+$("backBtn").onclick=function(){
+  adventure=null;
+  if("speechSynthesis" in window)speechSynthesis.cancel();
+  show("screen-home");
+};
+$("sayBtn").onclick=function(){if(lastSay)speak(lastSay)};
+$("voiceBtn").onclick=function(){
+  voiceOn=!voiceOn;
+  this.textContent=voiceOn?"🔊":"🔇";
+  if(!voiceOn&&"speechSynthesis" in window)speechSynthesis.cancel();
+  toast(voiceOn?"Voz activada 🔊":"Voz apagada 🔇");
+  if(voiceOn)speak("Hola. Tocá un juego para empezar.");
+};
+$("soundBtn").onclick=function(){
+  soundOn=!soundOn;
+  this.textContent=soundOn?"🎵":"🔕";
+  toast(soundOn?"Sonidos activados 🎵":"Sonidos apagados 🔕");
+  if(soundOn)sfx("good");
+};
+buildMenu();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
