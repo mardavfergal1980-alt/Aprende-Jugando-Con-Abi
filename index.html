@@ -325,6 +325,29 @@ function rnd(n){return Math.floor(Math.random()*n)}
 function pick(a){return a[rnd(a.length)]}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=rnd(i+1),t=a[i];a[i]=a[j];a[j]=t}return a}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+/* Bolsa sin repetición: se baraja todo el banco y se va sacando de a uno;
+   ningún ítem vuelve a salir hasta agotar la bolsa, y al rebarajar
+   tampoco se repite enseguida el último que salió. */
+var bolsas={},bolsaUltimo={};
+function bolsaTake(key,arr,n){
+  if(!arr||!arr.length)return [];
+  var q=bolsas[key],out=[];
+  while(out.length<n){
+    if(!q||!q.length){
+      /* al rebarajar, no repetir los que ya salieron en esta misma toma */
+      var resto=arr.filter(function(x){return out.indexOf(x)<0});
+      if(!resto.length)resto=arr.slice();
+      q=shuffle(resto);
+      if(resto.length>1&&q[q.length-1]===bolsaUltimo[key]){var t=q[q.length-1];q[q.length-1]=q[0];q[0]=t}
+      bolsas[key]=q;
+    }
+    var item=q.pop();
+    bolsaUltimo[key]=item;
+    out.push(item);
+  }
+  return out;
+}
+function bolsaPick(key,arr){return bolsaTake(key,arr,1)[0]}
 var COLORS=["#ff5d8f","#ff9f2e","#3ecf6e","#35b6ff","#8b6cff","#ff6b6b","#12b5a5","#ffb400"];
 var stars=0, voiceOn=true, soundOn=true, lastSay="";
 function addStars(n){stars+=n;$("starCount").textContent=stars}
@@ -447,6 +470,493 @@ var ABC_WORDS={
  Y:[["yoyo","🪀"],["yema","🍳"],["yerba","🧉"],["yacaré","🐊"],["yegua","🐴"],["yogur","🥛"]],
  Z:[["zapato","👟"],["zorro","🦊"],["zanahoria","🥕"],["zapallo","🎃"],["zoo","🦁"],["zapote","🍑"]]
 };
+/*__BANCO_INICIO__*/
+/* ============ BANCO GRANDE DE PALABRAS Y ORACIONES ============
+   Mucha variedad para practicar todos los días sin memorizar:
+   - WORDS crece con decenas de palabras nuevas (con dibujo y sílabas).
+   - DICTADO: 260 ítems únicos en 3 niveles (palabras, oraciones
+     cortitas de 3 palabras y oraciones más largas), combinando
+     bancos de sujetos, verbos, objetos y lugares con oraciones
+     escritas a mano. Todo se sirve con bolsa sin repetición. */
+var WORDS_EXTRA=[
+ {w:"abuela",e:"👵",s:"a-bue-la",cat:"familia"},{w:"abuelo",e:"👴",s:"a-bue-lo",cat:"familia"},
+ {w:"hermana",e:"👧",s:"her-ma-na",cat:"familia"},{w:"hermano",e:"👦",s:"her-ma-no",cat:"familia"},
+ {w:"tío",e:"👨",s:"tí-o",cat:"familia"},{w:"prima",e:"👧",s:"pri-ma",cat:"familia"},
+ {w:"primo",e:"👦",s:"pri-mo",cat:"familia"},{w:"nena",e:"👧",s:"ne-na",cat:"familia"},
+ {w:"nene",e:"👦",s:"ne-ne",cat:"familia"},{w:"amiga",e:"👧",s:"a-mi-ga",cat:"familia"},
+ {w:"amigo",e:"👦",s:"a-mi-go",cat:"familia"},
+ {w:"caballo",e:"🐴",s:"ca-ba-llo",cat:"animales"},{w:"conejo",e:"🐰",s:"co-ne-jo",cat:"animales"},
+ {w:"gallina",e:"🐔",s:"ga-lli-na",cat:"animales"},{w:"oveja",e:"🐑",s:"o-ve-ja",cat:"animales"},
+ {w:"tortuga",e:"🐢",s:"tor-tu-ga",cat:"animales"},{w:"mariposa",e:"🦋",s:"ma-ri-po-sa",cat:"animales"},
+ {w:"abeja",e:"🐝",s:"a-be-ja",cat:"animales"},{w:"elefante",e:"🐘",s:"e-le-fan-te",cat:"animales"},
+ {w:"jirafa",e:"🦒",s:"ji-ra-fa",cat:"animales"},{w:"cerdo",e:"🐷",s:"cer-do",cat:"animales"},
+ {w:"lobo",e:"🐺",s:"lo-bo",cat:"animales"},{w:"zorro",e:"🦊",s:"zo-rro",cat:"animales"},
+ {w:"ratón",e:"🐭",s:"ra-tón",cat:"animales"},{w:"sapo",e:"🐸",s:"sa-po",cat:"animales"},
+ {w:"gallo",e:"🐓",s:"ga-llo",cat:"animales"},{w:"burro",e:"🫏",s:"bu-rro",cat:"animales"},
+ {w:"ballena",e:"🐳",s:"ba-lle-na",cat:"animales"},{w:"delfín",e:"🐬",s:"del-fín",cat:"animales"},
+ {w:"tigre",e:"🐯",s:"ti-gre",cat:"animales"},{w:"cebra",e:"🦓",s:"ce-bra",cat:"animales"},
+ {w:"goma",e:"🧽",s:"go-ma",cat:"escuela"},{w:"regla",e:"📏",s:"re-gla",cat:"escuela"},
+ {w:"tijera",e:"✂️",s:"ti-je-ra",cat:"escuela"},{w:"papel",e:"📄",s:"pa-pel",cat:"escuela"},
+ {w:"crayón",e:"🖍️",s:"cra-yón",cat:"escuela"},{w:"mapa",e:"🗺️",s:"ma-pa",cat:"escuela"},
+ {w:"silla",e:"🪑",s:"si-lla",cat:"escuela"},{w:"maestra",e:"👩‍🏫",s:"ma-es-tra",cat:"escuela"},
+ {w:"escuela",e:"🏫",s:"es-cue-la",cat:"escuela"},{w:"tarea",e:"📝",s:"ta-re-a",cat:"escuela"},
+ {w:"dibujo",e:"🎨",s:"di-bu-jo",cat:"escuela"},{w:"cuento",e:"📖",s:"cuen-to",cat:"escuela"},
+ {w:"globo",e:"🎈",s:"glo-bo",cat:"juguetes"},{w:"dado",e:"🎲",s:"da-do",cat:"juguetes"},
+ {w:"muñeca",e:"🪆",s:"mu-ñe-ca",cat:"juguetes"},{w:"osito",e:"🧸",s:"o-si-to",cat:"juguetes"},
+ {w:"yoyo",e:"🪀",s:"yo-yo",cat:"juguetes"},{w:"cometa",e:"🪁",s:"co-me-ta",cat:"juguetes"},
+ {w:"torta",e:"🎂",s:"tor-ta",cat:"comida"},{w:"sopa",e:"🍲",s:"so-pa",cat:"comida"},
+ {w:"arroz",e:"🍚",s:"a-rroz",cat:"comida"},{w:"fideo",e:"🍝",s:"fi-de-o",cat:"comida"},
+ {w:"pollo",e:"🍗",s:"po-llo",cat:"comida"},{w:"pescado",e:"🐟",s:"pes-ca-do",cat:"comida"},
+ {w:"tomate",e:"🍅",s:"to-ma-te",cat:"comida"},{w:"papa",e:"🥔",s:"pa-pa",cat:"comida"},
+ {w:"zanahoria",e:"🥕",s:"za-na-ho-ria",cat:"comida"},{w:"sandía",e:"🍉",s:"san-dí-a",cat:"comida"},
+ {w:"limón",e:"🍋",s:"li-món",cat:"comida"},{w:"naranja",e:"🍊",s:"na-ran-ja",cat:"comida"},
+ {w:"frutilla",e:"🍓",s:"fru-ti-lla",cat:"comida"},{w:"cereza",e:"🍒",s:"ce-re-za",cat:"comida"},
+ {w:"miel",e:"🍯",s:"miel",cat:"comida"},{w:"jugo",e:"🧃",s:"ju-go",cat:"comida"},
+ {w:"helado",e:"🍦",s:"he-la-do",cat:"comida"},{w:"galletita",e:"🍪",s:"ga-lle-ti-ta",cat:"comida"},
+ {w:"chipa",e:"🥯",s:"chi-pa",cat:"comida"},{w:"tereré",e:"🧉",s:"te-re-ré",cat:"comida"},
+ {w:"estrella",e:"⭐",s:"es-tre-lla",cat:"naturaleza"},{w:"cielo",e:"🌤️",s:"cie-lo",cat:"naturaleza"},
+ {w:"río",e:"🏞️",s:"rí-o",cat:"naturaleza"},{w:"hoja",e:"🍃",s:"ho-ja",cat:"naturaleza"},
+ {w:"pasto",e:"🌿",s:"pas-to",cat:"naturaleza"},{w:"piedra",e:"🪨",s:"pie-dra",cat:"naturaleza"},
+ {w:"arena",e:"🏖️",s:"a-re-na",cat:"naturaleza"},{w:"lluvia",e:"🌧️",s:"llu-via",cat:"naturaleza"},
+ {w:"viento",e:"🌬️",s:"vien-to",cat:"naturaleza"},{w:"fuego",e:"🔥",s:"fue-go",cat:"naturaleza"},
+ {w:"tierra",e:"🌍",s:"tie-rra",cat:"naturaleza"},{w:"semilla",e:"🌱",s:"se-mi-lla",cat:"naturaleza"},
+ {w:"girasol",e:"🌻",s:"gi-ra-sol",cat:"naturaleza"},{w:"arcoíris",e:"🌈",s:"ar-co-í-ris",cat:"naturaleza"},
+ {w:"ventana",e:"🪟",s:"ven-ta-na",cat:"casa"},{w:"cocina",e:"🍳",s:"co-ci-na",cat:"casa"},
+ {w:"baño",e:"🛁",s:"ba-ño",cat:"casa"},{w:"reloj",e:"⏰",s:"re-loj",cat:"casa"},
+ {w:"llave",e:"🔑",s:"lla-ve",cat:"casa"},{w:"plato",e:"🍽️",s:"pla-to",cat:"casa"},
+ {w:"cuchara",e:"🥄",s:"cu-cha-ra",cat:"casa"},{w:"tenedor",e:"🍴",s:"te-ne-dor",cat:"casa"},
+ {w:"jabón",e:"🧼",s:"ja-bón",cat:"casa"},{w:"cepillo",e:"🪥",s:"ce-pi-llo",cat:"casa"},
+ {w:"espejo",e:"🪞",s:"es-pe-jo",cat:"casa"},{w:"lámpara",e:"💡",s:"lám-pa-ra",cat:"casa"},
+ {w:"sillón",e:"🛋️",s:"si-llón",cat:"casa"},{w:"techo",e:"🏠",s:"te-cho",cat:"casa"},
+ {w:"amarillo",e:"🟡",s:"a-ma-ri-llo",cat:"colores"},{w:"celeste",e:"🩵",s:"ce-les-te",cat:"colores"},
+ {w:"violeta",e:"🟣",s:"vio-le-ta",cat:"colores"},{w:"blanco",e:"⚪",s:"blan-co",cat:"colores"},
+ {w:"negro",e:"⚫",s:"ne-gro",cat:"colores"},{w:"gris",e:"🩶",s:"gris",cat:"colores"},
+ {w:"marrón",e:"🟤",s:"ma-rrón",cat:"colores"},
+ {w:"nariz",e:"👃",s:"na-riz",cat:"cuerpo"},{w:"oreja",e:"👂",s:"o-re-ja",cat:"cuerpo"},
+ {w:"dedo",e:"☝️",s:"de-do",cat:"cuerpo"},{w:"pelo",e:"💇",s:"pe-lo",cat:"cuerpo"},
+ {w:"diente",e:"🦷",s:"dien-te",cat:"cuerpo"},{w:"lengua",e:"👅",s:"len-gua",cat:"cuerpo"},
+ {w:"brazo",e:"💪",s:"bra-zo",cat:"cuerpo"},{w:"pierna",e:"🦵",s:"pier-na",cat:"cuerpo"},
+ {w:"cabeza",e:"🗣️",s:"ca-be-za",cat:"cuerpo"},{w:"corazón",e:"❤️",s:"co-ra-zón",cat:"cuerpo"},
+ {w:"auto",e:"🚗",s:"au-to",cat:"transporte"},{w:"tren",e:"🚂",s:"tren",cat:"transporte"},
+ {w:"barco",e:"⛵",s:"bar-co",cat:"transporte"},{w:"avión",e:"✈️",s:"a-vión",cat:"transporte"},
+ {w:"bici",e:"🚲",s:"bi-ci",cat:"transporte"},{w:"moto",e:"🏍️",s:"mo-to",cat:"transporte"},
+ {w:"colectivo",e:"🚌",s:"co-lec-ti-vo",cat:"transporte"},{w:"camión",e:"🚚",s:"ca-mión",cat:"transporte"},
+ {w:"zapato",e:"👟",s:"za-pa-to",cat:"ropa"},{w:"remera",e:"👕",s:"re-me-ra",cat:"ropa"},
+ {w:"gorra",e:"🧢",s:"go-rra",cat:"ropa"},{w:"vestido",e:"👗",s:"ves-ti-do",cat:"ropa"},
+ {w:"medias",e:"🧦",s:"me-dias",cat:"ropa"},{w:"campera",e:"🧥",s:"cam-pe-ra",cat:"ropa"},
+ {w:"plaza",e:"🎠",s:"pla-za",cat:"lugares"},{w:"parque",e:"🎡",s:"par-que",cat:"lugares"},
+ {w:"playa",e:"🏖️",s:"pla-ya",cat:"lugares"},{w:"campo",e:"🌾",s:"cam-po",cat:"lugares"},
+ {w:"tienda",e:"🏪",s:"tien-da",cat:"lugares"},{w:"granja",e:"🚜",s:"gran-ja",cat:"lugares"}
+];
+WORDS=WORDS.concat(WORDS_EXTRA);
+
+/* Más palabras para cada letra del abecedario */
+var ABC_EXTRA={
+ A:[["águila","🦅"],["anillo","💍"],["arcoíris","🌈"]],
+ B:[["beso","💋"],["bici","🚲"],["botón","🔘"]],
+ C:[["cama","🛏️"],["cereza","🍒"],["cielo","🌤️"],["cuchara","🥄"]],
+ D:[["dibujo","🎨"],["dragón","🐉"]],
+ E:[["empanada","🥟"],["escalera","🪜"]],
+ F:[["fideo","🍝"],["flecha","🏹"],["flauta","🪈"]],
+ G:[["gallo","🐓"],["gorra","🧢"],["goma","🧽"],["granja","🚜"]],
+ H:[["helado","🍦"],["hada","🧚"],["hueso","🦴"]],
+ I:[["idea","💡"],["invierno","❄️"]],
+ J:[["joya","💎"],["jinete","🏇"]],
+ L:[["limón","🍋"],["llave","🔑"],["lámpara","💡"],["lobo","🐺"]],
+ M:[["muñeca","🪆"],["miel","🍯"],["mapa","🗺️"]],
+ N:[["nieve","❄️"],["nuez","🌰"],["nena","👧"]],
+ O:[["ovillo","🧶"],["oruga","🐛"]],
+ P:[["pollo","🍗"],["papa","🥔"],["papel","📄"],["parque","🎡"]],
+ Q:[["quimono","👘"]],
+ R:[["ratón","🐭"],["regla","📏"],["robot","🤖"]],
+ S:[["sapo","🐸"],["semilla","🌱"],["sillón","🛋️"]],
+ T:[["torta","🎂"],["tijera","✂️"],["tambor","🥁"]],
+ U:[["universo","🌌"]],
+ V:[["vestido","👗"],["viento","🌬️"]],
+ Y:[["yate","🛥️"],["yuyo","🌿"]],
+ Z:[["zapatilla","👟"]]
+};
+Object.keys(ABC_EXTRA).forEach(function(k){
+  if(ABC_WORDS[k])ABC_WORDS[k]=ABC_WORDS[k].concat(ABC_EXTRA[k]);
+});
+
+/* Sopa de letras: muchos temas, muchas palabras por tema */
+var SOPA_THEMES={
+ familia:["MAMÁ","PAPÁ","BEBÉ","TÍA","TÍO","NENA","NENE","HIJA","HIJO","ABUELA","ABUELO","PRIMA","PRIMO","AMIGA","AMIGO"],
+ animales:["GATO","PATO","OSO","RANA","LEÓN","VACA","PEZ","MONO","LOBO","ZORRO","SAPO","TIGRE","CEBRA","BURRO","GALLO","CERDO","CONEJO","CABALLO","OVEJA","TORTUGA","ABEJA","JIRAFA","BALLENA"],
+ escuela:["MESA","LIBRO","LÁPIZ","GOMA","SILLA","MAPA","TIZA","REGLA","PAPEL","DADO","GLOBO","CUENTO","TAREA","DIBUJO","MOCHILA"],
+ comida:["PAN","PERA","UVA","QUESO","SOPA","LECHE","HUEVO","MIEL","ARROZ","TORTA","POLLO","PAPA","LIMÓN","JUGO","CHIPA","HELADO","TOMATE","BANANA"],
+ colores:["ROJO","AZUL","ROSA","VERDE","NEGRO","GRIS","LILA","BLANCO","CELESTE","VIOLETA","MARRÓN","DORADO"],
+ naturaleza:["SOL","LUNA","FLOR","MAR","RÍO","NUBE","HOJA","CIELO","ÁRBOL","PASTO","PIEDRA","ARENA","LLUVIA","VIENTO","FUEGO"],
+ casa:["CASA","CAMA","VASO","SILLA","BAÑO","TECHO","PUERTA","COCINA","PLATO","LLAVE","RELOJ","JABÓN","ESPEJO"],
+ cuerpo:["MANO","OJO","PIE","BOCA","NARIZ","OREJA","DEDO","PELO","DIENTE","LENGUA","BRAZO","PIERNA","CABEZA"],
+ transporte:["AUTO","TREN","BARCO","AVIÓN","BICI","MOTO","CAMIÓN","COCHE","RUEDA","TRACTOR","LANCHA","VELERO"],
+ juguetes:["PELOTA","MUÑECA","OSITO","YOYO","COMETA","DADO","GLOBO","TROMPO","BLOQUES","CUENTO","PELUCHE"]
+};
+
+/* Tienda y fichas: más objetos para rotar */
+var TIENDA_ITEMS=[
+ {e:"🎒",w:"mochila",s:"mo-chi-la"},{e:"🍎",w:"manzana",s:"man-za-na"},
+ {e:"⚽",w:"pelota",s:"pe-lo-ta"},{e:"🧸",w:"osito",s:"o-si-to"},
+ {e:"🍌",w:"banana",s:"ba-na-na"},{e:"📚",w:"libro",s:"li-bro"},
+ {e:"🎈",w:"globo",s:"glo-bo"},{e:"🧢",w:"gorra",s:"go-rra"},
+ {e:"🍪",w:"galletita",s:"ga-lle-ti-ta"},{e:"🪀",w:"yoyo",s:"yo-yo"},
+ {e:"🚗",w:"autito",s:"au-ti-to"},{e:"🍓",w:"frutilla",s:"fru-ti-lla"},
+ {e:"✏️",w:"lápiz",s:"lá-piz"},{e:"🪆",w:"muñeca",s:"mu-ñe-ca"}
+];
+var FICHAS_ITEMS=[
+ {e:"🍒",w:"cereza"},{e:"🍓",w:"frutilla"},{e:"🍋",w:"limón"},{e:"🍎",w:"manzana"},
+ {e:"🥕",w:"zanahoria"},{e:"🍇",w:"uva"},{e:"🍌",w:"banana"},{e:"🍐",w:"pera"},
+ {e:"🍉",w:"sandía"},{e:"🍊",w:"naranja"},{e:"🍅",w:"tomate"},{e:"🥔",w:"papa"}
+];
+
+/* Problemitas: más objetos, nombres y formas de preguntar */
+var PROB_OBJS=[
+ {e:"🍎",n:"manzanas",g:"f"},{e:"⚽",n:"pelotas",g:"f"},{e:"🎈",n:"globos",g:"m"},
+ {e:"🍪",n:"galletitas",g:"f"},{e:"🐶",n:"perritos",g:"m"},{e:"🌸",n:"flores",g:"f"},
+ {e:"✏️",n:"lápices",g:"m"},{e:"🧸",n:"ositos",g:"m"},{e:"🍬",n:"caramelos",g:"m"},
+ {e:"⭐",n:"estrellitas",g:"f"},{e:"🍊",n:"naranjas",g:"f"},{e:"🍌",n:"bananas",g:"f"},
+ {e:"📚",n:"libros",g:"m"},{e:"🪆",n:"muñecas",g:"f"},{e:"🚗",n:"autitos",g:"m"},
+ {e:"🖍️",n:"crayones",g:"m"}
+];
+var PROB_NAMES=["Luna","Mateo","Sofía","Benjamín","Valentina","Thiago","Abi","Rafa","Ana","Emma","Lucas","Martina","Santiago","Isabella"];
+var lastMateKey={},lastProblemKey="";
+
+/* ---- Oraciones escritas a mano ---- */
+var HAND_SENTENCES=[
+ {t:"Mi mamá me ama",e:"👩❤️",s:"mi ma-má me a-ma"},
+ {t:"Mi papá me ama",e:"👨❤️",s:"mi pa-pá me a-ma"},
+ {t:"La luna sale",e:"🌙",s:"la lu-na sa-le"},
+ {t:"El sol sale",e:"☀️",s:"el sol sa-le"},
+ {t:"Mi gato come",e:"🐱🍽️",s:"mi ga-to co-me"},
+ {t:"La vaca come pasto",e:"🐮🌿",s:"la va-ca co-me pas-to"},
+ {t:"Ana lee un libro",e:"👧📚",s:"a-na le-e un li-bro"},
+ {t:"El pato nada",e:"🦆💧",s:"el pa-to na-da"},
+ {t:"Mi casa es linda",e:"🏠🌸",s:"mi ca-sa es lin-da"},
+ {t:"La flor es rosa",e:"🌸",s:"la flor es ro-sa"},
+ {t:"El perro corre",e:"🐶💨",s:"el pe-rro co-rre"},
+ {t:"Mamá hace pan",e:"👩🍞",s:"ma-má ha-ce pan"},
+ {t:"Papá toma tereré",e:"👨🧉",s:"pa-pá to-ma te-re-ré"},
+ {t:"Yo leo muy bien",e:"📖⭐",s:"yo le-o muy bien"},
+ {t:"La rana salta",e:"🐸",s:"la ra-na sal-ta"},
+ {t:"El pez nada en el mar",e:"🐠🌊",s:"el pez na-da en el mar"},
+ {t:"Abi abraza a su mamá",e:"👧👩",s:"a-bi a-bra-za a su ma-má"},
+ {t:"Abi abraza a su papá",e:"👧👨",s:"a-bi a-bra-za a su pa-pá"},
+ {t:"Yo amo a mi familia",e:"❤️",s:"yo a-mo a mi fa-mi-lia"},
+ {t:"Me lavo las manos",e:"🧼✋",s:"me la-vo las ma-nos"},
+ {t:"Me cepillo los dientes",e:"🪥",s:"me ce-pi-llo los dien-tes"},
+ {t:"Tomo agua todos los días",e:"💧",s:"to-mo a-gua to-dos los dí-as"},
+ {t:"En la escuela aprendo mucho",e:"🏫",s:"en la es-cue-la a-pren-do mu-cho"},
+ {t:"La maestra nos lee un cuento",e:"👩‍🏫📖",s:"la ma-es-tra nos le-e un cuen-to"},
+ {t:"Jugamos en la plaza con amigos",e:"🎠",s:"ju-ga-mos en la pla-za con a-mi-gos"},
+ {t:"El tereré es de Paraguay",e:"🧉🇵🇾",s:"el te-re-ré es de pa-ra-guay"},
+ {t:"La chipa es muy rica",e:"🥯",s:"la chi-pa es muy ri-ca"},
+ {t:"Mi abuela hace chipa rica",e:"👵🥯",s:"mi a-bue-la ha-ce chi-pa ri-ca"},
+ {t:"El río Paraguay es grande",e:"🏞️",s:"el rí-o pa-ra-guay es gran-de"},
+ {t:"En verano hace mucho calor",e:"☀️",s:"en ve-ra-no ha-ce mu-cho ca-lor"},
+ {t:"Cuando llueve uso paraguas",e:"☂️",s:"cuan-do llue-ve u-so pa-ra-guas"},
+ {t:"La lluvia moja las plantas",e:"🌧️🌱",s:"la llu-via mo-ja las plan-tas"},
+ {t:"El viento mueve las hojas",e:"🌬️🍃",s:"el vien-to mue-ve las ho-jas"},
+ {t:"Las estrellas brillan de noche",e:"⭐🌙",s:"las es-tre-llas bri-llan de no-che"},
+ {t:"De noche duermo en mi cama",e:"🌙🛏️",s:"de no-che duer-mo en mi ca-ma"},
+ {t:"De día juego y aprendo",e:"🌞📚",s:"de dí-a jue-go y a-pren-do"},
+ {t:"Comparto mis juguetes con amigos",e:"🧸",s:"com-par-to mis ju-gue-tes con a-mi-gos"},
+ {t:"Digo por favor y gracias",e:"🙏",s:"di-go por fa-vor y gra-cias"},
+ {t:"Escucho y después hablo",e:"👂",s:"es-cu-cho y des-pués ha-blo"},
+ {t:"Leo un cuento antes de dormir",e:"📖🌙",s:"le-o un cuen-to an-tes de dor-mir"},
+ {t:"Mi familia me quiere mucho",e:"👨‍👩‍👧❤️",s:"mi fa-mi-lia me quie-re mu-cho"},
+ {t:"Yo quiero mucho a mi familia",e:"❤️",s:"yo quie-ro mu-cho a mi fa-mi-lia"}
+];
+
+/* ---- Bancos para combinar oraciones con sentido ---- */
+var VERB_SYL={corre:"co-rre",salta:"sal-ta",come:"co-me",duerme:"duer-me",juega:"jue-ga",
+ mira:"mi-ra",nada:"na-da",vuela:"vue-la",canta:"can-ta",lee:"le-e",cocina:"co-ci-na",
+ toma:"to-ma",escribe:"es-cri-be",dibuja:"di-bu-ja",baila:"bai-la",camina:"ca-mi-na",
+ ladra:"la-dra",pasta:"pas-ta",crece:"cre-ce",brilla:"bri-lla",sale:"sa-le",huele:"hue-le",
+ pasa:"pa-sa",suena:"sue-na",calienta:"ca-lien-ta",trabaja:"tra-ba-ja",abraza:"a-bra-za",
+ habla:"ha-bla",ayuda:"a-yu-da",riega:"rie-ga",cuida:"cui-da",pinta:"pin-ta",arma:"ar-ma",
+ busca:"bus-ca",guarda:"guar-da",escucha:"es-cu-cha",saluda:"sa-lu-da"};
+/* Sujetos de oración cortita: [frase, sílabas, dibujo, verbos que le quedan bien] */
+var SUBJ3=[
+ ["El gato","el ga-to","🐱",["corre","come","duerme","juega","mira","salta"]],
+ ["El perro","el pe-rro","🐶",["corre","come","duerme","juega","ladra","mira"]],
+ ["El pato","el pa-to","🦆",["nada","come","camina","duerme"]],
+ ["La rana","la ra-na","🐸",["salta","nada","duerme","mira"]],
+ ["La vaca","la va-ca","🐮",["come","pasta","duerme","mira","camina"]],
+ ["El mono","el mo-no","🐵",["salta","come","juega","corre"]],
+ ["El oso","el o-so","🐻",["duerme","come","camina","mira"]],
+ ["La oveja","la o-ve-ja","🐑",["pasta","come","duerme","camina"]],
+ ["El caballo","el ca-ba-llo","🐴",["corre","camina","come","salta"]],
+ ["La gallina","la ga-lli-na","🐔",["come","camina","duerme","mira"]],
+ ["El conejo","el co-ne-jo","🐰",["salta","come","corre","duerme"]],
+ ["El pez","el pez","🐠",["nada","come","mira","duerme"]],
+ ["La tortuga","la tor-tu-ga","🐢",["camina","come","duerme","nada"]],
+ ["El león","el le-ón","🦁",["corre","duerme","mira","come"]],
+ ["La mariposa","la ma-ri-po-sa","🦋",["vuela","mira"]],
+ ["El pájaro","el pá-ja-ro","🐦",["vuela","canta","come","duerme"]],
+ ["La abeja","la a-be-ja","🐝",["vuela","trabaja","mira"]],
+ ["El cerdo","el cer-do","🐷",["come","duerme","camina","mira"]],
+ ["La jirafa","la ji-ra-fa","🦒",["come","camina","mira","duerme"]],
+ ["El elefante","el e-le-fan-te","🐘",["camina","come","duerme","mira"]],
+ ["Mi mamá","mi ma-má","👩",["cocina","canta","lee","abraza","baila"]],
+ ["Mi papá","mi pa-pá","👨",["cocina","canta","lee","abraza","trabaja"]],
+ ["Mi abuela","mi a-bue-la","👵",["cocina","canta","lee","abraza"]],
+ ["Mi abuelo","mi a-bue-lo","👴",["lee","camina","canta","abraza"]],
+ ["La nena","la ne-na","👧",["juega","canta","baila","lee","dibuja","corre"]],
+ ["El nene","el ne-ne","👦",["juega","corre","dibuja","lee","canta"]],
+ ["Mi amiga","mi a-mi-ga","👧",["juega","canta","baila","lee"]],
+ ["Mi amigo","mi a-mi-go","👦",["juega","corre","lee","dibuja"]],
+ ["La maestra","la ma-es-tra","👩‍🏫",["lee","habla","ayuda","escribe","canta"]],
+ ["El sol","el sol","☀️",["sale","brilla","calienta"]],
+ ["La luna","la lu-na","🌙",["sale","brilla","mira"]],
+ ["La flor","la flor","🌸",["crece","huele"]],
+ ["El árbol","el ár-bol","🌳",["crece"]],
+ ["La nube","la nu-be","☁️",["pasa","crece"]],
+ ["El río","el rí-o","🏞️",["corre","suena","brilla"]],
+ ["La estrella","la es-tre-lla","⭐",["brilla","sale","mira"]]
+];
+var NAMES3=[["Ana","a-na","👧"],["Abi","a-bi","👧"],["Rafa","ra-fa","👦"],["Sofía","so-fí-a","👧"],["Mateo","ma-te-o","👦"]];
+var NAME_ACT3=[["lee","bien"],["canta","bien"],["corre","mucho"],["juega","hoy"],["dibuja","bien"],["baila","bien"],["escribe","bien"],["salta","mucho"]];
+var ADV_SYL={bien:"bien",mucho:"mu-cho",hoy:"hoy"};
+
+/* Personas + acción + objeto: [verbo, objeto, sílabas del objeto, dibujo] */
+var PEOPLE_SUBJ=[
+ ["Mi mamá","mi ma-má","👩"],["Mi papá","mi pa-pá","👨"],["Mi abuela","mi a-bue-la","👵"],
+ ["Mi abuelo","mi a-bue-lo","👴"],["La nena","la ne-na","👧"],["El nene","el ne-ne","👦"],
+ ["Ana","a-na","👧"],["Abi","a-bi","👧"],["Rafa","ra-fa","👦"],["Mi amiga","mi a-mi-ga","👧"]
+];
+var ACTIONS=[
+ ["lee","un libro","un li-bro","📚"],["lee","un cuento","un cuen-to","📖"],
+ ["dibuja","una flor","u-na flor","🌸"],["dibuja","un sol","un sol","☀️"],
+ ["dibuja","una casa","u-na ca-sa","🏠"],["toma","un vaso de leche","un va-so de le-che","🥛"],
+ ["toma","jugo rico","ju-go ri-co","🧃"],["come","una manzana","u-na man-za-na","🍎"],
+ ["come","una banana","u-na ba-na-na","🍌"],["come","un pancito rico","un pan-ci-to ri-co","🍞"],
+ ["busca","la pelota","la pe-lo-ta","⚽"],["guarda","el libro","el li-bro","📚"],
+ ["guarda","la mochila","la mo-chi-la","🎒"],["mira","la luna","la lu-na","🌙"],
+ ["mira","las estrellas","las es-tre-llas","⭐"],["escucha","un cuento","un cuen-to","📖"],
+ ["pinta","una flor","u-na flor","🌸"],["arma","un castillo","un cas-ti-llo","🏰"],
+ ["riega","la flor","la flor","🌸"],["riega","las plantas","las plan-tas","🌱"],
+ ["cuida","el jardín","el jar-dín","🌷"],["abraza","a su familia","a su fa-mi-lia","❤️"],
+ ["saluda","a la maestra","a la ma-es-tra","👋"],["ayuda","en la casa","en la ca-sa","🏠"]
+];
+/* Chicos + acción + lugar */
+var KID_SUBJ=[
+ ["Abi","a-bi","👧"],["Ana","a-na","👧"],["Rafa","ra-fa","👦"],["La nena","la ne-na","👧"],
+ ["El nene","el ne-ne","👦"],["Mi amiga","mi a-mi-ga","👧"],["Mi amigo","mi a-mi-go","👦"]
+];
+var PLACE_ACT=[
+ ["juega","en la plaza","en la pla-za","🎠"],["juega","en el parque","en el par-que","🎡"],
+ ["corre","en la plaza","en la pla-za","🎠"],["nada","en la pileta","en la pi-le-ta","🏊"],
+ ["lee","en la escuela","en la es-cue-la","🏫"],["dibuja","en la escuela","en la es-cue-la","🎨"],
+ ["canta","en la casa","en la ca-sa","🎤"],["baila","en la casa","en la ca-sa","💃"],
+ ["duerme","en su cama","en su ca-ma","🛏️"],["come","en la cocina","en la co-ci-na","🍽️"]
+];
+/* Tener: dueño + cosa (con género correcto) */
+var OWNERS=[
+ ["Yo","yo","tengo","ten-go","🙋"],["Abi","a-bi","tiene","tie-ne","👧"],
+ ["Ana","a-na","tiene","tie-ne","👧"],["Rafa","ra-fa","tiene","tie-ne","👦"],
+ ["La nena","la ne-na","tiene","tie-ne","👧"],["El nene","el ne-ne","tiene","tie-ne","👦"],
+ ["Mi amiga","mi a-mi-ga","tiene","tie-ne","👧"],["Mi amigo","mi a-mi-go","tiene","tie-ne","👦"]
+];
+var HAVE_ITEMS=[
+ ["una pelota","u-na pe-lo-ta","⚽"],["un libro","un li-bro","📚"],
+ ["una muñeca","u-na mu-ñe-ca","🪆"],["un osito","un o-si-to","🧸"],
+ ["una mochila","u-na mo-chi-la","🎒"],["un globo","un glo-bo","🎈"],
+ ["una cometa","u-na co-me-ta","🪁"],["una bici","u-na bi-ci","🚲"],
+ ["un dado","un da-do","🎲"],["una manzana","u-na man-za-na","🍎"],
+ ["un cuento","un cuen-to","📖"],["una gorra","u-na go-rra","🧢"]
+];
+/* Animales comiendo y en su lugar (curadas, con sentido) */
+var ANIMAL_LONG=[
+ ["El gato come pescado","🐱🐟","el ga-to co-me pes-ca-do"],
+ ["El perro come carne","🐶🍖","el pe-rro co-me car-ne"],
+ ["La vaca come pasto","🐮🌿","la va-ca co-me pas-to"],
+ ["El caballo come pasto","🐴🌿","el ca-ba-llo co-me pas-to"],
+ ["El conejo come zanahoria","🐰🥕","el co-ne-jo co-me za-na-ho-ria"],
+ ["La gallina come maíz","🐔🌽","la ga-lli-na co-me ma-íz"],
+ ["El mono come banana","🐵🍌","el mo-no co-me ba-na-na"],
+ ["El oso come miel","🐻🍯","el o-so co-me miel"],
+ ["La jirafa come hojas","🦒🍃","la ji-ra-fa co-me ho-jas"],
+ ["El elefante come pasto","🐘🌿","el e-le-fan-te co-me pas-to"],
+ ["La oveja come pasto","🐑🌿","la o-ve-ja co-me pas-to"],
+ ["El pato come pan","🦆🍞","el pa-to co-me pan"],
+ ["La tortuga come lechuga","🐢🥬","la tor-tu-ga co-me le-chu-ga"],
+ ["El cerdo come maíz","🐷🌽","el cer-do co-me ma-íz"],
+ ["El pato nada en el agua","🦆💧","el pa-to na-da en el a-gua"],
+ ["La rana salta en el pasto","🐸🌿","la ra-na sal-ta en el pas-to"],
+ ["El pez nada en el río","🐠🏞️","el pez na-da en el rí-o"],
+ ["El pájaro vuela en el cielo","🐦🌤️","el pá-ja-ro vue-la en el cie-lo"],
+ ["La mariposa vuela en el jardín","🦋🌷","la ma-ri-po-sa vue-la en el jar-dín"],
+ ["El caballo corre en el campo","🐴🌾","el ca-ba-llo co-rre en el cam-po"],
+ ["La vaca pasta en el campo","🐮🌾","la va-ca pas-ta en el cam-po"],
+ ["El conejo salta en el pasto","🐰🌿","el co-ne-jo sal-ta en el pas-to"],
+ ["La abeja vuela en el jardín","🐝🌷","la a-be-ja vue-la en el jar-dín"],
+ ["El perro corre en la plaza","🐶🎠","el pe-rro co-rre en la pla-za"],
+ ["El gato duerme en la casa","🐱🏠","el ga-to duer-me en la ca-sa"],
+ ["La tortuga camina en la arena","🐢🏖️","la tor-tu-ga ca-mi-na en la a-re-na"],
+ ["El mono salta en el árbol","🐵🌳","el mo-no sal-ta en el ár-bol"],
+ ["La gallina camina en la granja","🐔🚜","la ga-lli-na ca-mi-na en la gran-ja"],
+ ["El cerdo duerme en la granja","🐷🚜","el cer-do duer-me en la gran-ja"],
+ ["La oveja pasta en el campo","🐑🌾","la o-ve-ja pas-ta en el cam-po"],
+ ["El león duerme en la selva","🦁🌴","el le-ón duer-me en la sel-va"],
+ ["La jirafa camina en la selva","🦒🌴","la ji-ra-fa ca-mi-na en la sel-va"],
+ ["El elefante camina en la selva","🐘🌴","el e-le-fan-te ca-mi-na en la sel-va"],
+ ["El oso duerme en el bosque","🐻🌲","el o-so duer-me en el bos-que"]
+];
+/* Ser + adjetivo (con género correcto) */
+var ADJ_SYL={linda:"lin-da",grande:"gran-de",rosa:"ro-sa",roja:"ro-ja",amarilla:"a-ma-ri-lla",
+ amarillo:"a-ma-ri-llo",redonda:"re-don-da",blanca:"blan-ca",nueva:"nue-va",lenta:"len-ta",
+ chiquita:"chi-qui-ta","rápido":"rá-pi-do",chiquito:"chi-qui-to",blanco:"blan-co",rica:"ri-ca",
+ celeste:"ce-les-te",alta:"al-ta",alto:"al-to",verde:"ver-de",bueno:"bue-no",buena:"bue-na"};
+var SER_SUBJ=[
+ ["Mi casa","mi ca-sa","🏠",["linda","grande"]],
+ ["La flor","la flor","🌸",["rosa","roja","amarilla","linda"]],
+ ["El sol","el sol","☀️",["grande","amarillo"]],
+ ["La luna","la lu-na","🌙",["redonda","blanca","grande"]],
+ ["Mi pelota","mi pe-lo-ta","⚽",["roja","rosa","grande"]],
+ ["Mi mochila","mi mo-chi-la","🎒",["rosa","nueva","grande"]],
+ ["La tortuga","la tor-tu-ga","🐢",["lenta","chiquita"]],
+ ["El conejo","el co-ne-jo","🐰",["rápido","chiquito","blanco"]],
+ ["La manzana","la man-za-na","🍎",["roja","rica"]],
+ ["La banana","la ba-na-na","🍌",["amarilla","rica"]],
+ ["El cielo","el cie-lo","🌤️",["celeste","grande"]],
+ ["La nube","la nu-be","☁️",["blanca","grande"]],
+ ["La jirafa","la ji-ra-fa","🦒",["alta","grande"]],
+ ["Mi bici","mi bi-ci","🚲",["nueva","rosa","roja"]],
+ ["El árbol","el ár-bol","🌳",["alto","grande","verde"]],
+ ["Mi gato","mi ga-to","🐱",["chiquito","bueno"]],
+ ["Mi perro","mi pe-rro","🐶",["bueno","grande"]],
+ ["La maestra","la ma-es-tra","👩‍🏫",["buena"]],
+ ["Mi amiga","mi a-mi-ga","👧",["buena"]],
+ ["Mi amigo","mi a-mi-go","👦",["bueno"]]
+];
+
+/* Elegir n ítems repartidos por todo el banco (sin repetir) */
+function tomarCada(pool,n){
+  if(pool.length<=n)return pool.slice();
+  var out=[],paso=pool.length/n;
+  for(var i=0;i<n;i++)out.push(pool[Math.floor(i*paso)]);
+  return out;
+}
+function sinRepetir(items,excluir){
+  var vistos={},out=[];
+  (excluir||[]).forEach(function(t){vistos[t.toLowerCase()]=1});
+  items.forEach(function(it){
+    var k=it.t.toLowerCase();
+    if(!vistos[k]){vistos[k]=1;out.push(it)}
+  });
+  return out;
+}
+
+/* Nivel 1: 60 palabras cortas del banco de palabras */
+var nivel1=tomarCada(WORDS.filter(function(w){
+    var p=stripAccents(w.w);
+    return p.length>=3&&p.length<=6;
+  }),60).map(function(w){
+    return {t:w.w.charAt(0).toUpperCase()+w.w.slice(1),e:w.e,s:w.s,nivel:1};
+  });
+
+/* Nivel 2: oraciones de 3 palabras (a mano + combinadas) */
+var hand3=HAND_SENTENCES.filter(function(x){return x.t.split(" ").length===3});
+var handLargas=HAND_SENTENCES.filter(function(x){return x.t.split(" ").length>3});
+var pool2=[];
+SUBJ3.forEach(function(su){
+  su[3].forEach(function(v){
+    pool2.push({t:su[0]+" "+v,e:su[2],s:su[1]+" "+VERB_SYL[v],nivel:2});
+  });
+});
+NAMES3.forEach(function(nm){
+  NAME_ACT3.forEach(function(ac){
+    pool2.push({t:nm[0]+" "+ac[0]+" "+ac[1],e:nm[2],
+      s:nm[1]+" "+VERB_SYL[ac[0]]+" "+ADV_SYL[ac[1]],nivel:2});
+  });
+});
+pool2=sinRepetir(pool2,hand3.map(function(x){return x.t}));
+var nivel2=hand3.map(function(x){return {t:x.t,e:x.e,s:x.s,nivel:2}})
+  .concat(tomarCada(pool2,90-hand3.length));
+
+/* Nivel 3: oraciones más largas (a mano + combinadas) */
+var poolAcciones=[],poolLugares=[],poolTener=[],poolSer=[];
+PEOPLE_SUBJ.forEach(function(su){
+  ACTIONS.forEach(function(ac){
+    poolAcciones.push({t:su[0]+" "+ac[0]+" "+ac[1],e:su[2]+ac[3],
+      s:su[1]+" "+VERB_SYL[ac[0]]+" "+ac[2],nivel:3});
+  });
+});
+KID_SUBJ.forEach(function(su){
+  PLACE_ACT.forEach(function(ac){
+    poolLugares.push({t:su[0]+" "+ac[0]+" "+ac[1],e:su[2]+ac[3],
+      s:su[1]+" "+VERB_SYL[ac[0]]+" "+ac[2],nivel:3});
+  });
+});
+OWNERS.forEach(function(ow){
+  HAVE_ITEMS.forEach(function(it){
+    poolTener.push({t:ow[0]+" "+ow[2]+" "+it[0],e:ow[4]+it[2],
+      s:ow[1]+" "+ow[3]+" "+it[1],nivel:3});
+  });
+});
+SER_SUBJ.forEach(function(su){
+  su[3].forEach(function(adj){
+    poolSer.push({t:su[0]+" es "+adj,e:su[2],s:su[1]+" es "+ADJ_SYL[adj],nivel:3});
+  });
+});
+var poolAnimales=ANIMAL_LONG.map(function(a){return {t:a[0],e:a[1],s:a[2],nivel:3}});
+var exclLargas=handLargas.map(function(x){return x.t});
+poolAcciones=sinRepetir(poolAcciones,exclLargas);
+poolLugares=sinRepetir(poolLugares,exclLargas);
+poolTener=sinRepetir(poolTener,exclLargas);
+poolAnimales=sinRepetir(poolAnimales,exclLargas);
+poolSer=sinRepetir(poolSer,exclLargas);
+var nivel3=handLargas.map(function(x){return {t:x.t,e:x.e,s:x.s,nivel:3}})
+  .concat(tomarCada(poolAcciones,24))
+  .concat(tomarCada(poolLugares,14))
+  .concat(tomarCada(poolTener,12))
+  .concat(tomarCada(poolAnimales,16))
+  .concat(tomarCada(poolSer,10));
+nivel3=sinRepetir(nivel3,[]);
+
+var DICTADO_NIVEL={1:nivel1,2:nivel2,3:nivel3};
+var DICTADO=nivel1.concat(nivel2).concat(nivel3);
+/* Oraciones para leer / ordenar: todas las del nivel 2 y 3 */
+var SENTENCES=nivel2.concat(nivel3);
+
+/* Escaleras de lectura: sílaba → palabra → oración */
+var LADDERS=[
+ {sy:"ma",word:"mamá",we:"👩",sent:"Mi mamá me ama",se:"👩❤️"},
+ {sy:"pa",word:"papá",we:"👨",sent:"Mi papá me ama",se:"👨❤️"},
+ {sy:"lu",word:"luna",we:"🌙",sent:"La luna sale",se:"🌙"},
+ {sy:"ga",word:"gato",we:"🐱",sent:"El gato come pescado",se:"🐱🐟"},
+ {sy:"so",word:"sol",we:"☀️",sent:"El sol sale",se:"☀️"},
+ {sy:"ca",word:"casa",we:"🏠",sent:"Mi casa es linda",se:"🏠🌸"},
+ {sy:"pe",word:"perro",we:"🐶",sent:"El perro corre",se:"🐶💨"},
+ {sy:"ra",word:"rana",we:"🐸",sent:"La rana salta",se:"🐸"},
+ {sy:"pa",word:"pato",we:"🦆",sent:"El pato nada",se:"🦆💧"},
+ {sy:"va",word:"vaca",we:"🐮",sent:"La vaca come pasto",se:"🐮🌿"},
+ {sy:"flo",word:"flor",we:"🌸",sent:"La flor es rosa",se:"🌸"},
+ {sy:"li",word:"libro",we:"📚",sent:"Ana lee un libro",se:"👧📚"},
+ {sy:"pe",word:"pez",we:"🐠",sent:"El pez nada en el río",se:"🐠🏞️"},
+ {sy:"mo",word:"mono",we:"🐵",sent:"El mono come banana",se:"🐵🍌"},
+ {sy:"o",word:"oso",we:"🐻",sent:"El oso duerme",se:"🐻"},
+ {sy:"a",word:"abeja",we:"🐝",sent:"La abeja vuela",se:"🐝"},
+ {sy:"ma",word:"manzana",we:"🍎",sent:"La manzana es roja",se:"🍎"},
+ {sy:"ba",word:"banana",we:"🍌",sent:"La banana es amarilla",se:"🍌"},
+ {sy:"to",word:"tortuga",we:"🐢",sent:"La tortuga camina",se:"🐢"},
+ {sy:"co",word:"conejo",we:"🐰",sent:"El conejo salta",se:"🐰"},
+ {sy:"ga",word:"gallina",we:"🐔",sent:"La gallina come maíz",se:"🐔🌽"},
+ {sy:"ca",word:"caballo",we:"🐴",sent:"El caballo corre",se:"🐴"},
+ {sy:"ma",word:"mariposa",we:"🦋",sent:"La mariposa vuela",se:"🦋"},
+ {sy:"es",word:"estrella",we:"⭐",sent:"La estrella brilla",se:"⭐"},
+ {sy:"nu",word:"nube",we:"☁️",sent:"La nube pasa",se:"☁️"},
+ {sy:"rí",word:"río",we:"🏞️",sent:"El río corre",se:"🏞️"},
+ {sy:"ár",word:"árbol",we:"🌳",sent:"El árbol crece",se:"🌳"},
+ {sy:"es",word:"escuela",we:"🏫",sent:"Abi lee en la escuela",se:"👧🏫"},
+ {sy:"pla",word:"plaza",we:"🎠",sent:"Abi juega en la plaza",se:"👧🎠"},
+ {sy:"chi",word:"chipa",we:"🥯",sent:"La chipa es muy rica",se:"🥯"},
+ {sy:"te",word:"tereré",we:"🧉",sent:"El tereré es de Paraguay",se:"🧉🇵🇾"},
+ {sy:"a",word:"abuela",we:"👵",sent:"Mi abuela hace chipa rica",se:"👵🥯"}
+];
+/*__BANCO_FIN__*/
+
 var NUMW=["cero","uno","dos","tres","cuatro","cinco","seis","siete","ocho","nueve","diez","once","doce","trece","catorce","quince","dieciséis","diecisiete","dieciocho","diecinueve","veinte"];
 function numWord(n){
   if(n<=20)return NUMW[n];
@@ -550,8 +1060,8 @@ var MINI=[
  {id:"pasador",name:"Sacar el pasador",fn:function(q,w){gamePasador(q,w)}}
 ];
 function startAdventure(){
-  var mini=pick(MINI);
-  adventure={step:0,mini:mini,word:pick(WORDS)};
+  var mini=bolsaPick("aventura-mini",MINI);
+  adventure={step:0,mini:mini,word:bolsaPick("palabras",WORDS)};
   openGame("🗺️ La aventura");
   adventureStep();
 }
@@ -566,7 +1076,7 @@ function adventureStep(){
     gamePalabra(adventure.word,function(){adventureNext("¡Palabra completa!","Ahora un desafío de cuentas.","¡Palabra completa! Ahora un desafío de cuentas.")});
   }else if(adventure.step===2){
     $("gameTitle").textContent="🧮 Desafío de cuentas";
-    gameMate(pick(["suma","resta","tabla","problema"]),true,function(){adventureNext("¡Aventura completa!","Jugaste, leíste y contaste. ¡Sos una campeona!","¡Aventura completa! Jugaste, leíste y contaste. ¡Sos una campeona!")});
+    gameMate(bolsaPick("aventura-cuenta",["suma","resta","tabla","problema"]),true,function(){adventureNext("¡Aventura completa!","Jugaste, leíste y contaste. ¡Sos una campeona!","¡Aventura completa! Jugaste, leíste y contaste. ¡Sos una campeona!")});
   }
 }
 function adventureNext(title,msg,sayText){
@@ -580,7 +1090,7 @@ function adventureNext(title,msg,sayText){
 
 /* ============ COMPLETAR PALABRA m_m_ ============ */
 function gamePalabra(wordObj,onWin){
-  var word=wordObj||pick(WORDS);
+  var word=wordObj||bolsaPick("palabras",WORDS);
   var letters=word.w.split("");
   var blanks=[];
   letters.forEach(function(ch,i){if("aeiouáéíóú".indexOf(ch)>=0)blanks.push(i)});
@@ -653,12 +1163,8 @@ function gamePalabra(wordObj,onWin){
 
 /* ============ ORDENAR LA TIENDA ============ */
 function gameTienda(quick,onWin){
-  var items=[
-    {e:"🎒",w:"mochila",s:"mo-chi-la"},{e:"🍎",w:"manzana",s:"man-za-na"},
-    {e:"⚽",w:"pelota",s:"pe-lo-ta"},{e:"🧸",w:"osito",s:"o-si-to"},
-    {e:"🍌",w:"banana",s:"ba-na-na"},{e:"📚",w:"libro",s:"li-bro"}
-  ];
-  var types=shuffle(items).slice(0,quick?3:4);
+  var items=TIENDA_ITEMS;
+  var types=bolsaTake("tienda",items,quick?3:4);
   var bag=[];types.forEach(function(t){for(var i=0;i<3;i++)bag.push(t)});
   bag=shuffle(bag);
   var shelfCount=quick?4:6, shelves=[];
@@ -724,22 +1230,15 @@ function gameTienda(quick,onWin){
 /* Partida normal: 8 palabras (antes 3, se sumaron 5 búsquedas más).
    Aventura: 5 palabras. Mini sopa del Ludo: 1 palabra cortita. */
 function gameSopa(quick,onWin,mini){
-  var themes={
-    familia:["MAMÁ","PAPÁ","BEBÉ","TÍA","TÍO","NENA","NENE","HIJA","HIJO"],
-    animales:["GATO","PATO","OSO","RANA","LEÓN","VACA","PEZ","MONO","LOBO"],
-    escuela:["MESA","LIBRO","LÁPIZ","GOMA","SILLA","MAPA","TIZA","REGLA"],
-    comida:["PAN","PERA","UVA","QUESO","SOPA","LECHE","HUEVO","MIEL","ARROZ"],
-    colores:["ROJO","AZUL","ROSA","VERDE","NEGRO","GRIS","LILA","BLANCO"],
-    naturaleza:["SOL","LUNA","FLOR","MAR","RÍO","NUBE","HOJA","CIELO","ÁRBOL"],
-    casa:["CASA","CAMA","VASO","SILLA","BAÑO","TECHO","PUERTA","COCINA"]
-  };
-  var themeName=pick(Object.keys(themes));
+  var themes=SOPA_THEMES;
+  var themeName=bolsaPick("sopa-tema",Object.keys(themes));
   var want=mini?1:(quick?5:8);
   var N=mini?5:8;
   var pool=themes[themeName].filter(function(w){return !mini||stripAccents(w).length<=4});
   var grid=null,placed=null,words=null;
+  var baseWords=bolsaTake("sopa-"+themeName+(mini?"-mini":""),pool,want);
   for(var attempt=0;attempt<60&&!placed;attempt++){
-    words=shuffle(pool).slice(0,want);
+    words=baseWords.slice().sort(function(x,y){return stripAccents(y).length-stripAccents(x).length});
     var g=[],pl=[],okAll=true;
     for(var r=0;r<N;r++){g.push([]);for(var c=0;c<N;c++)g[r].push(null)}
     for(var wi=0;wi<words.length&&okAll;wi++){
@@ -765,7 +1264,7 @@ function gameSopa(quick,onWin,mini){
     if(okAll){grid=g;placed=pl}
   }
   if(!placed){ /* respaldo seguro: una palabra por fila */
-    words=shuffle(pool).slice(0,Math.min(want,N));
+    words=baseWords.slice(0,Math.min(want,N));
     grid=[];placed=[];
     for(var r2=0;r2<N;r2++){grid.push([]);for(var c2=0;c2<N;c2++)grid[r2].push(null)}
     words.forEach(function(w,row){
@@ -936,19 +1435,36 @@ function tablaLearn(t){
   };
 }
 function makeProblem(){
-  var objs=[{e:"🍎",n:"manzanas"},{e:"⚽",n:"pelotas"},{e:"🎈",n:"globos"},{e:"🍪",n:"galletitas"},{e:"🐶",n:"perritos"},{e:"🌸",n:"flores"},{e:"✏️",n:"lápices"},{e:"🧸",n:"ositos"}];
-  var names=["Luna","Mateo","Sofía","Benjamín","Valentina","Thiago"];
-  var o=pick(objs),name=pick(names),kind=rnd(3),a,b,ans,text,help,say,helpSay;
+  var o=bolsaPick("prob-objetos",PROB_OBJS);
+  var name=bolsaPick("prob-nombres",PROB_NAMES);
+  var kind=bolsaPick("prob-tipo",[0,1,2]);
+  var forma=bolsaPick("prob-forma"+kind,[0,1,2,3]);
+  var a,b,ans,text,help,say,helpSay;
+  var cuantos=o.g==="f"?"¿Cuántas":"¿Cuántos";
   if(kind===0){a=2+rnd(8);b=1+rnd(8);ans=a+b;
-    text=name+" tiene "+a+" "+o.n+" y le regalan "+b+" más. ¿Cuántas tiene ahora?";
+    text=[
+      name+" tiene "+a+" "+o.n+" y le regalan "+b+" más. "+cuantos+" tiene ahora?",
+      name+" compra "+a+" "+o.n+" y después compra "+b+" más. "+cuantos+" tiene en total?",
+      "Hay "+a+" "+o.n+" en una caja y "+b+" en otra caja. "+cuantos+" hay en total?",
+      name+" encuentra "+a+" "+o.n+" y una amiga le da "+b+" más. "+cuantos+" tiene ahora?"
+    ][forma];
     var h1=sumaHelp(a,b,o.e,o.n);help=h1.html;helpSay=h1.say;
     say=numWord(a)+" más "+numWord(b)+" es "+numWord(ans);
   }else if(kind===1){a=5+rnd(10);b=1+rnd(a-1);ans=a-b;
-    text=name+" tiene "+a+" "+o.n+" y regala "+b+". ¿Cuántas le quedan?";
+    text=[
+      name+" tiene "+a+" "+o.n+" y regala "+b+". "+cuantos+" le quedan?",
+      name+" tiene "+a+" "+o.n+" y pierde "+b+". "+cuantos+" le quedan?",
+      name+" tiene "+a+" "+o.n+" y le presta "+b+" a un amigo. "+cuantos+" le quedan?",
+      name+" tiene "+a+" "+o.n+" y guarda "+b+" en la mochila. "+cuantos+" quedan afuera?"
+    ][forma];
     var h2=restaHelp(a,b,o.e,o.n);help=h2.html;helpSay=h2.say;
     say=numWord(a)+" menos "+numWord(b)+" es "+numWord(ans);
   }else{a=2+rnd(4);b=2+rnd(4);ans=a*b;
-    text="Hay "+a+" cajas con "+b+" "+o.n+" en cada caja. ¿Cuántas hay en total?";
+    text=[
+      "Hay "+a+" cajas con "+b+" "+o.n+" en cada caja. "+cuantos+" hay en total?",
+      "Hay "+a+" grupos de "+b+" "+o.n+". "+cuantos+" hay en total?",
+      a+" amigos tienen "+b+" "+o.n+" cada uno. "+cuantos+" tienen entre todos?"
+    ][forma%3];
     var rows=[];for(var i=0;i<a;i++)rows.push(objRow(o.e,b));
     help="Contá por grupos:<br>"+rows.join("<br>")
       +'<div class="appleeq">'+a+" × "+b+" = "+ans+"</div>";
@@ -963,22 +1479,23 @@ function gameMate(mode,quick,onWin,fixedTable){
   var total=quick?1:5,done=0;
   function newQ(){
     var a,b,ans,eq,eqSay,visual="",helpHtml="",helpSay="",question="";
+    var mo=bolsaPick("mate-objetos",PROB_OBJS);
     if(mode==="suma"){a=1+rnd(10);b=1+rnd(10);ans=a+b;eq=a+" + "+b+" = ?";
-      eqSay="¿Cuánto es "+numWord(a)+" más "+numWord(b)+"? Mirá las manzanas y contalas.";
-      visual='<div class="count">'+objRow("🍎",a)+' <b>+</b> '+objRow("🍎",b)+"</div>";
-      var hs=sumaHelp(a,b);helpHtml=hs.html;helpSay=hs.say;
+      eqSay="¿Cuánto es "+numWord(a)+" más "+numWord(b)+"? Mirá los dibujos y contalos.";
+      visual='<div class="count">'+objRow(mo.e,a)+' <b>+</b> '+objRow(mo.e,b)+"</div>";
+      var hs=sumaHelp(a,b,mo.e,mo.n);helpHtml=hs.html;helpSay=hs.say;
     }else if(mode==="resta"){a=3+rnd(12);b=1+rnd(a-1);ans=a-b;eq=a+" − "+b+" = ?";
-      eqSay="¿Cuánto es "+numWord(a)+" menos "+numWord(b)+"? Hay "+numWord(a)+" manzanas y sacamos "+numWord(b)+".";
-      visual='<div class="count">'+objRow("🍎",a)+"</div>";
-      var hr=restaHelp(a,b);helpHtml=hr.html;helpSay=hr.say;
+      eqSay="¿Cuánto es "+numWord(a)+" menos "+numWord(b)+"? Hay "+numWord(a)+" "+mo.n+" y sacamos "+numWord(b)+".";
+      visual='<div class="count">'+objRow(mo.e,a)+"</div>";
+      var hr=restaHelp(a,b,mo.e,mo.n);helpHtml=hr.html;helpSay=hr.say;
     }else if(mode==="tabla"){a=fixedTable||(2+rnd(8));b=1+rnd(10);ans=a*b;eq=a+" × "+b+" = ?";
       eqSay="¿Cuánto es "+numWord(a)+" por "+numWord(b)+"?";
-      var rows=[];for(var i=0;i<a;i++)rows.push(objRow("🍎",b));
+      var rows=[];for(var i=0;i<a;i++)rows.push(objRow(mo.e,b));
       visual='<div class="count" style="font-size:27px;line-height:1.4">'+rows.join("<br>")+"</div>";
-      helpHtml="Son <b>"+a+" grupos de "+b+" manzanas</b>. Contá de a "+b+":<br>"+
+      helpHtml="Son <b>"+a+" grupos de "+b+" "+mo.n+"</b>. Contá de a "+b+":<br>"+
         Array.from({length:a},function(_,i){return (i+1)*b}).join(", ")
         +'<div class="appleeq">'+a+" × "+b+" = "+ans+"</div>";
-      helpSay="Te ayudo con manzanas. Son "+numWord(a)+" grupos de "+numWord(b)+". Contá conmigo de a "+numWord(b)+": "
+      helpSay="Te ayudo con "+mo.n+". Son "+numWord(a)+" grupos de "+numWord(b)+". Contá conmigo de a "+numWord(b)+": "
         +Array.from({length:a},function(_,i){return numWord((i+1)*b)}).join(", ")
         +". "+numWord(a)+" por "+numWord(b)+" es "+numWord(ans)+". Ahora tocá el número "+numWord(ans)+".";
     }else{
@@ -991,6 +1508,9 @@ function gameMate(mode,quick,onWin,fixedTable){
       (mode==="suma"?numWord(a)+" más "+numWord(b)+" es "+numWord(ans):
        mode==="resta"?numWord(a)+" menos "+numWord(b)+" es "+numWord(ans):
        numWord(a)+" por "+numWord(b)+" es "+numWord(ans)));
+    var mateKey=mode+"|"+eq+"|"+question;
+    if(lastMateKey[mode]===mateKey)return newQ();
+    lastMateKey[mode]=mateKey;
     var opts=[ans];
     while(opts.length<4){var d=ans+pick([-3,-2,-1,1,2,3,10,-10]);if(d>=0&&opts.indexOf(d)<0)opts.push(d)}
     opts=shuffle(opts);
@@ -1008,7 +1528,7 @@ function gameMate(mode,quick,onWin,fixedTable){
     $("helpBtn").onclick=function(){
       if(triedHelp){speak(helpSay);return}
       triedHelp=true;sfx("pop");
-      $("helpArea").innerHTML='<div class="helpbox">🍎 '+helpHtml+"</div>";
+      $("helpArea").innerHTML='<div class="helpbox">💡 '+helpHtml+"</div>";
       speak(helpSay);
       var ha=$("helpArea");if(ha)ha.scrollIntoView({behavior:"smooth",block:"nearest"});
     };
@@ -1028,10 +1548,10 @@ function gameMate(mode,quick,onWin,fixedTable){
         }else{
           btn.classList.add("bad");btn.disabled=true;sfx("bad");wrongCount++;
           if(wrongCount>=2&&!triedHelp){
-            speak("No pasa nada. Te ayudo con las manzanas.");
+            speak("No pasa nada. Te ayudo contando con dibujos.");
             setTimeout(function(){var hb=$("helpBtn");if(hb)hb.click()},900);
           }else{
-            speak("Esa no es. Probá otra, o tocá «No sé, ayudame» y contamos con manzanas.");
+            speak("Esa no es. Probá otra, o tocá «No sé, ayudame» y contamos juntos.");
           }
         }
       };
@@ -1107,7 +1627,7 @@ function gameBloques(quick,onWin){
 
 /* ============ TORNILLOS MÁGICOS ============ */
 function gameTornillos(quick,onWin){
-  var a=pick(ABC);
+  var a=bolsaPick("tornillos-letra",ABC);
   var planks=[{top:2,screws:[8,82]},{top:27,screws:[45]},{top:52,screws:[8,82]},{top:77,screws:[45]}];
   var left=planks.reduce(function(n,p){return n+p.screws.length},0);
   var html='<p class="instr">Sacá los tornillos y descubrí la letra escondida</p><div class="plankwrap">'
@@ -1146,10 +1666,10 @@ function gameNave(quick,onWin){
   var total=quick?3:5,done=0,timers=[];
   function cleanup(){timers.forEach(clearInterval);timers=[]}
   function round(){
-    var kind=pick(["letra","suma","resta"]);
+    var kind=bolsaPick("nave-tipo",["letra","suma","resta"]);
     var q,ans,opts,sayQ,sayA;
     if(kind==="letra"){
-      var a=pick(ABC);ans=a[0];
+      var a=bolsaPick("nave-letra",ABC);ans=a[0];
       q="Tocá el globo con la letra "+a[0]+" de "+a[3];
       sayQ="Tocá el globo con la letra "+a[0]+", de "+a[3];
       sayA="La letra "+a[0]+" de "+a[3];
@@ -1273,7 +1793,7 @@ function gameCastillo(quick,onWin){
 
 /* ============ CUBITO COME-LETRAS ============ */
 function gameCubito(quick,onWin){
-  var word=pick(WORDS.filter(function(w){return stripAccents(w.w).length<=5}));
+  var word=bolsaPick("cubito",WORDS.filter(function(w){return stripAccents(w.w).length<=5}));
   var target=stripAccents(word.w).toUpperCase().split("");
   var N=5,cube={r:2,c:2},step=0,size=1;
   var cells={};
@@ -1360,12 +1880,14 @@ function gameLudo(quick,onWin){
     [40,33.3],[40,26.7],[40,20],[40,13.3],[40,6.7]
   ];
   var TOTAL=ring.length;
-  /* TODAS las casillas tienen un reto: rotan cuenta, letras, mini sopa y lectura */
+  /* TODAS las casillas tienen un reto: rotan 6 tipos distintos */
   var RETOS=[
     {id:"cuenta",icon:"🧮",name:"cuentas"},
     {id:"letra",icon:"✏️",name:"letras"},
     {id:"sopa",icon:"🔍",name:"mini sopa de letras"},
-    {id:"lectura",icon:"📖",name:"lectura"}
+    {id:"dictado",icon:"📖",name:"dictado"},
+    {id:"ordenar",icon:"🧩",name:"ordenar la oración"},
+    {id:"silaba",icon:"🔡",name:"sílabas"}
   ];
   function retoDe(idx){return RETOS[((idx%RETOS.length)+RETOS.length)%RETOS.length]}
   var me=0,cpu=TOTAL-8,turn="me",busy=false,rounds=0;
@@ -1385,7 +1907,7 @@ function gameLudo(quick,onWin){
     var dots="";
     for(var d=0;d<9;d++)dots+="<i"+(diceVal&&dotsMap[diceVal].indexOf(d)>=0?' class="on"':"")+"></i>";
     card().innerHTML='<p class="instr">🎲 Ludo de las letras</p>'
-      +'<p class="sub">'+esc(msg||"Tocá el dado grande para avanzar. ¡Todas las casillas tienen un reto: 🧮 cuentas, ✏️ letras, 🔍 mini sopa y 📖 lectura!")+'</p>'
+      +'<p class="sub">'+esc(msg||"Tocá el dado grande para avanzar. ¡Todas las casillas tienen un reto: 🧮 cuentas, ✏️ letras, 🔍 mini sopa, 📖 dictado, 🧩 ordenar y 🔡 sílabas!")+'</p>'
       +'<p class="sub">Desafíos ganados: <b>'+challengesDone+" de "+goalRounds+'</b> · Vos 🦊 · La compu 🤖</p>'
       +'<div class="ludo">'
       +'<div class="home h-tl"><div class="inner"><span class="dotc" style="background:#1e7fd4"></span><span class="dotc" style="background:#1e7fd4"></span><span class="dotc" style="background:#1e7fd4"></span><span class="dotc" style="background:#1e7fd4"></span></div></div>'
@@ -1434,6 +1956,7 @@ function gameLudo(quick,onWin){
       var done=false;
       function retoDone(){
         if(done)return;done=true;
+        $("gameTitle").textContent="🎲 Ludo de las letras";
         challengesDone++;addStars(2);
         if(challengesDone>=goalRounds){winLudo();return}
         render(null,"✅ Reto ganado ("+challengesDone+" de "+goalRounds+"). Ahora juega la compu.");
@@ -1441,11 +1964,15 @@ function gameLudo(quick,onWin){
         setTimeout(cpuTurn,1500);
       }
       if(reto.id==="cuenta"){
-        gameMate(pick(["suma","resta","tabla","problema"]),true,retoDone);
+        gameMate(bolsaPick("ludo-cuenta",["suma","resta","tabla","problema"]),true,retoDone);
       }else if(reto.id==="letra"){
-        gamePalabra(pick(WORDS),retoDone);
+        gamePalabra(bolsaPick("palabras",WORDS),retoDone);
       }else if(reto.id==="sopa"){
         gameSopa(true,retoDone,true);
+      }else if(reto.id==="ordenar"){
+        gameOrdenarOracion(1,retoDone);
+      }else if(reto.id==="silaba"){
+        gameSilabaReto(retoDone);
       }else{
         gameDictado(1,retoDone);
       }
@@ -1470,7 +1997,7 @@ function gameLudo(quick,onWin){
     setTimeout(onWin,900);
   }
   render(null);
-  speak("Ludo de las letras. Tocá el dado grande para avanzar. Todas las casillas tienen un reto: cuentas, letras, mini sopa de letras o lectura. Completá "+numWord(goalRounds)+" retos para ganar.");
+  speak("Ludo de las letras. Tocá el dado grande para avanzar. Todas las casillas tienen un reto: cuentas, letras, mini sopa de letras, dictado, ordenar la oración o sílabas. Completá "+numWord(goalRounds)+" retos para ganar.");
 }
 
 /* ============ TRES EN RAYA ============ */
@@ -1609,11 +2136,8 @@ function gameTubos(quick,onWin){
 
 /* ============ CONECTAR / JUNTAR FICHAS IGUALES ============ */
 function gameFichas(quick,onWin){
-  var fruits=[
-    {e:"🍒",w:"cereza"},{e:"🍓",w:"frutilla"},{e:"🍋",w:"limón"},{e:"🍎",w:"manzana"},
-    {e:"🥕",w:"zanahoria"},{e:"🍇",w:"uva"},{e:"🍌",w:"banana"},{e:"🍐",w:"pera"}
-  ];
-  var kinds=shuffle(fruits).slice(0,quick?4:6);
+  var fruits=FICHAS_ITEMS;
+  var kinds=bolsaTake("fichas",fruits,quick?4:6);
   var bag=[];kinds.forEach(function(k){for(var i=0;i<3;i++)bag.push(k)});
   bag=shuffle(bag);
   var tray=[],removed=0;
@@ -1652,7 +2176,7 @@ function gameFichas(quick,onWin){
 
 /* ============ SACAR EL PASADOR ============ */
 function gamePasador(quick,onWin){
-  var word=pick(WORDS.filter(function(w){return stripAccents(w.w).length<=4}));
+  var word=bolsaPick("pasador",WORDS.filter(function(w){return stripAccents(w.w).length<=4}));
   var letters=stripAccents(word.w).toUpperCase().split("");
   var balls=letters.map(function(ch,i){return{ch:ch,order:i}});
   // posiciones dentro del frasco
@@ -1709,33 +2233,16 @@ function gamePasador(quick,onWin){
 }
 
 /* ============ PRÁCTICA DE LECTURA (para aprender de a poco, sin apuro) ============ */
-var SENTENCES=[
- {t:"Mi mamá me ama",e:"👩❤️",s:"mi ma-má me a-ma"},
- {t:"Mi papá me ama",e:"👨❤️",s:"mi pa-pá me a-ma"},
- {t:"La luna sale",e:"🌙",s:"la lu-na sa-le"},
- {t:"El sol sale",e:"☀️",s:"el sol sa-le"},
- {t:"Mi gato come",e:"🐱🍽️",s:"mi ga-to co-me"},
- {t:"La vaca come pasto",e:"🐮🌿",s:"la va-ca co-me pas-to"},
- {t:"Ana lee un libro",e:"👧📚",s:"a-na le-e un li-bro"},
- {t:"El pato nada",e:"🦆💧",s:"el pa-to na-da"},
- {t:"Mi casa es linda",e:"🏠🌸",s:"mi ca-sa es lin-da"},
- {t:"La flor es rosa",e:"🌸",s:"la flor es ro-sa"},
- {t:"El perro corre",e:"🐶💨",s:"el pe-rro co-rre"},
- {t:"Mamá hace pan",e:"👩🍞",s:"ma-má ha-ce pan"},
- {t:"Papá toma tereré",e:"👨🧉",s:"pa-pá to-ma te-re-ré"},
- {t:"Yo leo muy bien",e:"📖⭐",s:"yo le-o muy bien"},
- {t:"La rana salta",e:"🐸",s:"la ra-na sal-ta"},
- {t:"El pez nada en el mar",e:"🐠🌊",s:"el pez na-da en el mar"}
-];
+/* SENTENCES (200 oraciones) y DICTADO (260 ítems) se arman en el banco de arriba */
 function lecturaMenu(){
   $("gameTitle").textContent="📚 Practicar lectura";
   var items=[
-    {ic:"✏️",t:"Dictado sencillo",s:"completá la oración",cls:"c-pink",fn:function(){gameDictado(5,null)}},
-    {ic:"🔡",t:"Sílabas",s:"ma me mi mo mu",cls:"c-violet",fn:function(){gameSilabas()}},
-    {ic:"🐱",t:"Palabras cortas",s:"leé y tocá el dibujo",cls:"c-orange",fn:function(){gamePalabrasCortas()}},
-    {ic:"📖",t:"Oraciones para leer",s:"escuchá, leé y repetí",cls:"c-green",fn:function(){gameOraciones()}},
+    {ic:"✏️",t:"Dictado sencillo",s:DICTADO.length+" palabras y oraciones",cls:"c-pink",fn:function(){gameDictado(6,null)}},
+    {ic:"🔡",t:"Sílabas",s:"ma me mi mo mu y más",cls:"c-violet",fn:function(){gameSilabas()}},
+    {ic:"🐱",t:"Palabras cortas",s:WORDS.filter(function(w){return stripAccents(w.w).length<=5}).length+" palabras para leer",cls:"c-orange",fn:function(){gamePalabrasCortas()}},
+    {ic:"📖",t:"Oraciones para leer",s:SENTENCES.length+" oraciones distintas",cls:"c-green",fn:function(){gameOraciones()}},
     {ic:"🧩",t:"Ordenar la oración",s:"tocá las palabras en orden",cls:"c-blue",fn:function(){gameOrdenarOracion()}},
-    {ic:"🪜",t:"Escalera de lectura",s:"sílaba, palabra, oración",cls:"c-teal",fn:function(){gameEscalera()}}
+    {ic:"🪜",t:"Escalera de lectura",s:LADDERS.length+" escaleras para subir",cls:"c-teal",fn:function(){gameEscalera()}}
   ];
   card().innerHTML='<p class="instr">📚 A practicar lectura, de a poco</p>'
     +'<p class="sub">Sin apuro y sin perder: escuchá, leé en voz alta y repetí. Elegí una práctica:</p>'
@@ -1752,12 +2259,29 @@ function lecturaFinish(title,msg,say){
   finishGame(title,msg,say,function(){lecturaMenu()});
 }
 
-/* ---- Dictado sencillo: escuchar la oración y completar las vocales que faltan ---- */
+/* ---- Dictado sencillo: 260 palabras y oraciones en 3 niveles ----
+   Nivel 1: una palabra. Nivel 2: oración cortita de 3 palabras.
+   Nivel 3: oración más larga. Cada nivel se sirve con bolsa sin
+   repetición: no vuelve a salir un ítem hasta agotar todo el nivel. */
 function gameDictado(total,onDone){
   $("gameTitle").textContent="✏️ Dictado sencillo";
-  var list=shuffle(SENTENCES).slice(0,total),idx=0;
+  total=total||6;
+  var list;
+  if(total===1){
+    var nv1=bolsaPick("dictado-ludo-nivel",[1,2,2]);
+    list=[bolsaPick("dictado-nivel"+nv1,DICTADO_NIVEL[nv1])];
+  }else{
+    var patron=[];
+    for(var pi=0;pi<total;pi++)patron.push(pi<total/3?1:(pi<2*total/3?2:3));
+    list=patron.map(function(nv){return bolsaPick("dictado-nivel"+nv,DICTADO_NIVEL[nv])});
+  }
+  var idx=0;
+  function nivelTxt(nv){
+    return nv===1?"Nivel 1 · una palabra":nv===2?"Nivel 2 · oración cortita":"Nivel 3 · oración más larga";
+  }
   function round(){
     var item=list[idx];
+    var esPalabra=item.nivel===1;
     var chars=item.t.split("");
     var blanks=[];
     /* Se esconden las vocales, menos la primera letra de cada palabra:
@@ -1769,8 +2293,8 @@ function gameDictado(total,onDone){
     var filled={},next=0,errors=0;
     var vowels=["a","e","i","o","u","á","é","í","ó","ú"];
     function render(hintVowel){
-      var html='<p class="sub">Oración '+(idx+1)+" de "+total+"</p>"
-        +'<p class="instr">Escuchá la oración y completá las letras que faltan</p>'
+      var html='<p class="sub">Dictado '+(idx+1)+" de "+total+" · "+nivelTxt(item.nivel)+"</p>"
+        +'<p class="instr">Escuchá '+(esPalabra?"la palabra":"la oración")+' y completá las letras que faltan</p>'
         +'<div class="pic" style="font-size:64px">'+item.e+"</div>"
         +'<div class="sentence">'
         +chars.map(function(ch,i){
@@ -1788,13 +2312,13 @@ function gameDictado(total,onDone){
           return '<button class="vtile'+(hintVowel===v?" hint":"")+'" data-v="'+v+'" style="background:'+COLORS[i%COLORS.length]+'">'+v+"</button>";
         }).join("")
         +"</div>"
-        +'<div class="row"><button class="btn blue" id="listenBtn">🔊 Escuchar la oración</button>'
+        +'<div class="row"><button class="btn blue" id="listenBtn">🔊 Escuchar '+(esPalabra?"la palabra":"la oración")+'</button>'
         +'<button class="btn orange" id="helpBtn">💡 Ayudame</button></div>';
       card().innerHTML=html;
       $("listenBtn").onclick=function(){speak(item.t+". Despacio: "+item.s.replace(/-/g,", ")+". "+item.t)};
       $("helpBtn").onclick=function(){
         var need=chars[blanks[next]].toLowerCase();
-        speak("Te ayudo. En este espacio va la letra "+need+". La oración es: "+item.t);
+        speak("Te ayudo. En este espacio va la letra "+need+". "+(esPalabra?"La palabra es: ":"La oración es: ")+item.t);
         render(need);
       };
       card().querySelectorAll(".vtile").forEach(function(b){
@@ -1811,7 +2335,7 @@ function gameDictado(total,onDone){
               speak("Esa no. Te muestro la que va: la letra "+need);
               setTimeout(function(){render(need)},600);
             }else{
-              speak("Esa vocal no va ahí. Escuchá la oración otra vez y probá.");
+              speak("Esa vocal no va ahí. Escuchá otra vez y probá.");
             }
           }
         };
@@ -1819,25 +2343,25 @@ function gameDictado(total,onDone){
     }
     function winRound(){
       render();sfx("win");confetti();addStars(3);
-      var say=praise()+" La oración dice: "+item.t+". Leela conmigo: "+item.s.replace(/-/g,", ")+". "+item.t;
+      var say=praise()+(esPalabra?" La palabra dice: ":" La oración dice: ")+item.t+". Leela conmigo: "+item.s.replace(/-/g,", ")+". "+item.t;
       setTimeout(function(){
         card().innerHTML='<div class="cele"><div class="pic" style="font-size:72px">'+item.e+"</div>"
           +'<div class="sentence">'+esc(item.t)+"</div>"
           +'<div class="syl">'+esc(item.s)+"</div>"
           +repeatBox(say)
           +'<div class="row"><button class="btn pink" id="nextBtn" style="font-size:22px">'
-          +(idx+1<total?"▶ Otra oración":"▶ Terminar")+"</button></div></div>";
+          +(idx+1<total?(list[idx+1].nivel===1?"▶ Otra palabra":"▶ Otra oración"):"▶ Terminar")+"</button></div></div>";
         speak(say);wireRepeat(say,null);
         $("nextBtn").onclick=function(){
           idx++;
           if(idx<total)round();
           else if(onDone)onDone();
-          else lecturaFinish("¡Dictado completo!","Completaste todas las oraciones. ¡Ya estás leyendo!","¡Dictado completo! Completaste todas las oraciones.");
+          else lecturaFinish("¡Dictado completo!","Completaste palabras y oraciones de los 3 niveles. Hay "+DICTADO.length+" para practicar, así que cada vez salen distintas.","¡Dictado completo! Cada vez salen palabras y oraciones distintas.");
         };
       },700);
     }
     render();
-    speak("Dictado sencillo. Escuchá la oración: "+item.t+". Ahora completá las letras que faltan.");
+    speak("Dictado sencillo. "+nivelTxt(item.nivel)+". Escuchá: "+item.t+". Ahora completá las letras que faltan.");
   }
   round();
 }
@@ -1845,10 +2369,16 @@ function gameDictado(total,onDone){
 /* ---- Sílabas: familias ma me mi mo mu, pa pe pi po pu... ---- */
 function gameSilabas(){
   $("gameTitle").textContent="🔡 Sílabas";
-  var fams=["m","p","s","l","t","n","r","d","b","c","f","g","j","v","ñ"];
+  var fams=["m","p","s","l","t","n","r","d","b","c","f","g","j","v","ñ","z","y","ch","ll"];
   var fam="m";
   function syls(f){return ["a","e","i","o","u"].map(function(v){return f+v})}
   function render(){
+    var ejPool=WORDS.filter(function(w){
+      return w.s.split("-").some(function(sy){return syls(fam).indexOf(sy)>=0});
+    });
+    var ejemplos=bolsaTake("silaba-ejemplos-"+fam,ejPool,Math.min(6,ejPool.length));
+    var ejemplosHtml=ejemplos.length?('<p class="sub" style="margin-top:12px">Palabras con estas sílabas: tocá y escuchá</p><div class="chips">'
+      +ejemplos.map(function(w,i){return '<button class="chip" data-ex="'+i+'">'+w.e+" "+esc(w.w)+"</button>"}).join("")+"</div>"):"";
     card().innerHTML='<p class="instr">Leé las sílabas</p>'
       +'<p class="sub">Primero elegí una letra, después tocá cada sílaba y repetila</p>'
       +'<div class="famrow">'+fams.map(function(f){
@@ -1856,7 +2386,7 @@ function gameSilabas(){
         }).join("")+"</div>"
       +'<div class="sylgrid">'+syls(fam).map(function(sy,i){
           return '<button class="sylcard" data-sy="'+sy+'" style="background:'+COLORS[i%COLORS.length]+'">'+sy+"</button>";
-        }).join("")+"</div>"
+        }).join("")+"</div>"+ejemplosHtml
       +'<div class="row"><button class="btn violet" id="allBtn">🔊 Escuchar todas</button>'
       +'<button class="btn pink" id="quizBtn">🎮 Practicar: ¿cuál suena?</button></div>'
       +'<div id="sylQuiz"></div>';
@@ -1872,13 +2402,19 @@ function gameSilabas(){
         speak(sy+". Repetí: "+sy);
       };
     });
+    card().querySelectorAll("[data-ex]").forEach(function(b){
+      b.onclick=function(){
+        var w=ejemplos[+b.getAttribute("data-ex")];sfx("pop");
+        speak(w.s.replace(/-/g,", ")+". "+w.w+". Repetí: "+w.w);
+      };
+    });
     $("allBtn").onclick=function(){
       speak("Escuchá y repetí: "+syls(fam).join(". ")+". Ahora vos, en voz alta: "+syls(fam).join(", "));
     };
     $("quizBtn").onclick=function(){quiz(0)};
   }
   function quiz(done){
-    var total=5,target=pick(syls(fam));
+    var total=5,target=bolsaPick("silaba-quiz-"+fam,syls(fam));
     $("sylQuiz").innerHTML='<div class="helpbox">👂 Escuchá la sílaba y tocá la correcta<br>'
       +'<span style="font-size:16px">Práctica '+(done+1)+" de "+total+"</span>"
       +'<div class="sylgrid">'+shuffle(syls(fam)).map(function(sy,i){
@@ -1917,14 +2453,50 @@ function gameSilabas(){
   speak("Sílabas. Empezamos con la M: ma, me, mi, mo, mu. Tocá cada sílaba y repetila.");
 }
 
+/* ---- Reto cortito de sílabas (para el Ludo) ---- */
+function gameSilabaReto(onDone){
+  $("gameTitle").textContent="🔡 Reto de sílabas";
+  var fams=["m","p","s","l","t","n","r","d","b","c","f","g","j","v","ñ","z","y","ch","ll"];
+  var fam=bolsaPick("reto-silaba-fam",fams);
+  var syls=["a","e","i","o","u"].map(function(v){return fam+v});
+  var target=bolsaPick("reto-silaba-"+fam,syls);
+  var ejemplo=WORDS.filter(function(w){return w.s.split("-").indexOf(target)>=0})[0];
+  card().innerHTML='<p class="instr">👂 Escuchá la sílaba y tocá la correcta</p>'
+    +'<p class="sub">Sílabas con la '+fam.toUpperCase()+'</p>'
+    +'<div class="sylgrid">'+shuffle(syls).map(function(sy,i){
+        return '<button class="sylcard" data-q="'+sy+'" style="background:'+COLORS[i%COLORS.length]+'">'+sy+"</button>";
+      }).join("")+"</div>"
+    +'<div class="row"><button class="btn blue" id="againBtn">🔊 Escuchar otra vez</button>'
+    +'<button class="btn orange" id="helpBtn">💡 Ayudame</button></div>';
+  speak("Reto de sílabas. ¿Cuál suena "+target+"? Tocá la sílaba "+target);
+  $("againBtn").onclick=function(){speak("La sílaba es "+target+". Buscá "+target)};
+  $("helpBtn").onclick=function(){
+    speak("Te ayudo. Suena "+target+(ejemplo?(", como en "+ejemplo.w):"")+". Buscá la que dice "+target);
+  };
+  card().querySelectorAll("[data-q]").forEach(function(b){
+    b.onclick=function(){
+      var sy=b.getAttribute("data-q");
+      if(sy===target){
+        b.classList.add("good");sfx("good");addStars(2);
+        speak(praise()+" Es "+target+". Repetí: "+target);
+        setTimeout(onDone,1400);
+      }else{
+        sfx("bad");b.classList.add("shake");
+        speak("Esa suena "+sy+". Buscá la que suena "+target);
+        setTimeout(function(){b.classList.remove("shake")},450);
+      }
+    };
+  });
+}
+
 /* ---- Palabras cortas: leer la palabra y tocar el dibujo correcto ---- */
 function gamePalabrasCortas(){
   $("gameTitle").textContent="🐱 Palabras cortas";
   var pool=WORDS.filter(function(w){return stripAccents(w.w).length<=5});
-  var list=shuffle(pool).slice(0,6),idx=0;
+  var list=bolsaTake("palabras-cortas",pool,6).sort(function(x,y){return x.w.length-y.w.length}),idx=0;
   function round(){
     var word=list[idx];
-    var others=shuffle(pool.filter(function(w){return w!==word})).slice(0,2);
+    var others=shuffle(pool.filter(function(w){return w!==word&&w.e!==word.e})).slice(0,2);
     var opts=shuffle([word].concat(others));
     card().innerHTML='<p class="sub">Palabra '+(idx+1)+" de "+list.length+"</p>"
       +'<p class="instr">Leé la palabra en voz alta. ¿Qué dibujo es?</p>'
@@ -1964,7 +2536,7 @@ function gamePalabrasCortas(){
 /* ---- Oraciones para leer: tocar cada palabra, escuchar, leer y repetir ---- */
 function gameOraciones(){
   $("gameTitle").textContent="📖 Oraciones para leer";
-  var list=shuffle(SENTENCES).slice(0,6),idx=0;
+  var list=bolsaTake("oraciones",SENTENCES,6).sort(function(x,y){return x.t.split(" ").length-y.t.split(" ").length}),idx=0;
   function round(){
     var item=list[idx],words=item.t.split(" ");
     var say=item.t+". Despacio: "+item.s.replace(/-/g,", ")+". Ahora leela vos en voz alta.";
@@ -1997,9 +2569,9 @@ function gameOraciones(){
 }
 
 /* ---- Ordenar la oración: tocar las palabras en el orden correcto ---- */
-function gameOrdenarOracion(){
+function gameOrdenarOracion(total,onDone){
   $("gameTitle").textContent="🧩 Ordenar la oración";
-  var list=shuffle(SENTENCES.filter(function(s){return s.t.split(" ").length>=3})).slice(0,4),idx=0;
+  var list=bolsaTake("ordenar",SENTENCES.filter(function(s){var n=s.t.split(" ").length;return n>=3&&n<=4}),total||4).sort(function(x,y){return x.t.split(" ").length-y.t.split(" ").length}),idx=0;
   function round(){
     var item=list[idx],words=item.t.split(" ");
     var shuffled=shuffle(words.map(function(w,i){return{w:w,i:i}}));
@@ -2049,6 +2621,7 @@ function gameOrdenarOracion(){
         $("nextBtn").onclick=function(){
           idx++;
           if(idx<list.length)round();
+          else if(onDone)onDone();
           else lecturaFinish("¡Oraciones armadas!","Ordenaste todas las palabras.","¡Oraciones armadas! Ordenaste todas las palabras.");
         };
       },700);
@@ -2062,15 +2635,7 @@ function gameOrdenarOracion(){
 /* ---- Escalera de lectura: sílaba → palabra → oración, de a poco ---- */
 function gameEscalera(){
   $("gameTitle").textContent="🪜 Escalera de lectura";
-  var ladders=[
-    {sy:"ma",word:"mamá",we:"👩",sent:"Mi mamá me ama",se:"👩❤️"},
-    {sy:"pa",word:"papá",we:"👨",sent:"Mi papá me ama",se:"👨❤️"},
-    {sy:"lu",word:"luna",we:"🌙",sent:"La luna sale",se:"🌙"},
-    {sy:"ga",word:"gato",we:"🐱",sent:"Mi gato come",se:"🐱🍽️"},
-    {sy:"so",word:"sol",we:"☀️",sent:"El sol sale",se:"☀️"},
-    {sy:"ca",word:"casa",we:"🏠",sent:"Mi casa es linda",se:"🏠🌸"}
-  ];
-  var list=shuffle(ladders).slice(0,3),idx=0;
+  var list=bolsaTake("escaleras",LADDERS,3),idx=0;
   function round(){
     var L=list[idx];
     var say="Escalera de lectura. Primer escalón, la sílaba "+L.sy
@@ -2113,15 +2678,15 @@ var MENU=[
   run:function(){var again=function(){gameLudo(false,function(){finishGame("¡Ganaste el Ludo!","Completaste los desafíos del tablero.","¡Ganaste el Ludo de las letras!",again)})};again()}},
  {ic:"🔤",t:"Abecedario",s:"todas las letras con voz",cls:"c-pink",title:"🔤 El abecedario",
   run:function(){gameAbecedario()}},
- {ic:"📚",t:"Practicar lectura",s:"dictado, sílabas y oraciones",cls:"c-teal",title:"📚 Practicar lectura",
+ {ic:"📚",t:"Practicar lectura",s:DICTADO.length+" dictados y oraciones",cls:"c-teal",title:"📚 Practicar lectura",
   run:function(){lecturaMenu()}},
- {ic:"✏️",t:"Completar palabras",s:"m _ m _ → mamá",cls:"c-orange",title:"✏️ Completá la palabra",
-  run:function(){gamePalabra(pick(WORDS),function(){finishGame("¡Palabra completa!","Leíste la palabra entera.","¡Palabra completa!",function(){gamePalabra(pick(WORDS),function(){finishGame("¡Otra palabra!","Seguís leyendo genial.","¡Otra palabra completa!",function(){show("screen-home")})})})})}},
+ {ic:"✏️",t:"Completar palabras",s:WORDS.length+" palabras · m_m_ → mamá",cls:"c-orange",title:"✏️ Completá la palabra",
+  run:function(){var otra=function(){gamePalabra(bolsaPick("palabras",WORDS),function(){finishGame("¡Palabra completa!","Leíste la palabra entera. Hay "+WORDS.length+" palabras distintas para practicar.","¡Palabra completa!",otra)})};otra()}},
  {ic:"🧮",t:"Matemáticas",s:"sumar, restar, tablas",cls:"c-green",title:"🧮 Matemáticas",
   run:function(){mateMenu()}},
  {ic:"🛒",t:"Ordenar la tienda",s:"juntá 3 iguales",cls:"c-blue",title:"🛒 Ordenar la tienda",
   run:function(){gameTienda(false,function(){finishGame("¡Tienda ordenada!","Juntaste todos los objetos.","¡Tienda ordenada!",function(){gameTienda(false,function(){finishGame("¡Tienda ordenada!","Otra vez perfecta.","¡Tienda ordenada!",function(){show("screen-home")})})})})}},
- {ic:"🔍",t:"Sopa de letras",s:"buscá 8 palabras",cls:"c-teal",title:"🔍 Sopa de letras",
+ {ic:"🔍",t:"Sopa de letras",s:Object.keys(SOPA_THEMES).length+" temas · 8 palabras",cls:"c-teal",title:"🔍 Sopa de letras",
   run:function(){gameSopa(false,function(){finishGame("¡Sopa completa!","Encontraste todas las palabras.","¡Sopa de letras completa!",function(){show("screen-home")})})}},
  {ic:"❌⭕",t:"Tres en raya",s:"contra la compu",cls:"c-red",title:"❌ Tres en raya",
   run:function(){gameTresRaya(false,function(){finishGame("¡Campeona del tres en raya!","Le ganaste a la compu.","¡Campeona del tres en raya!",function(){show("screen-home")})})}},
