@@ -112,12 +112,11 @@ body{
 .chip{border:none;cursor:pointer;font-family:inherit;font-size:22px;font-weight:900;padding:12px 18px;border-radius:999px;background:#eef2ff;color:var(--ink);box-shadow:0 5px 0 rgba(38,48,107,.18);min-height:54px}
 .chip:active{transform:translateY(3px)}
 /* sopa */
-.soup{display:grid;gap:6px;justify-content:center;margin:12px auto;width:fit-content}
-.scell{width:52px;height:52px;border:none;border-radius:14px;background:#eef2ff;font-family:inherit;font-size:27px;font-weight:900;color:var(--ink);cursor:pointer;box-shadow:0 4px 0 rgba(38,48,107,.15);padding:0}
-@media(max-width:400px){.scell{width:46px;height:46px;font-size:24px}}
+.soup{display:grid;gap:4px;justify-content:center;margin:12px auto;width:fit-content;max-width:100%}
+.scell{width:min(50px,9.6vw);height:min(50px,9.6vw);border:none;border-radius:12px;background:#eef2ff;font-family:inherit;font-size:clamp(19px,5.6vw,27px);font-weight:900;color:var(--ink);cursor:pointer;box-shadow:0 4px 0 rgba(38,48,107,.15);padding:0}
 .scell.pick{background:var(--yellow)} .scell.found{background:var(--green);color:#fff} .scell.hint{outline:5px solid var(--pink)}
 .wlist{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-.witem{background:#eef2ff;border-radius:999px;padding:8px 16px;font-size:19px;font-weight:900}
+.witem{background:#eef2ff;border:none;cursor:pointer;font-family:inherit;color:var(--ink);border-radius:999px;padding:9px 15px;font-size:18px;font-weight:900;min-height:46px}
 .witem.found{background:#d9f9e3;color:#177245;text-decoration:line-through}
 /* mate */
 .eq{font-size:clamp(40px,11vw,60px);font-weight:900;text-align:center;margin:10px 0;letter-spacing:2px}
@@ -126,7 +125,54 @@ body{
 .opt:active{transform:translateY(4px)} .opt.good{background:linear-gradient(180deg,#63e08a,#2fbf5a)!important}
 .opt.bad{opacity:.4}
 .count{font-size:34px;text-align:center;line-height:1.5;word-break:break-all;padding:6px}
-.count .gone{opacity:.25;filter:grayscale(1)}
+.count .gone,.helpbox .gone{opacity:.35;filter:grayscale(.7);position:relative;display:inline-block}
+.ap{position:relative;display:inline-block;margin:1px}
+.ap.crossed{opacity:.45;filter:grayscale(.6)}
+.ap.crossed::after,.gone::after{content:"✕";position:absolute;left:50%;top:50%;transform:translate(-50%,-54%);color:#e8323e;font-size:1.15em;font-weight:900;text-shadow:0 0 3px #fff,0 0 3px #fff;pointer-events:none}
+.applehelp{font-size:clamp(30px,8.5vw,42px);line-height:1.45;letter-spacing:2px;margin:8px 0}
+.applehelp .plus{font-weight:900;color:#2fbf5a}
+.appleeq{font-size:clamp(24px,6.5vw,34px);font-weight:900;color:var(--ink)}
+/* palabras del abecedario */
+.wordcards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}
+@media(min-width:560px){.wordcards{grid-template-columns:repeat(3,1fr)}}
+.wordcard{border:none;cursor:pointer;font-family:inherit;background:#fff;border-radius:20px;padding:12px 6px 10px;min-height:104px;box-shadow:0 5px 0 rgba(38,48,107,.18);color:var(--ink)}
+.wordcard:active{transform:translateY(3px)}
+.wordcard .we{font-size:44px;display:block;line-height:1.15}
+.wordcard .ww{font-size:22px;font-weight:900;display:block}
+.wordcard .wl{font-size:14px;font-weight:800;color:#8492c4;display:block}
+/* práctica de lectura */
+.sentence{font-size:clamp(32px,8.5vw,48px);font-weight:900;text-align:center;line-height:1.5;margin:14px 0;letter-spacing:1px}
+.sentence .mblank{display:inline-flex;align-items:center;justify-content:center;min-width:.95em;height:1.15em;margin:0 1px;border-radius:12px;background:#fff3c4;border:4px dashed #ffb400;color:#c98a00;vertical-align:middle}
+.sentence .mblank.filled{background:#d9f9e3;border:4px solid var(--green);color:#177245;animation:pop .35s}
+.sentence .mblank.now{outline:5px solid var(--pink)}
+.vowels{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.vtile{width:64px;height:64px;border:none;border-radius:18px;font-family:inherit;font-size:34px;font-weight:900;color:#fff;cursor:pointer;box-shadow:0 6px 0 rgba(38,48,107,.28)}
+.vtile:active{transform:translateY(4px)}
+.vtile.hint{outline:6px solid var(--pink);transform:scale(1.12)}
+.sylgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:14px 0}
+@media(max-width:430px){.sylgrid{grid-template-columns:repeat(5,1fr);gap:6px}}
+.sylcard{border:none;cursor:pointer;font-family:inherit;border-radius:18px;padding:16px 2px;font-size:clamp(24px,7vw,36px);font-weight:900;color:#fff;box-shadow:0 6px 0 rgba(38,48,107,.25);min-height:76px}
+.sylcard:active{transform:translateY(4px)}
+.sylcard.good{background:linear-gradient(180deg,#63e08a,#2fbf5a)!important}
+.famrow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.fambtn{width:54px;height:54px;border:none;border-radius:16px;font-family:inherit;font-size:26px;font-weight:900;cursor:pointer;background:#eef2ff;color:var(--ink);box-shadow:0 5px 0 rgba(38,48,107,.18)}
+.fambtn.on{background:var(--pink);color:#fff}
+.readword{font-size:clamp(52px,15vw,84px);font-weight:900;text-align:center;margin:8px 0;letter-spacing:3px}
+.wordchips{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin:14px 0}
+.wordchip{border:none;cursor:pointer;font-family:inherit;font-size:clamp(24px,6.5vw,34px);font-weight:900;padding:12px 18px;border-radius:18px;background:#eef2ff;color:var(--ink);box-shadow:0 5px 0 rgba(38,48,107,.18);min-height:62px}
+.wordchip:active{transform:translateY(3px)}
+.wordchip.used{opacity:.25;pointer-events:none}
+.wordchip.good{background:#d9f9e3;color:#177245}
+.builtline{min-height:74px;background:#fff8dd;border:3px dashed #ffb400;border-radius:20px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;padding:10px;margin:12px 0;font-size:clamp(24px,6.5vw,34px);font-weight:900}
+.picchoices{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.picchoice{width:104px;height:104px;border:none;border-radius:24px;background:#fff;font-size:62px;cursor:pointer;box-shadow:0 7px 0 rgba(38,48,107,.2);font-family:inherit}
+.picchoice:active{transform:translateY(4px)}
+.picchoice.good{background:#d9f9e3;outline:6px solid var(--green)}
+.picchoice.bad{opacity:.35}
+.ladder{display:flex;flex-direction:column;gap:10px;margin:14px auto;max-width:520px}
+.step{border:none;cursor:pointer;font-family:inherit;border-radius:20px;padding:16px 12px;color:#fff;font-weight:900;box-shadow:0 6px 0 rgba(38,48,107,.25);text-align:center}
+.step small{display:block;font-size:15px;font-weight:800;opacity:.95}
+.step .big{display:block;line-height:1.2}
 .helpbox{background:#fff8dd;border:3px dashed #ffb400;border-radius:20px;padding:14px;margin:12px 0;font-size:19px;font-weight:800;text-align:center;line-height:1.45}
 .tabla{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 @media(min-width:640px){.tabla{grid-template-columns:repeat(5,1fr)}}
@@ -251,7 +297,7 @@ body{
     <div class="hero">
       <span class="mascot">🦊</span>
       <h1>¡A jugar y aprender!</h1>
-      <p>Jugá, ganá una llave y completá las palabras</p>
+      <p>Jugá, practicá lectura y completá las palabras</p>
     </div>
     <button class="bigbtn" id="adventureBtn">▶ ¡EMPEZAR LA AVENTURA!<small>Un juego, después las letras que faltan y una cuenta</small></button>
     <div class="menu" id="menu"></div>
@@ -371,6 +417,36 @@ var ABC=[
  ["U","u","u","uva","🍇"],["V","ve","vvv","vaca","🐮"],["W","doble ve","www","wifi","📶"],
  ["X","equis","xxx","xilofón","🎵"],["Y","ye","yyy","yoyo","🪀"],["Z","zeta","zzz","zapato","👟"]
 ];
+/* Muchas palabras para cada letra: [palabra, dibujo] */
+var ABC_WORDS={
+ A:[["abeja","🐝"],["avión","✈️"],["árbol","🌳"],["agua","💧"],["amigo","👦"],["araña","🕷️"]],
+ B:[["bebé","👶"],["banana","🍌"],["barco","⛵"],["boca","👄"],["burro","🫏"],["ballena","🐳"]],
+ C:[["casa","🏠"],["caballo","🐴"],["conejo","🐰"],["cerdo","🐷"],["coche","🚗"],["corazón","❤️"]],
+ D:[["dedo","☝️"],["diente","🦷"],["dinosaurio","🦕"],["dado","🎲"],["dulce","🍬"],["delfín","🐬"]],
+ E:[["elefante","🐘"],["estrella","⭐"],["escuela","🏫"],["espejo","🪞"],["escoba","🧹"],["erizo","🦔"]],
+ F:[["flor","🌸"],["frutilla","🍓"],["foca","🦭"],["fuego","🔥"],["familia","👨‍👩‍👧"],["farol","🏮"]],
+ G:[["gato","🐱"],["gallina","🐔"],["globo","🎈"],["guitarra","🎸"],["gusano","🐛"],["girasol","🌻"]],
+ H:[["huevo","🥚"],["hoja","🍃"],["hielo","🧊"],["hormiga","🐜"],["helicóptero","🚁"],["hipopótamo","🦛"]],
+ I:[["isla","🏝️"],["iglú","🧊"],["iguana","🦎"],["imán","🧲"],["insecto","🐛"],["iglesia","⛪"]],
+ J:[["jirafa","🦒"],["jugo","🧃"],["jabón","🧼"],["jamón","🍖"],["juguete","🧸"],["jardín","🌷"]],
+ K:[["kiwi","🥝"],["koala","🐨"],["kayak","🛶"],["kiosco","🏪"],["karate","🥋"],["kilo","⚖️"]],
+ L:[["luna","🌙"],["león","🦁"],["libro","📚"],["lápiz","✏️"],["leche","🥛"],["loro","🦜"]],
+ M:[["mamá","👩"],["manzana","🍎"],["mono","🐵"],["mesa","🪑"],["mariposa","🦋"],["mochila","🎒"]],
+ N:[["nube","☁️"],["nariz","👃"],["naranja","🍊"],["nene","🧒"],["noche","🌙"],["nido","🪺"]],
+ "Ñ":[["ñandú","🪶"],["ñoquis","🍝"],["ñandutí","🧶"],["ñame","🍠"],["ñu","🐃"],["ñandú bebé","🐣"]],
+ O:[["oso","🐻"],["ojo","👁️"],["oreja","👂"],["oveja","🐑"],["olla","🍲"],["ola","🌊"]],
+ P:[["papá","👨"],["pato","🦆"],["perro","🐶"],["pelota","⚽"],["pan","🍞"],["pez","🐠"]],
+ Q:[["queso","🧀"],["quiosco","🏪"],["quinoto","🍊"],["quena","🪈"],["quetzal","🐦"],["quesillo","🧀"]],
+ R:[["rana","🐸"],["ratón","🐭"],["rosa","🌹"],["río","🏞️"],["reloj","⏰"],["rueda","🛞"]],
+ S:[["sol","☀️"],["sapo","🐸"],["silla","🪑"],["sandía","🍉"],["serpiente","🐍"],["sopa","🍲"]],
+ T:[["tortuga","🐢"],["tomate","🍅"],["tren","🚂"],["tigre","🐯"],["teléfono","☎️"],["tereré","🧉"]],
+ U:[["uva","🍇"],["uno","1️⃣"],["uña","💅"],["unicornio","🦄"],["urraca","🐦"],["utensilio","🍴"]],
+ V:[["vaca","🐮"],["vaso","🥤"],["vela","🕯️"],["ventana","🪟"],["violín","🎻"],["volcán","🌋"]],
+ W:[["wifi","📶"],["waffle","🧇"],["windsurf","🏄"],["waterpolo","🤽"],["web","🌐"],["walkie-talkie","📻"]],
+ X:[["xilofón","🎵"],["xolo","🐶"],["xenón","💡"],["xerocopia","📄"],["xilografía","🪵"],["xilófono","🎶"]],
+ Y:[["yoyo","🪀"],["yema","🍳"],["yerba","🧉"],["yacaré","🐊"],["yegua","🐴"],["yogur","🥛"]],
+ Z:[["zapato","👟"],["zorro","🦊"],["zanahoria","🥕"],["zapallo","🎃"],["zoo","🦁"],["zapote","🍑"]]
+};
 var NUMW=["cero","uno","dos","tres","cuatro","cinco","seis","siete","ocho","nueve","diez","once","doce","trece","catorce","quince","dieciséis","diecisiete","dieciocho","diecinueve","veinte"];
 function numWord(n){
   if(n<=20)return NUMW[n];
@@ -380,6 +456,40 @@ function numWord(n){
   return d[t]+(u?(" y "+NUMW[u]):"");
 }
 function stripAccents(s){return s.replace(/á/g,"a").replace(/é/g,"e").replace(/í/g,"i").replace(/ó/g,"o").replace(/ú/g,"u")}
+/* Ayuda visual con objetos: manzanas que se cuentan y se tachan */
+function objRow(emoji,n,crossed){
+  var out="";
+  for(var i=0;i<n;i++)out+='<span class="ap'+(crossed&&i>=n-crossed?" crossed":"")+'">'+emoji+"</span>";
+  return out;
+}
+function countSay(n){
+  var parts=[];for(var i=1;i<=n;i++)parts.push(numWord(i));
+  return parts.join(", ");
+}
+function sumaHelp(a,b,emoji,name){
+  emoji=emoji||"🍎";name=name||"manzanas";
+  var ans=a+b;
+  return {
+    html:'<div class="applehelp">'+objRow(emoji,a)+' <span class="plus">+</span> '+objRow(emoji,b)+"</div>"
+      +'<div class="appleeq">'+a+" + "+b+" = "+ans+"</div>"
+      +"Contá todas las "+name+" de a una, tocándolas con el dedo. Son <b>"+ans+" "+name+"</b>.",
+    say:"Te ayudo con "+name+". Tenés "+numWord(a)+" "+name+" y sumás "+numWord(b)+" más. "
+      +"Contá todas conmigo: "+countSay(ans)+". Son "+numWord(ans)+" "+name+". "
+      +numWord(a)+" más "+numWord(b)+" es "+numWord(ans)+". Ahora tocá el número "+numWord(ans)+"."
+  };
+}
+function restaHelp(a,b,emoji,name){
+  emoji=emoji||"🍎";name=name||"manzanas";
+  var ans=a-b;
+  return {
+    html:'<div class="applehelp">'+objRow(emoji,a,b)+"</div>"
+      +'<div class="appleeq">'+a+" − "+b+" = "+ans+"</div>"
+      +"Hay <b>"+a+" "+name+"</b>. Tachamos <b>"+b+"</b> y quedan <b>"+ans+" "+name+"</b>.",
+    say:"Te ayudo con "+name+". Mirá: hay "+numWord(a)+" "+name+". Tachamos "+numWord(b)+": "+countSay(b)+". "
+      +(ans>0?("Ahora contá las que quedan: "+countSay(ans)+". Quedan "+numWord(ans)+". "):"No queda ninguna. ")
+      +numWord(a)+" menos "+numWord(b)+" es "+numWord(ans)+". Ahora tocá el número "+numWord(ans)+"."
+  };
+}
 
 /* ============ navegación ============ */
 var currentWin=null, adventure=null;
@@ -611,52 +721,86 @@ function gameTienda(quick,onWin){
 }
 
 /* ============ SOPA DE LETRAS ============ */
-function gameSopa(quick,onWin){
-  var themes={familia:["MAMÁ","PAPÁ","BEBÉ","TÍA"],animales:["GATO","PATO","OSO","RANA","LEÓN","VACA"],
-    escuela:["MESA","LIBRO","LÁPIZ"],comida:["PAN","PERA","UVA","QUESO"],colores:["ROJO","AZUL","ROSA"]};
+/* Partida normal: 8 palabras (antes 3, se sumaron 5 búsquedas más).
+   Aventura: 5 palabras. Mini sopa del Ludo: 1 palabra cortita. */
+function gameSopa(quick,onWin,mini){
+  var themes={
+    familia:["MAMÁ","PAPÁ","BEBÉ","TÍA","TÍO","NENA","NENE","HIJA","HIJO"],
+    animales:["GATO","PATO","OSO","RANA","LEÓN","VACA","PEZ","MONO","LOBO"],
+    escuela:["MESA","LIBRO","LÁPIZ","GOMA","SILLA","MAPA","TIZA","REGLA"],
+    comida:["PAN","PERA","UVA","QUESO","SOPA","LECHE","HUEVO","MIEL","ARROZ"],
+    colores:["ROJO","AZUL","ROSA","VERDE","NEGRO","GRIS","LILA","BLANCO"],
+    naturaleza:["SOL","LUNA","FLOR","MAR","RÍO","NUBE","HOJA","CIELO","ÁRBOL"],
+    casa:["CASA","CAMA","VASO","SILLA","BAÑO","TECHO","PUERTA","COCINA"]
+  };
   var themeName=pick(Object.keys(themes));
-  var words=shuffle(themes[themeName]).slice(0,quick?2:3);
-  var N=6,grid=[],placed=[];
-  for(var r=0;r<N;r++){grid.push([]);for(var c=0;c<N;c++)grid[r].push(null)}
-  words.forEach(function(w){
-    var plain=stripAccents(w),done=false,tries=0;
-    while(!done&&tries<80){
-      tries++;
-      var horiz=Math.random()<0.6;
-      var rr=rnd(horiz?N:N-plain.length+1),cc=rnd(horiz?N-plain.length+1:N);
-      var ok=true;
-      for(var i=0;i<plain.length;i++){
-        var cell=horiz?grid[rr][cc+i]:grid[rr+i][cc];
-        if(cell&&cell!==plain[i])ok=false;
+  var want=mini?1:(quick?5:8);
+  var N=mini?5:8;
+  var pool=themes[themeName].filter(function(w){return !mini||stripAccents(w).length<=4});
+  var grid=null,placed=null,words=null;
+  for(var attempt=0;attempt<60&&!placed;attempt++){
+    words=shuffle(pool).slice(0,want);
+    var g=[],pl=[],okAll=true;
+    for(var r=0;r<N;r++){g.push([]);for(var c=0;c<N;c++)g[r].push(null)}
+    for(var wi=0;wi<words.length&&okAll;wi++){
+      var w=words[wi],plain=stripAccents(w),done=false;
+      for(var t=0;t<250&&!done;t++){
+        var horiz=Math.random()<0.55;
+        var rr=rnd(horiz?N:N-plain.length+1),cc=rnd(horiz?N-plain.length+1:N);
+        var ok=true;
+        for(var i=0;i<plain.length;i++){
+          var cell=horiz?g[rr][cc+i]:g[rr+i][cc];
+          if(cell&&cell!==plain[i]){ok=false;break}
+        }
+        if(!ok)continue;
+        var cells=[];
+        for(i=0;i<plain.length;i++){
+          var R=horiz?rr:rr+i,C=horiz?cc+i:cc;
+          g[R][C]=plain[i];cells.push([R,C]);
+        }
+        pl.push({w:w,plain:plain,cells:cells,found:false});done=true;
       }
-      if(!ok)continue;
-      var cells=[];
-      for(i=0;i<plain.length;i++){
-        var R=horiz?rr:rr+i,C=horiz?cc+i:cc;
-        grid[R][C]=plain[i];cells.push([R,C]);
-      }
-      placed.push({w:w,plain:plain,cells:cells,found:false});done=true;
+      if(!done)okAll=false;
     }
-  });
+    if(okAll){grid=g;placed=pl}
+  }
+  if(!placed){ /* respaldo seguro: una palabra por fila */
+    words=shuffle(pool).slice(0,Math.min(want,N));
+    grid=[];placed=[];
+    for(var r2=0;r2<N;r2++){grid.push([]);for(var c2=0;c2<N;c2++)grid[r2].push(null)}
+    words.forEach(function(w,row){
+      var plain=stripAccents(w),cells=[];
+      for(var i=0;i<plain.length&&i<N;i++){grid[row][i]=plain[i];cells.push([row,i])}
+      placed.push({w:w,plain:plain,cells:cells,found:false});
+    });
+  }
   var alpha="ABCDEFGHIJKLMNÑOPRSTUV";
-  for(r=0;r<N;r++)for(c=0;c<N;c++)if(!grid[r][c])grid[r][c]=alpha[rnd(alpha.length)];
+  for(var r3=0;r3<N;r3++)for(var c3=0;c3<N;c3++)if(!grid[r3][c3])grid[r3][c3]=alpha[rnd(alpha.length)];
   var pickSeq=[];
+  function foundCount(){return placed.filter(function(p){return p.found}).length}
   function render(hintCell){
-    var html='<p class="instr">Sopa de letras: '+esc(themeName)+'</p><p class="sub">Tocá las letras de la palabra, una por una</p><div class="wlist">';
-    placed.forEach(function(p){html+='<span class="witem'+(p.found?" found":"")+'">'+esc(p.w)+'</span>'});
+    var html='<p class="instr">'+(mini?"Mini sopa de letras":"Sopa de letras: "+esc(themeName))+'</p>'
+      +'<p class="sub">Buscá <b>'+placed.length+(placed.length===1?" palabra":" palabras")+'</b> · Encontradas: <b>'+foundCount()+" de "+placed.length+'</b><br>Tocá las letras de la palabra, una por una. Tocá una palabra de la lista para escucharla.</p><div class="wlist">';
+    placed.forEach(function(p,i){html+='<button class="witem'+(p.found?" found":"")+'" data-w="'+i+'">'+(p.found?"✅ ":"🔎 ")+esc(p.w)+"</button>"});
     html+='</div><div class="soup" style="grid-template-columns:repeat('+N+',auto)">';
     for(var r=0;r<N;r++)for(var c=0;c<N;c++){
       var cls="scell";
       placed.forEach(function(p){if(p.found)p.cells.forEach(function(cl){if(cl[0]===r&&cl[1]===c)cls+=" found"})});
       pickSeq.forEach(function(cl){if(cl[0]===r&&cl[1]===c)cls+=" pick"});
       if(hintCell&&hintCell[0]===r&&hintCell[1]===c)cls+=" hint";
-      html+='<button class="'+cls+'" data-r="'+r+'" data-c="'+c+'">'+grid[r][c]+'</button>';
+      html+='<button class="'+cls+'" data-r="'+r+'" data-c="'+c+'">'+grid[r][c]+"</button>";
     }
     html+='</div><div class="row"><button class="btn orange" id="lampBtn">💡 Ayudame</button></div>';
     card().innerHTML=html;
+    card().querySelectorAll("[data-w]").forEach(function(b){
+      b.onclick=function(){
+        var p=placed[+b.getAttribute("data-w")];
+        speak(p.found?("Ya encontraste "+p.w):("Buscá la palabra "+p.w+". Se escribe: "+p.plain.split("").join(", ")));
+      };
+    });
     $("lampBtn").onclick=function(){
       var p=placed.filter(function(x){return !x.found})[0];
-      if(p){speak("Buscá "+p.w+". Empieza con la letra "+p.plain[0]);render(p.cells[0])}
+      if(p){speak("Buscá "+p.w+". Empieza con la letra "+p.plain[0]+", acá te la marco con un círculo rosa.");render(p.cells[0])}
     };
     card().querySelectorAll(".scell").forEach(function(b){
       b.onclick=function(){
@@ -667,50 +811,74 @@ function gameSopa(quick,onWin){
         var prefix=placed.some(function(p){return !p.found&&p.plain.indexOf(seq)===0});
         if(match){
           match.found=true;pickSeq=[];addStars(2);sfx("good");
-          speak(praise()+" Encontraste "+match.w+". Repetí: "+match.w);
+          var left=placed.length-foundCount();
+          speak(praise()+" Encontraste "+match.w+". Repetí: "+match.w
+            +(left>0?(". Te faltan "+numWord(left)+(left===1?" palabra.":" palabras.")):". ¡Encontraste todas!"));
           render();
-          if(placed.every(function(p){return p.found}))setTimeout(onWin,1100);
+          if(left===0)setTimeout(onWin,1100);
         }else if(!prefix){
-          sfx("bad");pickSeq=[];setTimeout(render,250);render();
+          sfx("bad");pickSeq=[];render();
+          speak("Esa letra no sigue. Empezá otra vez, o tocá «Ayudame».");
         }else render();
       };
     });
   }
   render();
-  speak("Sopa de letras de "+themeName+". Buscá: "+words.join(", "));
+  speak((mini?"Mini sopa de letras. Buscá la palabra ":"Sopa de letras de "+themeName+". Tenés que buscar "+numWord(placed.length)+" palabras: ")+words.join(", "));
 }
 
 /* ============ ABECEDARIO ============ */
 function gameAbecedario(){
-  var html='<p class="instr">Tocá una letra para escucharla</p><div class="abc">';
+  var html='<p class="instr">Tocá una letra para escucharla</p>'
+    +'<p class="sub">Cada letra tiene muchas palabras para tocar y escuchar</p><div class="abc">';
   ABC.forEach(function(a,i){
     html+='<button class="abcbtn" data-i="'+i+'" style="background:'+COLORS[i%COLORS.length]+'">'
-      +'<span class="e">'+a[4]+'</span><span class="L">'+a[0]+'</span><span class="l">'+a[0].toLowerCase()+'</span></button>';
+      +'<span class="e">'+a[4]+'</span><span class="L">'+a[0]+'</span><span class="l">'+a[0].toLowerCase()+"</span></button>";
   });
   html+='</div><div id="abcDetail"></div>';
   card().innerHTML=html;
-  speak("El abecedario. Tocá una letra para escucharla.");
+  speak("El abecedario. Tocá una letra para escucharla y ver muchas palabras con esa letra.");
   card().querySelectorAll(".abcbtn").forEach(function(b){
     b.onclick=function(){
       var a=ABC[+b.getAttribute("data-i")];
+      var words=ABC_WORDS[a[0]]||[[a[3],a[4]]];
       sfx("pop");
       var isVowel="AEIOU".indexOf(a[0])>=0;
       var syl=isVowel?"":["a","e","i","o","u"].map(function(v){return a[0].toLowerCase()+v}).join(" ");
-      var say="La letra "+a[0]+". Se llama "+a[1]+". Suena "+a[2]+". "+a[0]+" de "+a[3]+". Repetí: "+a[0]+", "+a[3]+(syl?". Y juntas: "+syl.split(" ").join(", "):"");
+      var say="La letra "+a[0]+". Se llama "+a[1]+". Suena "+a[2]+". "+a[0]+" de "+words[0][0]
+        +". Tocá las palabras para escucharlas: "+words.map(function(w){return w[0]}).join(", ")
+        +(syl?". Y las sílabas: "+syl.split(" ").join(", "):"");
       speak(say);
-      var chips=isVowel?"":'<div class="chips">'+["a","e","i","o","u"].map(function(v){
-        return '<button class="chip" data-syl="'+a[0].toLowerCase()+v+'">'+a[0].toLowerCase()+v+'</button>'}).join("")+'</div>';
-      $("abcDetail").innerHTML='<div class="helpbox"><span style="font-size:64px">'+a[4]+'</span><br>'
-        +'<span style="font-size:44px">'+a[0]+' '+a[0].toLowerCase()+'</span><br>'
-        +a[0]+' de <b>'+esc(a[3])+'</b> · suena «'+esc(a[2])+'»'+chips
+      var chips=isVowel?"":'<p class="sub" style="margin-top:12px">Sílabas con la '+a[0]+': tocá y repetí</p><div class="chips">'
+        +["a","e","i","o","u"].map(function(v){
+          return '<button class="chip" data-syl="'+a[0].toLowerCase()+v+'">'+a[0].toLowerCase()+v+"</button>"}).join("")+"</div>";
+      var cards='<p class="sub" style="margin-top:12px">Palabras con la <b>'+a[0]+"</b>: tocá cada dibujo</p>"
+        +'<div class="wordcards">'
+        +words.map(function(w,i){
+          return '<button class="wordcard" data-word="'+i+'"><span class="we">'+w[1]+'</span>'
+            +'<span class="ww">'+esc(w[0])+'</span><span class="wl">'+a[0]+" de "+esc(w[0])+"</span></button>";
+        }).join("")+"</div>";
+      $("abcDetail").innerHTML='<div class="helpbox"><span style="font-size:64px">'+a[4]+"</span><br>"
+        +'<span style="font-size:44px">'+a[0]+" "+a[0].toLowerCase()+"</span><br>"
+        +a[0]+" de <b>"+esc(words[0][0])+"</b> · suena «"+esc(a[2])+"»"
+        +cards+chips
         +'<div class="row"><button class="btn blue" id="abcListen">🔊 Escuchar otra vez</button>'
         +'<button class="btn green" id="abcSaid">🗣️ ¡Ya lo dije!</button></div></div>';
       $("abcListen").onclick=function(){speak(say)};
       $("abcSaid").onclick=function(){sfx("good");addStars(1);toast("⭐ ¡Muy bien!")};
+      $("abcDetail").querySelectorAll("[data-word]").forEach(function(wb){
+        wb.onclick=function(){
+          var w=words[+wb.getAttribute("data-word")];
+          sfx("pop");
+          speak(w[0]+". "+a[0]+" de "+w[0]+". Repetí conmigo: "+w[0]);
+          wb.classList.add("shake");
+          setTimeout(function(){wb.classList.remove("shake")},450);
+        };
+      });
       $("abcDetail").querySelectorAll("[data-syl]").forEach(function(ch){
         ch.onclick=function(){speak(ch.getAttribute("data-syl")+". Repetí: "+ch.getAttribute("data-syl"))};
       });
-      $("abcDetail").scrollIntoView({behavior:"smooth",block:"nearest"});
+      $("abcDetail").scrollIntoView({behavior:"smooth",block:"start"});
     };
   });
 }
@@ -770,45 +938,53 @@ function tablaLearn(t){
 function makeProblem(){
   var objs=[{e:"🍎",n:"manzanas"},{e:"⚽",n:"pelotas"},{e:"🎈",n:"globos"},{e:"🍪",n:"galletitas"},{e:"🐶",n:"perritos"},{e:"🌸",n:"flores"},{e:"✏️",n:"lápices"},{e:"🧸",n:"ositos"}];
   var names=["Luna","Mateo","Sofía","Benjamín","Valentina","Thiago"];
-  var o=pick(objs),name=pick(names),kind=rnd(3),a,b,ans,text,help,say;
+  var o=pick(objs),name=pick(names),kind=rnd(3),a,b,ans,text,help,say,helpSay;
   if(kind===0){a=2+rnd(8);b=1+rnd(8);ans=a+b;
     text=name+" tiene "+a+" "+o.n+" y le regalan "+b+" más. ¿Cuántas tiene ahora?";
-    help="Contá todas juntas: "+o.e.repeat(a)+" ➕ "+o.e.repeat(b);
+    var h1=sumaHelp(a,b,o.e,o.n);help=h1.html;helpSay=h1.say;
     say=numWord(a)+" más "+numWord(b)+" es "+numWord(ans);
   }else if(kind===1){a=5+rnd(10);b=1+rnd(a-1);ans=a-b;
     text=name+" tiene "+a+" "+o.n+" y regala "+b+". ¿Cuántas le quedan?";
-    help="Tachá las que regala: "+o.e.repeat(ans)+'<span class="gone">'+o.e.repeat(b)+"</span>";
+    var h2=restaHelp(a,b,o.e,o.n);help=h2.html;helpSay=h2.say;
     say=numWord(a)+" menos "+numWord(b)+" es "+numWord(ans);
   }else{a=2+rnd(4);b=2+rnd(4);ans=a*b;
     text="Hay "+a+" cajas con "+b+" "+o.n+" en cada caja. ¿Cuántas hay en total?";
-    var rows=[];for(var i=0;i<a;i++)rows.push(o.e.repeat(b));
-    help="Contá por grupos:<br>"+rows.join("<br>");
+    var rows=[];for(var i=0;i<a;i++)rows.push(objRow(o.e,b));
+    help="Contá por grupos:<br>"+rows.join("<br>")
+      +'<div class="appleeq">'+a+" × "+b+" = "+ans+"</div>";
+    helpSay="Contá por grupos de "+numWord(b)+": "
+      +Array.from({length:a},function(_,i){return numWord((i+1)*b)}).join(", ")
+      +". Son "+numWord(ans)+" "+o.n+". Ahora tocá el número "+numWord(ans)+".";
     say=numWord(a)+" por "+numWord(b)+" es "+numWord(ans);
   }
-  return {text:text,emoji:o.e,ans:ans,help:help,say:say,eqSay:say};
+  return {text:text,emoji:o.e,ans:ans,help:help,helpSay:helpSay,say:say,eqSay:say};
 }
 function gameMate(mode,quick,onWin,fixedTable){
   var total=quick?1:5,done=0;
   function newQ(){
-    var a,b,ans,eq,eqSay,visual="",helpHtml="",question="";
+    var a,b,ans,eq,eqSay,visual="",helpHtml="",helpSay="",question="";
     if(mode==="suma"){a=1+rnd(10);b=1+rnd(10);ans=a+b;eq=a+" + "+b+" = ?";
-      eqSay="¿Cuánto es "+numWord(a)+" más "+numWord(b)+"?";
-      visual='<div class="count">'+"🍓".repeat(a)+' <b>+</b> '+"🍓".repeat(b)+"</div>";
-      helpHtml="Contá todas las frutillas de a una, tocándolas con el dedo.<br>"+("🍓".repeat(ans));
+      eqSay="¿Cuánto es "+numWord(a)+" más "+numWord(b)+"? Mirá las manzanas y contalas.";
+      visual='<div class="count">'+objRow("🍎",a)+' <b>+</b> '+objRow("🍎",b)+"</div>";
+      var hs=sumaHelp(a,b);helpHtml=hs.html;helpSay=hs.say;
     }else if(mode==="resta"){a=3+rnd(12);b=1+rnd(a-1);ans=a-b;eq=a+" − "+b+" = ?";
-      eqSay="¿Cuánto es "+numWord(a)+" menos "+numWord(b)+"?";
-      visual='<div class="count">'+"⭐".repeat(a)+"</div>";
-      helpHtml="Tenés "+a+" estrellas y sacás "+b+". Contá las que quedan:<br>"+"⭐".repeat(ans)+'<span class="gone">'+"⭐".repeat(b)+"</span>";
+      eqSay="¿Cuánto es "+numWord(a)+" menos "+numWord(b)+"? Hay "+numWord(a)+" manzanas y sacamos "+numWord(b)+".";
+      visual='<div class="count">'+objRow("🍎",a)+"</div>";
+      var hr=restaHelp(a,b);helpHtml=hr.html;helpSay=hr.say;
     }else if(mode==="tabla"){a=fixedTable||(2+rnd(8));b=1+rnd(10);ans=a*b;eq=a+" × "+b+" = ?";
       eqSay="¿Cuánto es "+numWord(a)+" por "+numWord(b)+"?";
-      var rows=[];for(var i=0;i<a;i++)rows.push("●".repeat(b));
-      visual='<div class="count" style="color:#8b6cff;font-size:26px;line-height:1.35">'+rows.join("<br>")+"</div>";
-      helpHtml=numWord(a)+" veces "+numWord(b)+". Sumá de a "+numWord(b)+":<br>"+
-        Array.from({length:a},function(_,i){return (i+1)*b}).join(", ");
+      var rows=[];for(var i=0;i<a;i++)rows.push(objRow("🍎",b));
+      visual='<div class="count" style="font-size:27px;line-height:1.4">'+rows.join("<br>")+"</div>";
+      helpHtml="Son <b>"+a+" grupos de "+b+" manzanas</b>. Contá de a "+b+":<br>"+
+        Array.from({length:a},function(_,i){return (i+1)*b}).join(", ")
+        +'<div class="appleeq">'+a+" × "+b+" = "+ans+"</div>";
+      helpSay="Te ayudo con manzanas. Son "+numWord(a)+" grupos de "+numWord(b)+". Contá conmigo de a "+numWord(b)+": "
+        +Array.from({length:a},function(_,i){return numWord((i+1)*b)}).join(", ")
+        +". "+numWord(a)+" por "+numWord(b)+" es "+numWord(ans)+". Ahora tocá el número "+numWord(ans)+".";
     }else{
       var p=makeProblem();ans=p.ans;question=p.text;eq="?";eqSay=p.text;
       visual='<div class="pic" style="font-size:72px">'+p.emoji+"</div>";
-      helpHtml=p.help+"<br>La cuenta es: <b>"+p.say+"</b>";
+      helpHtml=p.help;helpSay=p.helpSay;
       var probSay=p.say;
     }
     var solutionSay=(mode==="problema"?probSay:
@@ -818,7 +994,7 @@ function gameMate(mode,quick,onWin,fixedTable){
     var opts=[ans];
     while(opts.length<4){var d=ans+pick([-3,-2,-1,1,2,3,10,-10]);if(d>=0&&opts.indexOf(d)<0)opts.push(d)}
     opts=shuffle(opts);
-    var triedHelp=false;
+    var triedHelp=false,wrongCount=0;
     card().innerHTML='<p class="sub">Cuenta '+(done+1)+" de "+total+"</p>"
       +(question?'<p class="instr">'+esc(question)+"</p>":"")
       +(mode!=="problema"?'<div class="eq">'+eq+"</div>":"")
@@ -830,9 +1006,11 @@ function gameMate(mode,quick,onWin,fixedTable){
     speak(eqSay);
     $("listenBtn").onclick=function(){speak(eqSay)};
     $("helpBtn").onclick=function(){
+      if(triedHelp){speak(helpSay);return}
       triedHelp=true;sfx("pop");
-      $("helpArea").innerHTML='<div class="helpbox">💡 '+helpHtml+'</div>';
-      speak("Te ayudo paso a paso. "+(mode==="problema"?solutionSay+". Ahora tocá la respuesta.":"Contá conmigo y después tocá la respuesta."));
+      $("helpArea").innerHTML='<div class="helpbox">🍎 '+helpHtml+"</div>";
+      speak(helpSay);
+      var ha=$("helpArea");if(ha)ha.scrollIntoView({behavior:"smooth",block:"nearest"});
     };
     card().querySelectorAll(".opt").forEach(function(btn){
       btn.onclick=function(){
@@ -848,8 +1026,13 @@ function gameMate(mode,quick,onWin,fixedTable){
             if(done>=total)onWin();else newQ();
           },3400);
         }else{
-          btn.classList.add("bad");btn.disabled=true;sfx("bad");
-          speak("Esa no es. Probá otra, o tocá «No sé, ayudame».");
+          btn.classList.add("bad");btn.disabled=true;sfx("bad");wrongCount++;
+          if(wrongCount>=2&&!triedHelp){
+            speak("No pasa nada. Te ayudo con las manzanas.");
+            setTimeout(function(){var hb=$("helpBtn");if(hb)hb.click()},900);
+          }else{
+            speak("Esa no es. Probá otra, o tocá «No sé, ayudame» y contamos con manzanas.");
+          }
         }
       };
     });
@@ -1177,10 +1360,14 @@ function gameLudo(quick,onWin){
     [40,33.3],[40,26.7],[40,20],[40,13.3],[40,6.7]
   ];
   var TOTAL=ring.length;
-  var specials={}; // casilla -> tipo
-  [4,11,18,25,32,39].forEach(function(n){specials[n]="letra"});
-  [7,15,22,29,36,43].forEach(function(n){specials[n]="cuenta"});
-  [2,20,34].forEach(function(n){specials[n]="estrella"});
+  /* TODAS las casillas tienen un reto: rotan cuenta, letras, mini sopa y lectura */
+  var RETOS=[
+    {id:"cuenta",icon:"🧮",name:"cuentas"},
+    {id:"letra",icon:"✏️",name:"letras"},
+    {id:"sopa",icon:"🔍",name:"mini sopa de letras"},
+    {id:"lectura",icon:"📖",name:"lectura"}
+  ];
+  function retoDe(idx){return RETOS[((idx%RETOS.length)+RETOS.length)%RETOS.length]}
   var me=0,cpu=TOTAL-8,turn="me",busy=false,rounds=0;
   var goalRounds=quick?2:4; // desafíos completados para ganar la partida corta
   var challengesDone=0;
@@ -1190,16 +1377,15 @@ function gameLudo(quick,onWin){
   }
   function render(diceVal,msg){
     var cellsHtml=ring.map(function(p,i){
-      var t=specials[i];
-      var label=t==="letra"?"✏️":t==="cuenta"?"🧮":t==="estrella"?"⭐":"";
-      return '<div class="cell'+(t?" special":"")+'" style="left:'+p[0]+'%;top:'+p[1]+'%;width:6.4%;height:6.4%">'+label+"</div>";
+      var label=retoDe(i).icon;
+      return '<div class="cell special" style="left:'+p[0]+'%;top:'+p[1]+'%;width:6.4%;height:6.4%">'+label+"</div>";
     }).join("");
     var mp=pawnPos(me,-1.4),cp=pawnPos(cpu,1.4);
     var dotsMap={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
     var dots="";
     for(var d=0;d<9;d++)dots+="<i"+(diceVal&&dotsMap[diceVal].indexOf(d)>=0?' class="on"':"")+"></i>";
     card().innerHTML='<p class="instr">🎲 Ludo de las letras</p>'
-      +'<p class="sub">'+esc(msg||"Tocá el dado grande para avanzar. En las casillas ✏️ y 🧮 hay desafíos.")+'</p>'
+      +'<p class="sub">'+esc(msg||"Tocá el dado grande para avanzar. ¡Todas las casillas tienen un reto: 🧮 cuentas, ✏️ letras, 🔍 mini sopa y 📖 lectura!")+'</p>'
       +'<p class="sub">Desafíos ganados: <b>'+challengesDone+" de "+goalRounds+'</b> · Vos 🦊 · La compu 🤖</p>'
       +'<div class="ludo">'
       +'<div class="home h-tl"><div class="inner"><span class="dotc" style="background:#1e7fd4"></span><span class="dotc" style="background:#1e7fd4"></span><span class="dotc" style="background:#1e7fd4"></span><span class="dotc" style="background:#1e7fd4"></span></div></div>'
@@ -1241,38 +1427,29 @@ function gameLudo(quick,onWin){
     },520);
   }
   function landOn(idx){
-    var t=specials[idx];
-    if(t==="estrella"){
-      addStars(3);sfx("win");confetti();
-      render(null,"⭐ ¡Casilla estrella! Ganaste 3 estrellas.");
-      speak("¡Casilla estrella! Ganaste tres estrellas.");
-      setTimeout(cpuTurn,1600);
-    }else if(t==="letra"){
-      render(null,"✏️ ¡Desafío de letras!");
-      speak("Caíste en el desafío de letras. Completá la palabra.");
-      setTimeout(function(){
-        gamePalabra(pick(WORDS),function(){
-          challengesDone++;addStars(2);
-          if(challengesDone>=goalRounds){winLudo();return}
-          render(null,"✅ Desafío ganado ("+challengesDone+" de "+goalRounds+"). Ahora juega la compu.");
-          setTimeout(cpuTurn,1500);
-        });
-      },1200);
-    }else if(t==="cuenta"){
-      render(null,"🧮 ¡Desafío de cuentas!");
-      speak("Caíste en el desafío de cuentas.");
-      setTimeout(function(){
-        gameMate(pick(["suma","resta","tabla","problema"]),true,function(){
-          challengesDone++;addStars(2);
-          if(challengesDone>=goalRounds){winLudo();return}
-          render(null,"✅ Desafío ganado ("+challengesDone+" de "+goalRounds+"). Ahora juega la compu.");
-          setTimeout(cpuTurn,1500);
-        });
-      },1200);
-    }else{
-      render(null,"Casilla tranquila. Ahora juega la compu 🤖");
-      setTimeout(cpuTurn,1200);
-    }
+    var reto=retoDe(idx);
+    render(null,reto.icon+" ¡Casilla de "+reto.name+"! A resolver el reto.");
+    speak("Caíste en una casilla de "+reto.name+". ¡A resolver el reto! Si necesitás ayuda, tocá el botón de ayuda.");
+    setTimeout(function(){
+      var done=false;
+      function retoDone(){
+        if(done)return;done=true;
+        challengesDone++;addStars(2);
+        if(challengesDone>=goalRounds){winLudo();return}
+        render(null,"✅ Reto ganado ("+challengesDone+" de "+goalRounds+"). Ahora juega la compu.");
+        speak("Reto ganado. Llevás "+numWord(challengesDone)+" de "+numWord(goalRounds)+". Ahora juega la compu.");
+        setTimeout(cpuTurn,1500);
+      }
+      if(reto.id==="cuenta"){
+        gameMate(pick(["suma","resta","tabla","problema"]),true,retoDone);
+      }else if(reto.id==="letra"){
+        gamePalabra(pick(WORDS),retoDone);
+      }else if(reto.id==="sopa"){
+        gameSopa(true,retoDone,true);
+      }else{
+        gameDictado(1,retoDone);
+      }
+    },1300);
   }
   function cpuTurn(){
     turn="cpu";rounds++;
@@ -1293,7 +1470,7 @@ function gameLudo(quick,onWin){
     setTimeout(onWin,900);
   }
   render(null);
-  speak("Ludo de las letras. Tocá el dado grande para avanzar. Si caés en una casilla con lápiz, completás una palabra. Si caés en la calculadora, resolvés una cuenta.");
+  speak("Ludo de las letras. Tocá el dado grande para avanzar. Todas las casillas tienen un reto: cuentas, letras, mini sopa de letras o lectura. Completá "+numWord(goalRounds)+" retos para ganar.");
 }
 
 /* ============ TRES EN RAYA ============ */
@@ -1531,19 +1708,420 @@ function gamePasador(quick,onWin){
   }
 }
 
+/* ============ PRÁCTICA DE LECTURA (para aprender de a poco, sin apuro) ============ */
+var SENTENCES=[
+ {t:"Mi mamá me ama",e:"👩❤️",s:"mi ma-má me a-ma"},
+ {t:"Mi papá me ama",e:"👨❤️",s:"mi pa-pá me a-ma"},
+ {t:"La luna sale",e:"🌙",s:"la lu-na sa-le"},
+ {t:"El sol sale",e:"☀️",s:"el sol sa-le"},
+ {t:"Mi gato come",e:"🐱🍽️",s:"mi ga-to co-me"},
+ {t:"La vaca come pasto",e:"🐮🌿",s:"la va-ca co-me pas-to"},
+ {t:"Ana lee un libro",e:"👧📚",s:"a-na le-e un li-bro"},
+ {t:"El pato nada",e:"🦆💧",s:"el pa-to na-da"},
+ {t:"Mi casa es linda",e:"🏠🌸",s:"mi ca-sa es lin-da"},
+ {t:"La flor es rosa",e:"🌸",s:"la flor es ro-sa"},
+ {t:"El perro corre",e:"🐶💨",s:"el pe-rro co-rre"},
+ {t:"Mamá hace pan",e:"👩🍞",s:"ma-má ha-ce pan"},
+ {t:"Papá toma tereré",e:"👨🧉",s:"pa-pá to-ma te-re-ré"},
+ {t:"Yo leo muy bien",e:"📖⭐",s:"yo le-o muy bien"},
+ {t:"La rana salta",e:"🐸",s:"la ra-na sal-ta"},
+ {t:"El pez nada en el mar",e:"🐠🌊",s:"el pez na-da en el mar"}
+];
+function lecturaMenu(){
+  $("gameTitle").textContent="📚 Practicar lectura";
+  var items=[
+    {ic:"✏️",t:"Dictado sencillo",s:"completá la oración",cls:"c-pink",fn:function(){gameDictado(5,null)}},
+    {ic:"🔡",t:"Sílabas",s:"ma me mi mo mu",cls:"c-violet",fn:function(){gameSilabas()}},
+    {ic:"🐱",t:"Palabras cortas",s:"leé y tocá el dibujo",cls:"c-orange",fn:function(){gamePalabrasCortas()}},
+    {ic:"📖",t:"Oraciones para leer",s:"escuchá, leé y repetí",cls:"c-green",fn:function(){gameOraciones()}},
+    {ic:"🧩",t:"Ordenar la oración",s:"tocá las palabras en orden",cls:"c-blue",fn:function(){gameOrdenarOracion()}},
+    {ic:"🪜",t:"Escalera de lectura",s:"sílaba, palabra, oración",cls:"c-teal",fn:function(){gameEscalera()}}
+  ];
+  card().innerHTML='<p class="instr">📚 A practicar lectura, de a poco</p>'
+    +'<p class="sub">Sin apuro y sin perder: escuchá, leé en voz alta y repetí. Elegí una práctica:</p>'
+    +'<div class="menu" style="margin-top:6px">'
+    +items.map(function(m,i){
+      return '<button class="tile '+m.cls+'" data-i="'+i+'"><span class="ic">'+m.ic+'</span><span class="t">'+m.t+'</span><span class="s">'+m.s+"</span></button>";
+    }).join("")+"</div>";
+  speak("A practicar lectura, de a poco. Elegí: dictado sencillo, sílabas, palabras cortas, oraciones para leer, ordenar la oración o la escalera de lectura.");
+  card().querySelectorAll(".tile").forEach(function(b){
+    b.onclick=function(){sfx("click");items[+b.getAttribute("data-i")].fn()};
+  });
+}
+function lecturaFinish(title,msg,say){
+  finishGame(title,msg,say,function(){lecturaMenu()});
+}
+
+/* ---- Dictado sencillo: escuchar la oración y completar las vocales que faltan ---- */
+function gameDictado(total,onDone){
+  $("gameTitle").textContent="✏️ Dictado sencillo";
+  var list=shuffle(SENTENCES).slice(0,total),idx=0;
+  function round(){
+    var item=list[idx];
+    var chars=item.t.split("");
+    var blanks=[];
+    /* Se esconden las vocales, menos la primera letra de cada palabra:
+       "Mi mamá me ama" queda m_ m_m_ m_ am_ */
+    chars.forEach(function(ch,i){
+      var wordStart=(i===0||chars[i-1]===" ");
+      if(!wordStart&&"aeiouáéíóúAEIOUÁÉÍÓÚ".indexOf(ch)>=0)blanks.push(i);
+    });
+    var filled={},next=0,errors=0;
+    var vowels=["a","e","i","o","u","á","é","í","ó","ú"];
+    function render(hintVowel){
+      var html='<p class="sub">Oración '+(idx+1)+" de "+total+"</p>"
+        +'<p class="instr">Escuchá la oración y completá las letras que faltan</p>'
+        +'<div class="pic" style="font-size:64px">'+item.e+"</div>"
+        +'<div class="sentence">'
+        +chars.map(function(ch,i){
+          if(ch===" ")return " ";
+          if(blanks.indexOf(i)>=0){
+            if(filled[i])return '<span class="mblank filled">'+esc(ch)+"</span>";
+            return '<span class="mblank'+(blanks[next]===i?" now":"")+'">_</span>';
+          }
+          return esc(ch);
+        }).join("")
+        +"</div>"
+        +'<p class="sub">Tocá la vocal que va en el espacio marcado con rosa</p>'
+        +'<div class="vowels">'
+        +vowels.map(function(v,i){
+          return '<button class="vtile'+(hintVowel===v?" hint":"")+'" data-v="'+v+'" style="background:'+COLORS[i%COLORS.length]+'">'+v+"</button>";
+        }).join("")
+        +"</div>"
+        +'<div class="row"><button class="btn blue" id="listenBtn">🔊 Escuchar la oración</button>'
+        +'<button class="btn orange" id="helpBtn">💡 Ayudame</button></div>';
+      card().innerHTML=html;
+      $("listenBtn").onclick=function(){speak(item.t+". Despacio: "+item.s.replace(/-/g,", ")+". "+item.t)};
+      $("helpBtn").onclick=function(){
+        var need=chars[blanks[next]].toLowerCase();
+        speak("Te ayudo. En este espacio va la letra "+need+". La oración es: "+item.t);
+        render(need);
+      };
+      card().querySelectorAll(".vtile").forEach(function(b){
+        b.onclick=function(){
+          var v=b.getAttribute("data-v");
+          var pos=blanks[next],need=chars[pos].toLowerCase();
+          if(v===need){
+            filled[pos]=true;next++;errors=0;sfx("pop");speak(v);
+            if(next>=blanks.length){winRound()}
+            else render();
+          }else{
+            errors++;sfx("bad");b.classList.add("shake");
+            if(errors>=2){
+              speak("Esa no. Te muestro la que va: la letra "+need);
+              setTimeout(function(){render(need)},600);
+            }else{
+              speak("Esa vocal no va ahí. Escuchá la oración otra vez y probá.");
+            }
+          }
+        };
+      });
+    }
+    function winRound(){
+      render();sfx("win");confetti();addStars(3);
+      var say=praise()+" La oración dice: "+item.t+". Leela conmigo: "+item.s.replace(/-/g,", ")+". "+item.t;
+      setTimeout(function(){
+        card().innerHTML='<div class="cele"><div class="pic" style="font-size:72px">'+item.e+"</div>"
+          +'<div class="sentence">'+esc(item.t)+"</div>"
+          +'<div class="syl">'+esc(item.s)+"</div>"
+          +repeatBox(say)
+          +'<div class="row"><button class="btn pink" id="nextBtn" style="font-size:22px">'
+          +(idx+1<total?"▶ Otra oración":"▶ Terminar")+"</button></div></div>";
+        speak(say);wireRepeat(say,null);
+        $("nextBtn").onclick=function(){
+          idx++;
+          if(idx<total)round();
+          else if(onDone)onDone();
+          else lecturaFinish("¡Dictado completo!","Completaste todas las oraciones. ¡Ya estás leyendo!","¡Dictado completo! Completaste todas las oraciones.");
+        };
+      },700);
+    }
+    render();
+    speak("Dictado sencillo. Escuchá la oración: "+item.t+". Ahora completá las letras que faltan.");
+  }
+  round();
+}
+
+/* ---- Sílabas: familias ma me mi mo mu, pa pe pi po pu... ---- */
+function gameSilabas(){
+  $("gameTitle").textContent="🔡 Sílabas";
+  var fams=["m","p","s","l","t","n","r","d","b","c","f","g","j","v","ñ"];
+  var fam="m";
+  function syls(f){return ["a","e","i","o","u"].map(function(v){return f+v})}
+  function render(){
+    card().innerHTML='<p class="instr">Leé las sílabas</p>'
+      +'<p class="sub">Primero elegí una letra, después tocá cada sílaba y repetila</p>'
+      +'<div class="famrow">'+fams.map(function(f){
+          return '<button class="fambtn'+(f===fam?" on":"")+'" data-f="'+f+'">'+f.toUpperCase()+"</button>";
+        }).join("")+"</div>"
+      +'<div class="sylgrid">'+syls(fam).map(function(sy,i){
+          return '<button class="sylcard" data-sy="'+sy+'" style="background:'+COLORS[i%COLORS.length]+'">'+sy+"</button>";
+        }).join("")+"</div>"
+      +'<div class="row"><button class="btn violet" id="allBtn">🔊 Escuchar todas</button>'
+      +'<button class="btn pink" id="quizBtn">🎮 Practicar: ¿cuál suena?</button></div>'
+      +'<div id="sylQuiz"></div>';
+    card().querySelectorAll("[data-f]").forEach(function(b){
+      b.onclick=function(){
+        fam=b.getAttribute("data-f");sfx("click");render();
+        speak("Sílabas con la "+fam.toUpperCase()+": "+syls(fam).join(", "));
+      };
+    });
+    card().querySelectorAll("[data-sy]").forEach(function(b){
+      b.onclick=function(){
+        var sy=b.getAttribute("data-sy");sfx("pop");
+        speak(sy+". Repetí: "+sy);
+      };
+    });
+    $("allBtn").onclick=function(){
+      speak("Escuchá y repetí: "+syls(fam).join(". ")+". Ahora vos, en voz alta: "+syls(fam).join(", "));
+    };
+    $("quizBtn").onclick=function(){quiz(0)};
+  }
+  function quiz(done){
+    var total=5,target=pick(syls(fam));
+    $("sylQuiz").innerHTML='<div class="helpbox">👂 Escuchá la sílaba y tocá la correcta<br>'
+      +'<span style="font-size:16px">Práctica '+(done+1)+" de "+total+"</span>"
+      +'<div class="sylgrid">'+shuffle(syls(fam)).map(function(sy,i){
+          return '<button class="sylcard" data-q="'+sy+'" style="background:'+COLORS[(i+2)%COLORS.length]+'">'+sy+"</button>";
+        }).join("")+"</div>"
+      +'<div class="row"><button class="btn blue" id="againBtn">🔊 Escuchar otra vez</button></div></div>';
+    speak("¿Cuál suena "+target+"? Tocá la sílaba "+target);
+    $("againBtn").onclick=function(){speak("La sílaba es "+target+". Buscá "+target)};
+    $("sylQuiz").querySelectorAll("[data-q]").forEach(function(b){
+      b.onclick=function(){
+        var sy=b.getAttribute("data-q");
+        if(sy===target){
+          b.classList.add("good");sfx("good");addStars(1);
+          speak(praise()+" Es "+target+". Repetí: "+target);
+          setTimeout(function(){
+            if(done+1<total)quiz(done+1);
+            else{
+              $("sylQuiz").innerHTML='<div class="helpbox">🏆 ¡Muy bien! Ya leés las sílabas con la '+fam.toUpperCase()
+                +': '+syls(fam).join(" ")+'<div class="row" style="margin-top:10px">'
+                +'<button class="btn green" id="moreBtn">▶ Otra letra</button></div></div>';
+              confetti();sfx("win");addStars(3);
+              speak("¡Muy bien! Ya leés las sílabas con la "+fam.toUpperCase()+". Elegí otra letra para seguir practicando.");
+              $("moreBtn").onclick=function(){render()};
+            }
+          },1300);
+        }else{
+          sfx("bad");b.classList.add("shake");
+          speak("Esa suena "+sy+". Buscá la que suena "+target);
+          setTimeout(function(){b.classList.remove("shake")},450);
+        }
+      };
+    });
+    $("sylQuiz").scrollIntoView({behavior:"smooth",block:"nearest"});
+  }
+  render();
+  speak("Sílabas. Empezamos con la M: ma, me, mi, mo, mu. Tocá cada sílaba y repetila.");
+}
+
+/* ---- Palabras cortas: leer la palabra y tocar el dibujo correcto ---- */
+function gamePalabrasCortas(){
+  $("gameTitle").textContent="🐱 Palabras cortas";
+  var pool=WORDS.filter(function(w){return stripAccents(w.w).length<=5});
+  var list=shuffle(pool).slice(0,6),idx=0;
+  function round(){
+    var word=list[idx];
+    var others=shuffle(pool.filter(function(w){return w!==word})).slice(0,2);
+    var opts=shuffle([word].concat(others));
+    card().innerHTML='<p class="sub">Palabra '+(idx+1)+" de "+list.length+"</p>"
+      +'<p class="instr">Leé la palabra en voz alta. ¿Qué dibujo es?</p>'
+      +'<div class="readword">'+esc(word.w)+"</div>"
+      +'<div class="syl">'+esc(word.s)+"</div>"
+      +'<div class="picchoices">'+opts.map(function(o,i){
+          return '<button class="picchoice" data-i="'+i+'" aria-label="dibujo">'+o.e+"</button>";
+        }).join("")+"</div>"
+      +'<div class="row"><button class="btn blue" id="listenBtn">🔊 Escuchar la palabra</button>'
+      +'<button class="btn orange" id="helpBtn">💡 Ayudame</button></div>';
+    speak("Leé la palabra: "+word.s.replace(/-/g,", ")+". ¿Qué dibujo es?");
+    $("listenBtn").onclick=function(){speak(word.s.replace(/-/g,", ")+". "+word.w+". Repetí: "+word.w)};
+    $("helpBtn").onclick=function(){
+      speak("Te ayudo. La palabra dice "+word.w+". "+word.s.replace(/-/g,", ")+". Buscá el dibujo de "+word.w);
+    };
+    card().querySelectorAll(".picchoice").forEach(function(b){
+      b.onclick=function(){
+        var o=opts[+b.getAttribute("data-i")];
+        if(o===word){
+          b.classList.add("good");sfx("good");addStars(2);
+          speak(praise()+" "+word.w+". Repetí conmigo: "+word.w);
+          setTimeout(function(){
+            idx++;
+            if(idx<list.length)round();
+            else lecturaFinish("¡Leíste todas las palabras!","Palabra por palabra, ya estás leyendo.","¡Leíste todas las palabras cortas!");
+          },1600);
+        }else{
+          b.classList.add("bad");b.disabled=true;sfx("bad");
+          speak("Ese es "+o.w+". La palabra dice "+word.w+". Buscá "+word.w);
+        }
+      };
+    });
+  }
+  round();
+}
+
+/* ---- Oraciones para leer: tocar cada palabra, escuchar, leer y repetir ---- */
+function gameOraciones(){
+  $("gameTitle").textContent="📖 Oraciones para leer";
+  var list=shuffle(SENTENCES).slice(0,6),idx=0;
+  function round(){
+    var item=list[idx],words=item.t.split(" ");
+    var say=item.t+". Despacio: "+item.s.replace(/-/g,", ")+". Ahora leela vos en voz alta.";
+    card().innerHTML='<p class="sub">Oración '+(idx+1)+" de "+list.length+"</p>"
+      +'<p class="instr">Tocá cada palabra para escucharla y leé la oración</p>'
+      +'<div class="pic" style="font-size:72px">'+item.e+"</div>"
+      +'<div class="wordchips">'+words.map(function(w,i){
+          return '<button class="wordchip" data-i="'+i+'" style="background:'+COLORS[i%COLORS.length]+';color:#fff">'+esc(w)+"</button>";
+        }).join("")+"</div>"
+      +'<div class="syl">'+esc(item.s)+"</div>"
+      +repeatBox(say)
+      +'<div class="row"><button class="btn pink" id="nextBtn" style="font-size:22px">'
+      +(idx+1<list.length?"▶ Otra oración":"▶ Terminar")+"</button></div>";
+    speak(say);
+    wireRepeat(say,null);
+    card().querySelectorAll(".wordchip").forEach(function(b){
+      b.onclick=function(){
+        var w=words[+b.getAttribute("data-i")];
+        sfx("pop");speak(w);
+        b.classList.add("good");
+      };
+    });
+    $("nextBtn").onclick=function(){
+      idx++;sfx("click");
+      if(idx<list.length)round();
+      else lecturaFinish("¡Leíste todas las oraciones!","Oración por oración, cada vez leés mejor.","¡Leíste todas las oraciones!");
+    };
+  }
+  round();
+}
+
+/* ---- Ordenar la oración: tocar las palabras en el orden correcto ---- */
+function gameOrdenarOracion(){
+  $("gameTitle").textContent="🧩 Ordenar la oración";
+  var list=shuffle(SENTENCES.filter(function(s){return s.t.split(" ").length>=3})).slice(0,4),idx=0;
+  function round(){
+    var item=list[idx],words=item.t.split(" ");
+    var shuffled=shuffle(words.map(function(w,i){return{w:w,i:i}}));
+    if(shuffled.every(function(x,i){return x.i===i})&&shuffled.length>1){
+      var tmp=shuffled[0];shuffled[0]=shuffled[1];shuffled[1]=tmp;
+    }
+    var step=0,built=[];
+    function render(){
+      card().innerHTML='<p class="sub">Oración '+(idx+1)+" de "+list.length+"</p>"
+        +'<p class="instr">Armá la oración tocando las palabras en orden</p>'
+        +'<div class="pic" style="font-size:64px">'+item.e+"</div>"
+        +'<div class="builtline">'+(built.length?esc(built.join(" ")):"…")+"</div>"
+        +'<div class="wordchips">'+shuffled.map(function(x,i){
+            return '<button class="wordchip'+(x.used?" used":"")+'" data-i="'+i+'">'+esc(x.w)+"</button>";
+          }).join("")+"</div>"
+        +'<div class="row"><button class="btn blue" id="listenBtn">🔊 Escuchar la oración</button>'
+        +'<button class="btn orange" id="helpBtn">💡 Ayudame</button></div>';
+      $("listenBtn").onclick=function(){speak("La oración dice: "+item.t)};
+      $("helpBtn").onclick=function(){
+        speak("Te ayudo. La oración es: "+item.t+". Ahora sigue la palabra "+words[step]);
+      };
+      card().querySelectorAll(".wordchip").forEach(function(b){
+        b.onclick=function(){
+          var x=shuffled[+b.getAttribute("data-i")];
+          if(x.i===step){
+            x.used=true;built.push(x.w);step++;sfx("pop");speak(x.w);
+            if(step>=words.length){winRound()}
+            else render();
+          }else{
+            sfx("bad");b.classList.add("shake");
+            speak("Esa palabra va después. Primero buscá: "+words[step]);
+            setTimeout(function(){b.classList.remove("shake")},450);
+          }
+        };
+      });
+    }
+    function winRound(){
+      render();sfx("win");confetti();addStars(3);
+      var say=praise()+" La oración dice: "+item.t+". Leela conmigo: "+item.t;
+      setTimeout(function(){
+        card().innerHTML='<div class="cele"><div class="pic" style="font-size:72px">'+item.e+"</div>"
+          +'<div class="sentence">'+esc(item.t)+"</div>"
+          +repeatBox(say)
+          +'<div class="row"><button class="btn pink" id="nextBtn" style="font-size:22px">'
+          +(idx+1<list.length?"▶ Otra oración":"▶ Terminar")+"</button></div></div>";
+        speak(say);wireRepeat(say,null);
+        $("nextBtn").onclick=function(){
+          idx++;
+          if(idx<list.length)round();
+          else lecturaFinish("¡Oraciones armadas!","Ordenaste todas las palabras.","¡Oraciones armadas! Ordenaste todas las palabras.");
+        };
+      },700);
+    }
+    render();
+    speak("Armá la oración tocando las palabras en orden. Escuchala: "+item.t);
+  }
+  round();
+}
+
+/* ---- Escalera de lectura: sílaba → palabra → oración, de a poco ---- */
+function gameEscalera(){
+  $("gameTitle").textContent="🪜 Escalera de lectura";
+  var ladders=[
+    {sy:"ma",word:"mamá",we:"👩",sent:"Mi mamá me ama",se:"👩❤️"},
+    {sy:"pa",word:"papá",we:"👨",sent:"Mi papá me ama",se:"👨❤️"},
+    {sy:"lu",word:"luna",we:"🌙",sent:"La luna sale",se:"🌙"},
+    {sy:"ga",word:"gato",we:"🐱",sent:"Mi gato come",se:"🐱🍽️"},
+    {sy:"so",word:"sol",we:"☀️",sent:"El sol sale",se:"☀️"},
+    {sy:"ca",word:"casa",we:"🏠",sent:"Mi casa es linda",se:"🏠🌸"}
+  ];
+  var list=shuffle(ladders).slice(0,3),idx=0;
+  function round(){
+    var L=list[idx];
+    var say="Escalera de lectura. Primer escalón, la sílaba "+L.sy
+      +". Segundo escalón, la palabra "+L.word
+      +". Tercer escalón, la oración: "+L.sent
+      +". Tocá cada escalón, escuchá y repetí.";
+    card().innerHTML='<p class="sub">Escalera '+(idx+1)+" de "+list.length+"</p>"
+      +'<p class="instr">Subí la escalera leyendo: sílaba, palabra y oración</p>'
+      +'<div class="ladder">'
+      +'<button class="step" data-step="0" style="background:linear-gradient(180deg,#63e08a,#2fbf5a);margin:0 44px"><small>1 · la sílaba</small><span class="big" style="font-size:44px">'+L.sy+"</span></button>"
+      +'<button class="step" data-step="1" style="background:linear-gradient(180deg,#ffb35c,#ff8a1e);margin:0 22px"><small>2 · la palabra '+L.we+'</small><span class="big" style="font-size:48px">'+esc(L.word)+"</span></button>"
+      +'<button class="step" data-step="2" style="background:linear-gradient(180deg,#ff8fb3,#ff5d8f)"><small>3 · la oración '+L.se+'</small><span class="big" style="font-size:36px">'+esc(L.sent)+"</span></button>"
+      +"</div>"
+      +repeatBox(say)
+      +'<div class="row"><button class="btn pink" id="nextBtn" style="font-size:22px">'
+      +(idx+1<list.length?"▶ Otra escalera":"▶ Terminar")+"</button></div>";
+    speak(say);
+    wireRepeat(say,null);
+    var stepSay=[L.sy+". Repetí: "+L.sy,
+                 L.word+". Repetí: "+L.word,
+                 L.sent+". Leela otra vez: "+L.sent];
+    card().querySelectorAll("[data-step]").forEach(function(b){
+      b.onclick=function(){
+        sfx("pop");addStars(1);
+        speak(stepSay[+b.getAttribute("data-step")]);
+      };
+    });
+    $("nextBtn").onclick=function(){
+      idx++;sfx("click");
+      if(idx<list.length)round();
+      else lecturaFinish("¡Subiste todas las escaleras!","De la sílaba a la oración, paso a paso.","¡Subiste todas las escaleras de lectura!");
+    };
+  }
+  round();
+}
+
 /* ============ MENÚ PRINCIPAL ============ */
 var MENU=[
  {ic:"🎲",t:"Ludo de las letras",s:"dado, fichas y desafíos",cls:"c-violet",title:"🎲 Ludo de las letras",
   run:function(){var again=function(){gameLudo(false,function(){finishGame("¡Ganaste el Ludo!","Completaste los desafíos del tablero.","¡Ganaste el Ludo de las letras!",again)})};again()}},
  {ic:"🔤",t:"Abecedario",s:"todas las letras con voz",cls:"c-pink",title:"🔤 El abecedario",
   run:function(){gameAbecedario()}},
+ {ic:"📚",t:"Practicar lectura",s:"dictado, sílabas y oraciones",cls:"c-teal",title:"📚 Practicar lectura",
+  run:function(){lecturaMenu()}},
  {ic:"✏️",t:"Completar palabras",s:"m _ m _ → mamá",cls:"c-orange",title:"✏️ Completá la palabra",
   run:function(){gamePalabra(pick(WORDS),function(){finishGame("¡Palabra completa!","Leíste la palabra entera.","¡Palabra completa!",function(){gamePalabra(pick(WORDS),function(){finishGame("¡Otra palabra!","Seguís leyendo genial.","¡Otra palabra completa!",function(){show("screen-home")})})})})}},
  {ic:"🧮",t:"Matemáticas",s:"sumar, restar, tablas",cls:"c-green",title:"🧮 Matemáticas",
   run:function(){mateMenu()}},
  {ic:"🛒",t:"Ordenar la tienda",s:"juntá 3 iguales",cls:"c-blue",title:"🛒 Ordenar la tienda",
   run:function(){gameTienda(false,function(){finishGame("¡Tienda ordenada!","Juntaste todos los objetos.","¡Tienda ordenada!",function(){gameTienda(false,function(){finishGame("¡Tienda ordenada!","Otra vez perfecta.","¡Tienda ordenada!",function(){show("screen-home")})})})})}},
- {ic:"🔍",t:"Sopa de letras",s:"buscá palabras",cls:"c-teal",title:"🔍 Sopa de letras",
+ {ic:"🔍",t:"Sopa de letras",s:"buscá 8 palabras",cls:"c-teal",title:"🔍 Sopa de letras",
   run:function(){gameSopa(false,function(){finishGame("¡Sopa completa!","Encontraste todas las palabras.","¡Sopa de letras completa!",function(){show("screen-home")})})}},
  {ic:"❌⭕",t:"Tres en raya",s:"contra la compu",cls:"c-red",title:"❌ Tres en raya",
   run:function(){gameTresRaya(false,function(){finishGame("¡Campeona del tres en raya!","Le ganaste a la compu.","¡Campeona del tres en raya!",function(){show("screen-home")})})}},
