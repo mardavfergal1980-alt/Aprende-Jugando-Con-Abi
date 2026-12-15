@@ -176,13 +176,6 @@ body{
 .helpbox{background:#fff8dd;border:3px dashed #ffb400;border-radius:20px;padding:14px;margin:12px 0;font-size:19px;font-weight:800;text-align:center;line-height:1.45}
 .tabla{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 @media(min-width:640px){.tabla{grid-template-columns:repeat(5,1fr)}}
-/* bloques */
-.blocks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:420px;margin:12px auto}
-.bcell{aspect-ratio:1;border-radius:16px;background:#e6efff;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;color:#fff;box-shadow:inset 0 -6px 0 rgba(38,48,107,.15)}
-.bcell.empty{background:#eef2ff;box-shadow:none;border:3px dashed #c4cff2}
-.bcell.new{animation:pop .35s}
-.dropbtns{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:420px;margin:0 auto}
-.dropbtn{border:none;cursor:pointer;border-radius:16px;padding:12px 0;font-size:26px;background:#fff;box-shadow:0 5px 0 rgba(38,48,107,.2);font-family:inherit;min-height:56px}
 /* tornillos */
 .plankwrap{position:relative;max-width:380px;margin:14px auto;aspect-ratio:1;background:linear-gradient(180deg,#fff6ff,#ffe3f1);border-radius:26px;overflow:hidden;box-shadow:inset 0 0 0 5px #ffd1e3}
 .bigletter{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:170px;font-weight:900;color:var(--violet)}
@@ -1051,7 +1044,6 @@ var MINI=[
  {id:"tornillos",name:"Tornillos mágicos",fn:function(q,w){gameTornillos(q,w)}},
  {id:"nave",name:"Nave de globos",fn:function(q,w){gameNave(q,w)}},
  {id:"cubito",name:"Cubito come-letras",fn:function(q,w){gameCubito(q,w)}},
- {id:"bloques",name:"Bloques de números",fn:function(q,w){gameBloques(q,w)}},
  {id:"castillo",name:"El castillo",fn:function(q,w){gameCastillo(q,w)}},
  {id:"sopa",name:"Sopa de letras",fn:function(q,w){gameSopa(q,w)}},
  {id:"tresraya",name:"Tres en raya",fn:function(q,w){gameTresRaya(q,w)}},
@@ -1558,71 +1550,6 @@ function gameMate(mode,quick,onWin,fixedTable){
     });
   }
   newQ();
-}
-
-/* ============ BLOQUES DE NÚMEROS (tipo 2048) ============ */
-function gameBloques(quick,onWin){
-  var COLS=4,ROWS=5,goal=quick?16:32;
-  var grid=[];for(var r=0;r<ROWS;r++){grid.push([0,0,0,0])}
-  var next=pick([2,2,2,4]),score=0;
-  var BCOL={2:"#35b6ff",4:"#3ecf6e",8:"#ffd93d",16:"#ff9f2e",32:"#ff5d8f",64:"#8b6cff",128:"#ff6b6b",256:"#12b5a5"};
-  function render(newCell){
-    var html='<p class="instr">Soltá bloques y juntá los iguales</p>'
-      +'<p class="sub">Meta: llegar al <b>'+goal+'</b> · Puntos: '+score+'</p>'
-      +'<div class="row"><span style="font-size:19px;font-weight:900">Siguiente:</span>'
-      +'<span class="bcell" style="width:56px;height:56px;background:'+BCOL[next]+'">'+next+'</span></div>'
-      +'<div class="blocks">';
-    for(var r=0;r<ROWS;r++)for(var c=0;c<COLS;c++){
-      var v=grid[r][c];
-      html+='<div class="bcell'+(v?"":" empty")+(newCell&&newCell[0]===r&&newCell[1]===c?" new":"")+'" '+(v?'style="background:'+(BCOL[v]||"#26306b")+'"':"")+">"+(v||"")+"</div>";
-    }
-    html+='</div><div class="dropbtns">';
-    for(var c2=0;c2<COLS;c2++)html+='<button class="dropbtn" data-c="'+c2+'">⬇️</button>';
-    html+='</div>';
-    card().innerHTML=html;
-    card().querySelectorAll(".dropbtn").forEach(function(b){
-      b.onclick=function(){drop(+b.getAttribute("data-c"))};
-    });
-  }
-  function drop(c){
-    var r=ROWS-1;while(r>=0&&grid[r][c]!==0)r--;
-    if(r<0){sfx("bad");toast("Esa columna está llena 🙈");speak("Esa columna está llena. Probá otra.");return}
-    grid[r][c]=next;sfx("pop");
-    var mergedSay=null;
-    // fusionar hacia abajo y lados
-    var changed=true,guard=0;
-    while(changed&&guard++<20){
-      changed=false;
-      for(var rr=ROWS-1;rr>=0;rr--)for(var cc=0;cc<COLS;cc++){
-        if(!grid[rr][cc])continue;
-        var dirs=[[1,0],[0,1]];
-        for(var d=0;d<2;d++){
-          var nr=rr+dirs[d][0],nc=cc+dirs[d][1];
-          if(nr<ROWS&&nc<COLS&&grid[nr][nc]===grid[rr][cc]){
-            var v=grid[rr][cc]*2;
-            grid[nr][nc]=v;grid[rr][cc]=0;score+=v;
-            mergedSay=numWord(v/2)+" más "+numWord(v/2)+" es "+numWord(v);
-            changed=true;
-          }
-        }
-      }
-      // gravedad
-      for(var c3=0;c3<COLS;c3++){
-        var stack=[];
-        for(var r3=ROWS-1;r3>=0;r3--)if(grid[r3][c3])stack.push(grid[r3][c3]);
-        for(r3=ROWS-1;r3>=0;r3--)grid[r3][c3]=stack[ROWS-1-r3]||0;
-      }
-    }
-    next=pick([2,2,2,4,4,8]);
-    render([r,c]);
-    if(mergedSay){sfx("good");speak(mergedSay+". Repetí: "+mergedSay)}
-    var max=0,full=true;
-    grid.forEach(function(row){row.forEach(function(v){if(v>max)max=v;if(!v)full=false})});
-    if(max>=goal){addStars(3);setTimeout(onWin,900)}
-    else if(full){toast("¡Tablero lleno! Empezamos de nuevo");speak("Tablero lleno. Empezamos de nuevo.");setTimeout(function(){gameBloques(quick,onWin)},1400)}
-  }
-  render(null);
-  speak("Bloques de números. Tocá una flecha para soltar el bloque. Juntá dos iguales: dos más dos es cuatro.");
 }
 
 /* ============ TORNILLOS MÁGICOS ============ */
@@ -2700,8 +2627,6 @@ var MENU=[
   run:function(){gameTornillos(false,function(){finishGame("¡Letra descubierta!","Sacaste todos los tornillos.","¡Letra descubierta!",function(){show("screen-home")})})}},
  {ic:"🚀",t:"Nave de globos",s:"reventá el correcto",cls:"c-blue",title:"🚀 Nave de globos",
   run:function(){gameNave(false,function(){finishGame("¡Misión cumplida!","Reventaste los globos correctos.","¡Misión cumplida!",function(){show("screen-home")})})}},
- {ic:"🧊",t:"Bloques de números",s:"2 + 2 = 4",cls:"c-teal",title:"🧊 Bloques de números",
-  run:function(){gameBloques(false,function(){finishGame("¡Bloque gigante!","Llegaste a la meta.","¡Bloque gigante! Llegaste a la meta.",function(){show("screen-home")})})}},
  {ic:"🏰",t:"El castillo",s:"contá ayudantes",cls:"c-green",title:"🏰 El castillo",
   run:function(){gameCastillo(false,function(){finishGame("¡Castillo defendido!","Contaste todos los ayudantes.","¡Castillo defendido!",function(){show("screen-home")})})}},
  {ic:"🟧",t:"Cubito come-letras",s:"comé la palabra",cls:"c-red",title:"🟧 Cubito come-letras",
