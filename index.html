@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
+<meta name="description" content="Aprende Jugando: una app para que todos los niños aprendan letras, lectura, escritura y matemáticas jugando, con su nombre y su foto de perfil.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#35b6ff">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Aprende con Abi">
-<title>Aprende Jugando con Abi</title>
+<meta name="apple-mobile-web-app-title" content="Aprende Jugando">
+<title>Aprende Jugando</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{
@@ -42,6 +43,8 @@ body{
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
 .hero h1{font-size:clamp(30px,7vw,46px);margin:6px 0 2px;color:#fff;text-shadow:0 3px 0 #2b7fd4,0 6px 14px rgba(38,48,107,.35);letter-spacing:.5px}
 .hero p{margin:0;font-size:19px;font-weight:700;color:#174a7c}
+.brand{display:inline-block;margin-top:12px;background:#fff;color:#c22e5e;border-radius:999px;padding:7px 20px;
+  font-size:clamp(20px,5.4vw,27px);font-weight:900;letter-spacing:.4px;box-shadow:var(--shadow)}
 .bigbtn{display:block;width:100%;border:none;cursor:pointer;border-radius:26px;padding:20px 18px;margin:14px 0;
   font-family:inherit;font-size:clamp(24px,6vw,32px);font-weight:900;color:#fff;text-align:center;
   background:linear-gradient(180deg,#ff7ba9,#ff4d84);box-shadow:0 8px 0 #c22e5e,0 16px 24px rgba(38,48,107,.25)}
@@ -381,12 +384,13 @@ body{
       <button class="avatarwrap" id="heroProfile" aria-label="Cambiar mi nombre y mi foto">
         <span class="avatarcircle" id="heroAvatar">🦊</span><span class="avatardit">✏️</span>
       </button>
+      <div><span class="brand">⭐ Aprende Jugando ⭐</span></div>
       <h1 id="heroTitle">¡A jugar y aprender!</h1>
       <p id="heroSub">Jugá, practicá lectura y completá las palabras</p>
     </div>
     <button class="bigbtn" id="adventureBtn">▶ ¡EMPEZAR LA AVENTURA!<small>Un juego, después las letras que faltan y una cuenta</small></button>
     <div class="menu" id="menu"></div>
-    <p class="footer-note">Tocá el parlante 🔊 para escuchar y repetí en voz alta.</p>
+    <p class="footer-note">Aprende Jugando, para todos los niños. Tocá el parlante 🔊 para escuchar y repetí en voz alta.</p>
   </section>
 
   <!-- PERFIL -->
