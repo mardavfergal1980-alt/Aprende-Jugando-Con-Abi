@@ -273,6 +273,63 @@ body{
 .pinbar::after{content:"◀ sacame";position:absolute;right:-2px;top:-26px;font-size:14px;font-weight:900;color:#5a67a8}
 .pinbar.out{transform:translateX(115%);opacity:0;transition:all .6s}
 .bucket{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);font-size:76px;line-height:1}
+
+/* ajedrez y damas */
+.boardwrap{max-width:520px;margin:10px auto}
+.bboard{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);border-radius:16px;overflow:hidden;border:6px solid #8a5a33;box-shadow:0 8px 0 rgba(38,48,107,.2);aspect-ratio:1;background:#8a5a33}
+.bsq{border:none;padding:0;position:relative;display:flex;align-items:center;justify-content:center;cursor:pointer;font-family:inherit;min-width:0;min-height:0}
+.bsq.light{background:#f6e2ba}.bsq.dark{background:#c68a52}
+.bsq .pc{font-size:clamp(27px,8.6vw,47px);line-height:1;pointer-events:none}
+.bsq .pc.w{color:#ffffff;text-shadow:0 0 2px #26306b,1.5px 0 0 #26306b,-1.5px 0 0 #26306b,0 1.5px 0 #26306b,0 -1.5px 0 #26306b,0 4px 3px rgba(0,0,0,.35)}
+.bsq .pc.b{color:#232946;text-shadow:0 0 2px #000,0 3px 3px rgba(0,0,0,.4)}
+.bsq.sel{box-shadow:inset 0 0 0 5px #ff5d8f}
+.bsq.last{box-shadow:inset 0 0 0 100px rgba(255,217,61,.45)}
+.bsq.sel.last{box-shadow:inset 0 0 0 5px #ff5d8f,inset 0 0 0 100px rgba(255,217,61,.45)}
+.bsq.checksq{box-shadow:inset 0 0 0 100px rgba(255,60,60,.55)}
+.bsq.hintdest{box-shadow:inset 0 0 0 5px #2fbf5a}
+.bsq .dotmove{position:absolute;width:30%;height:30%;border-radius:50%;background:rgba(38,48,107,.4);pointer-events:none}
+.bsq .ringcap{position:absolute;inset:4%;border:5px solid rgba(232,50,62,.75);border-radius:50%;pointer-events:none}
+.bsq .coord{position:absolute;left:3px;bottom:1px;font-size:11px;font-weight:900;color:rgba(38,48,107,.65);pointer-events:none}
+.bsq.dark .coord{color:rgba(255,255,255,.85)}
+.disc{width:80%;height:80%;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:clamp(18px,5.5vw,28px);color:#fff;pointer-events:none;box-shadow:inset 0 -6px 0 rgba(0,0,0,.28),inset 0 5px 0 rgba(255,255,255,.35),0 4px 4px rgba(0,0,0,.3)}
+.disc.w{background:radial-gradient(circle at 35% 30%,#ff9dbd,#ff4d84 65%,#d12e63)}
+.disc.b{background:radial-gradient(circle at 35% 30%,#6b7bb8,#2c3a75 65%,#1c2650)}
+.statusbox{background:#eef2ff;border-radius:18px;padding:12px 14px;text-align:center;font-size:19px;font-weight:800;line-height:1.35;margin:10px 0}
+.captured{font-size:24px;min-height:32px;text-align:center;letter-spacing:2px}
+.rulesbox{background:#fff8dd;border:3px dashed #ffb400;border-radius:20px;padding:14px 16px;margin:12px 0;font-size:17.5px;font-weight:700;line-height:1.5;text-align:left}
+.rulesbox b{color:#c22e5e}
+/* contar números */
+.countbig{font-size:clamp(52px,14vw,88px);font-weight:900;text-align:center;line-height:1.1;margin:8px 0;color:var(--ink);letter-spacing:1px}
+.countwords{font-size:clamp(21px,5.8vw,28px);font-weight:900;text-align:center;color:#7c5cff;margin:2px 0 10px}
+.seqstrip{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.seqnum{border:none;cursor:pointer;font-family:inherit;font-size:clamp(20px,5.6vw,30px);font-weight:900;padding:14px 12px;border-radius:18px;background:#eef2ff;color:var(--ink);box-shadow:0 5px 0 rgba(38,48,107,.18);min-height:60px;min-width:64px}
+.seqnum.now{background:var(--yellow);outline:4px solid var(--orange)}
+.seqnum.blank{background:#fff3c4;border:4px dashed #ffb400;color:#c98a00;cursor:default}
+.seqnum.filled{background:#d9f9e3;color:#177245}
+.numopts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.numopt{border:none;cursor:pointer;font-family:inherit;font-size:clamp(24px,6.5vw,36px);font-weight:900;padding:16px 20px;border-radius:22px;color:#fff;box-shadow:0 7px 0 rgba(38,48,107,.28);min-height:70px}
+.numopt:active{transform:translateY(4px)}
+.numopt.good{background:linear-gradient(180deg,#63e08a,#2fbf5a)!important}
+.numopt.bad{opacity:.35}
+/* pentagrama */
+.staffwrap{background:#fffdf4;border:4px solid #f0dfae;border-radius:24px;padding:8px 4px;margin:12px 0;box-shadow:inset 0 0 0 3px #fff}
+.staffwrap svg{width:100%;height:auto;display:block}
+.notebtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.notebtn{border:none;cursor:pointer;font-family:inherit;font-size:22px;font-weight:900;color:#fff;border-radius:18px;padding:14px 16px;min-height:58px;min-width:64px;box-shadow:0 6px 0 rgba(38,48,107,.28)}
+.notebtn:active{transform:translateY(4px)}
+.notebtn.good{background:linear-gradient(180deg,#63e08a,#2fbf5a)!important}
+.notebtn.bad{opacity:.35}
+/* cuentos */
+.storylist{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:560px){.storylist{grid-template-columns:1fr 1fr}}
+.storybtn{display:flex;align-items:center;gap:12px;border:none;cursor:pointer;font-family:inherit;background:#eef2ff;color:var(--ink);border-radius:20px;padding:14px 16px;text-align:left;box-shadow:0 5px 0 rgba(38,48,107,.18);min-height:68px}
+.storybtn:active{transform:translateY(3px)}
+.storybtn .se{font-size:36px;line-height:1}
+.storybtn .st{font-size:19px;font-weight:900;flex:1;line-height:1.2}
+.storybtn .sc{font-size:12.5px;font-weight:900;color:#8492c4;text-transform:uppercase;letter-spacing:.5px}
+.storytext{font-size:clamp(22px,5.8vw,28px);line-height:1.65;font-weight:700;text-align:left;background:#fffdf4;border:3px solid #f0dfae;border-radius:22px;padding:18px}
+.storytext .sent{border-radius:8px;padding:2px 3px}
+.storytext .sent.now{background:#ffe98a;box-shadow:0 0 0 3px #ffd93d}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 </style>
 </head>
@@ -1382,11 +1439,13 @@ function mateMenu(){
     +'<button class="tile c-red" data-m="resta"><span class="ic">➖</span><span class="t">Restar</span></button>'
     +'<button class="tile c-violet" data-m="tabla"><span class="ic">✖️</span><span class="t">Tablas</span></button>'
     +'<button class="tile c-orange" data-m="problema"><span class="ic">🧩</span><span class="t">Problemitas</span></button>'
+    +'<button class="tile c-blue" data-m="contar" style="grid-column:span 2"><span class="ic">🔢</span><span class="t">Contar números</span><span class="s">del 1 al 100… ¡y hasta 1.000.000!</span></button>'
     +'</div>';
-  speak("Matemáticas. ¿Qué querés practicar? Sumar, restar, tablas o problemitas.");
+  speak("Matemáticas. ¿Qué querés practicar? Sumar, restar, tablas, problemitas o contar números hasta un millón.");
   card().querySelectorAll("[data-m]").forEach(function(b){
     b.onclick=function(){
       var m=b.getAttribute("data-m");
+      if(m==="contar"){contarMenu();return}
       $("gameTitle").textContent="🧮 "+{suma:"Sumar",resta:"Restar",tabla:"Tablas de multiplicar",problema:"Problemitas"}[m];
       if(m==="tabla")tablaMenu();
       else gameMate(m,false,function(){finishGame("¡Cuentas listas!","Resolviste todas. ¡Campeona de los números!","¡Cuentas listas! Repetí la última solución en voz alta.",function(){mateMenu()})});
@@ -2599,6 +2658,1472 @@ function gameEscalera(){
   round();
 }
 
+
+/* ============================================================
+   AJEDREZ: aprender desde cero + partida contra la computadora
+   Fácil / Difícil / Experto, con pistas y deshacer, sin castigo.
+   ============================================================ */
+var CH_GLYPH={k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟"};
+var CH_NAME={k:"rey",q:"dama",r:"torre",b:"alfil",n:"caballo",p:"peón"};
+var CH_VAL={p:100,n:320,b:330,r:500,q:900,k:0};
+function chSq(r,c){return r*8+c}
+function chRC(i){return [Math.floor(i/8),i%8]}
+function chAlg(i){var rc=chRC(i);return "abcdefgh"[rc[1]]+(8-rc[0])}
+function chFromAlg(s){return chSq(8-(+s[1]),"abcdefgh".indexOf(s[0]))}
+function chStart(){
+  var b=new Array(64).fill(null),back=["r","n","b","q","k","b","n","r"],i;
+  for(i=0;i<8;i++){
+    b[chSq(0,i)]={t:back[i],c:"b"};b[chSq(1,i)]={t:"p",c:"b"};
+    b[chSq(6,i)]={t:"p",c:"w"};b[chSq(7,i)]={t:back[i],c:"w"};
+  }
+  return {b:b,turn:"w",castle:"KQkq",ep:-1};
+}
+function chPos(list,turn){
+  var b=new Array(64).fill(null);
+  list.forEach(function(x){b[chFromAlg(x[0])]={t:x[1],c:x[2]}});
+  return {b:b,turn:turn||"w",castle:"",ep:-1};
+}
+function chClone(s){
+  return {b:s.b.map(function(p){return p?{t:p.t,c:p.c}:null}),turn:s.turn,castle:s.castle,ep:s.ep};
+}
+function chAttacked(b,sq,by){
+  var rc=chRC(sq),r=rc[0],c=rc[1],i,rr,cc,p;
+  var pr=by==="w"?r+1:r-1;
+  [-1,1].forEach(function(dc){
+    cc=c+dc;
+    if(pr>=0&&pr<8&&cc>=0&&cc<8){p=b[chSq(pr,cc)];if(p&&p.c===by&&p.t==="p")i=1}
+  });
+  if(i)return true;
+  var kn=[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
+  for(i=0;i<8;i++){rr=r+kn[i][0];cc=c+kn[i][1];
+    if(rr>=0&&rr<8&&cc>=0&&cc<8){p=b[chSq(rr,cc)];if(p&&p.c===by&&p.t==="n")return true}}
+  for(rr=-1;rr<=1;rr++)for(cc=-1;cc<=1;cc++){
+    if(!rr&&!cc)continue;
+    var r2=r+rr,c2=c+cc;
+    if(r2>=0&&r2<8&&c2>=0&&c2<8){p=b[chSq(r2,c2)];if(p&&p.c===by&&p.t==="k")return true}
+  }
+  var dirs=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
+  for(i=0;i<8;i++){
+    rr=r;cc=c;
+    while(true){
+      rr+=dirs[i][0];cc+=dirs[i][1];
+      if(rr<0||rr>7||cc<0||cc>7)break;
+      p=b[chSq(rr,cc)];
+      if(p){
+        if(p.c===by&&(p.t==="q"||(i<4&&p.t==="r")||(i>=4&&p.t==="b")))return true;
+        break;
+      }
+    }
+  }
+  return false;
+}
+function chKingSq(b,color){for(var i=0;i<64;i++){var p=b[i];if(p&&p.t==="k"&&p.c===color)return i}return -1}
+function chInCheck(s,color){var k=chKingSq(s.b,color);return k>=0&&chAttacked(s.b,k,color==="w"?"b":"w")}
+function chPseudo(s,color){
+  var moves=[],b=s.b;
+  function add(from,to,extra){var m={from:from,to:to};if(extra)for(var k in extra)m[k]=extra[k];moves.push(m)}
+  for(var i=0;i<64;i++){
+    var p=b[i];if(!p||p.c!==color)continue;
+    var rc=chRC(i),r=rc[0],c=rc[1];
+    if(p.t==="p"){
+      var dir=color==="w"?-1:1,startRow=color==="w"?6:1,promoRow=color==="w"?0:7;
+      var one=chSq(r+dir,c);
+      if(r+dir>=0&&r+dir<8&&!b[one]){
+        add(i,one,(r+dir===promoRow)?{promo:"q"}:null);
+        var two=chSq(r+2*dir,c);
+        if(r===startRow&&!b[two])add(i,two,{dbl:true});
+      }
+      [-1,1].forEach(function(dc){
+        var cc=c+dc,rr=r+dir;
+        if(cc<0||cc>7||rr<0||rr>7)return;
+        var to=chSq(rr,cc),q=b[to];
+        if(q&&q.c!==color)add(i,to,(rr===promoRow)?{promo:"q"}:null);
+        else if(to===s.ep)add(i,to,{epCap:true});
+      });
+    }else if(p.t==="n"||p.t==="k"){
+      var offs=p.t==="n"?[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]]
+                         :[[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
+      offs.forEach(function(o){
+        var rr=r+o[0],cc=c+o[1];
+        if(rr<0||rr>7||cc<0||cc>7)return;
+        var to=chSq(rr,cc),q=b[to];
+        if(!q||q.c!==color)add(i,to);
+      });
+      if(p.t==="k"){
+        var home=color==="w"?7:0,enemy=color==="w"?"b":"w";
+        var rights=color==="w"?["K","Q"]:["k","q"];
+        if(r===home&&c===4&&!chInCheck(s,color)){
+          if(s.castle.indexOf(rights[0])>=0&&!b[chSq(home,5)]&&!b[chSq(home,6)]
+             &&b[chSq(home,7)]&&b[chSq(home,7)].t==="r"&&b[chSq(home,7)].c===color
+             &&!chAttacked(b,chSq(home,5),enemy)&&!chAttacked(b,chSq(home,6),enemy))
+            add(i,chSq(home,6),{castle:"K"});
+          if(s.castle.indexOf(rights[1])>=0&&!b[chSq(home,3)]&&!b[chSq(home,2)]&&!b[chSq(home,1)]
+             &&b[chSq(home,0)]&&b[chSq(home,0)].t==="r"&&b[chSq(home,0)].c===color
+             &&!chAttacked(b,chSq(home,3),enemy)&&!chAttacked(b,chSq(home,2),enemy))
+            add(i,chSq(home,2),{castle:"Q"});
+        }
+      }
+    }else{
+      var dirs=p.t==="r"?[[1,0],[-1,0],[0,1],[0,-1]]
+             :p.t==="b"?[[1,1],[1,-1],[-1,1],[-1,-1]]
+             :[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
+      dirs.forEach(function(d){
+        var rr=r,cc=c;
+        while(true){
+          rr+=d[0];cc+=d[1];
+          if(rr<0||rr>7||cc<0||cc>7)break;
+          var to=chSq(rr,cc),q=b[to];
+          if(!q)add(i,to);
+          else{if(q.c!==color)add(i,to);break}
+        }
+      });
+    }
+  }
+  return moves;
+}
+function chApply(s,m){
+  var n=chClone(s),p=n.b[m.from];
+  n.ep=-1;
+  if(m.epCap){var rc=chRC(m.to);n.b[chSq(rc[0]+(p.c==="w"?1:-1),rc[1])]=null}
+  n.b[m.to]=m.promo?{t:"q",c:p.c}:p;
+  n.b[m.from]=null;
+  if(m.castle){
+    var home=p.c==="w"?7:0;
+    if(m.castle==="K"){n.b[chSq(home,5)]=n.b[chSq(home,7)];n.b[chSq(home,7)]=null}
+    else{n.b[chSq(home,3)]=n.b[chSq(home,0)];n.b[chSq(home,0)]=null}
+  }
+  if(m.dbl)n.ep=(m.from+m.to)/2;
+  if(p.t==="k")n.castle=n.castle.replace(p.c==="w"?/[KQ]/g:/[kq]/g,"");
+  [[63,"K"],[56,"Q"],[7,"k"],[0,"q"]].forEach(function(x){
+    if(m.from===x[0]||m.to===x[0])n.castle=n.castle.replace(x[1],"");
+  });
+  n.turn=p.c==="w"?"b":"w";
+  return n;
+}
+function chLegal(s,color){
+  color=color||s.turn;
+  return chPseudo(s,color).filter(function(m){
+    var n=chApply(s,m);
+    return !chInCheck(n,color);
+  });
+}
+function chEval(s){
+  var score=0;
+  for(var i=0;i<64;i++){
+    var p=s.b[i];if(!p)continue;
+    var rc=chRC(i),r=rc[0],c=rc[1],v=CH_VAL[p.t];
+    if(p.t==="p")v+=(p.c==="w"?(6-r):(r-1))*7;
+    if(p.t==="n"||p.t==="b")v+=(3.5-Math.abs(3.5-c))+(3.5-Math.abs(3.5-r));
+    if(p.t==="k")v+=(p.c==="w"?r:(7-r))*4;
+    score+=p.c==="w"?v:-v;
+  }
+  return score;
+}
+function chSearch(s,depth,alpha,beta){
+  var moves=chLegal(s,s.turn);
+  if(!moves.length){
+    if(chInCheck(s,s.turn))return s.turn==="w"?-(100000+depth):(100000+depth);
+    return 0;
+  }
+  if(depth===0)return chEval(s);
+  moves.sort(function(a,b2){
+    var ca=s.b[a.to]?CH_VAL[s.b[a.to].t]:0,cb=s.b[b2.to]?CH_VAL[s.b[b2.to].t]:0;
+    return cb-ca;
+  });
+  var i,val;
+  if(s.turn==="w"){
+    val=-Infinity;
+    for(i=0;i<moves.length;i++){
+      val=Math.max(val,chSearch(chApply(s,moves[i]),depth-1,alpha,beta));
+      alpha=Math.max(alpha,val);if(beta<=alpha)break;
+    }
+  }else{
+    val=Infinity;
+    for(i=0;i<moves.length;i++){
+      val=Math.min(val,chSearch(chApply(s,moves[i]),depth-1,alpha,beta));
+      beta=Math.min(beta,val);if(beta<=alpha)break;
+    }
+  }
+  return val;
+}
+function chBest(s,depth){
+  var moves=chLegal(s,s.turn),best=null,bestVal=s.turn==="w"?-Infinity:Infinity,scored=[];
+  moves.forEach(function(m){
+    var v=chSearch(chApply(s,m),depth-1,-Infinity,Infinity);
+    scored.push({m:m,v:v});
+    if(s.turn==="w"?v>bestVal:v<bestVal){bestVal=v;best=m}
+  });
+  return {move:best,val:bestVal,scored:scored};
+}
+function chMoveText(s,m){
+  var p=s.b[m.from],cap=s.b[m.to]||m.epCap;
+  if(m.castle)return m.castle==="K"?"Enroque corto":"Enroque largo";
+  var t=(p.t==="p"?"Peón":CH_NAME[p.t].charAt(0).toUpperCase()+CH_NAME[p.t].slice(1));
+  return t+" de "+chAlg(m.from)+(cap?" captura en ":" a ")+chAlg(m.to)+(m.promo?" y se convierte en dama":"");
+}
+/* tablero dibujado: opts {sel,moves:[],last:{from,to},checkSq,hintTo,clickable} */
+function chBoardHTML(s,opts){
+  opts=opts||{};
+  var dests={};
+  (opts.moves||[]).forEach(function(m){dests[m.to]=m});
+  var html='<div class="boardwrap"><div class="bboard" role="grid" aria-label="Tablero de ajedrez">';
+  for(var r=0;r<8;r++)for(var c=0;c<8;c++){
+    var i=chSq(r,c),p=s.b[i],cls="bsq "+(((r+c)%2===0)?"light":"dark");
+    if(opts.sel===i)cls+=" sel";
+    if(opts.last&&(opts.last.from===i||opts.last.to===i))cls+=" last";
+    if(opts.checkSq===i)cls+=" checksq";
+    if(opts.hintTo===i)cls+=" hintdest";
+    html+='<button class="'+cls+'" data-sq="'+i+'" aria-label="'+chAlg(i)+(p?" "+CH_NAME[p.t]+" "+(p.c==="w"?"blanco":"negro"):"")+'">';
+    if(c===0)html+='<span class="coord">'+(8-r)+'</span>';
+    if(r===7)html+='<span class="coord" style="left:auto;right:3px">'+"abcdefgh"[c]+'</span>';
+    if(dests[i])html+=p||dests[i].epCap?'<span class="ringcap"></span>':'<span class="dotmove"></span>';
+    if(p)html+='<span class="pc '+p.c+'">'+CH_GLYPH[p.t]+'</span>';
+    html+='</button>';
+  }
+  return html+'</div></div>';
+}
+function chCapturedHTML(s){
+  var start={p:8,n:2,b:2,r:2,q:1},count={w:{},b:{}};
+  ["p","n","b","r","q"].forEach(function(t){count.w[t]=0;count.b[t]=0});
+  s.b.forEach(function(p){if(p&&count[p.c][p.t]!==undefined)count[p.c][p.t]++});
+  function missing(color){
+    var out="";
+    ["q","r","b","n","p"].forEach(function(t){
+      for(var i=0;i<start[t]-count[color][t];i++)out+='<span style="color:'+(color==="w"?"#c9d2f2":"#232946")+'">'+CH_GLYPH[t]+'</span>';
+    });
+    return out;
+  }
+  return '<div class="captured" aria-label="Piezas capturadas">Vos capturaste: '+(missing("b")||"—")
+       +'<br>La compu capturó: '+(missing("w")||"—")+'</div>';
+}
+
+/* ---------- menú de ajedrez ---------- */
+function chessMenu(){
+  $("gameTitle").textContent="♟️ Ajedrez";
+  card().innerHTML='<p class="instr">¿Querés aprender o jugar?</p>'
+    +'<button class="bigbtn" id="chLearn" style="background:linear-gradient(180deg,#63e08a,#2fbf5a);box-shadow:0 8px 0 #1e8a42">🌱 Aprender ajedrez desde cero<small>paso a paso, para quien nunca jugó</small></button>'
+    +'<p class="instr" style="margin-top:16px">Jugar contra la computadora</p>'
+    +'<div class="menu" style="margin-top:6px">'
+    +'<button class="tile c-green" data-level="facil"><span class="ic">😊</span><span class="t">Fácil</span><span class="s">para empezar tranquila</span></button>'
+    +'<button class="tile c-orange" data-level="dificil"><span class="ic">💪</span><span class="t">Difícil</span><span class="s">ya sabés jugar</span></button>'
+    +'<button class="tile c-violet" data-level="experto"><span class="ic">🏆</span><span class="t">Experto</span><span class="s">¡a pensar mucho!</span></button>'
+    +'</div>'
+    +'<div class="rulesbox">Jugás con las piezas <b>blancas</b> y empezás vos. Tocá una pieza tuya: se marcan los lugares a donde puede ir. Tocá el lugar y se mueve. Si querés, pedí una <b>pista</b> o <b>deshacé</b> la jugada. Sin reloj y sin castigos.</div>';
+  speak("Ajedrez. Podés aprender desde cero, paso a paso, o jugar contra la computadora en fácil, difícil o experto.");
+  $("chLearn").onclick=function(){sfx("click");chLesson(0)};
+  card().querySelectorAll("[data-level]").forEach(function(b){
+    b.onclick=function(){sfx("click");chessGame(b.getAttribute("data-level"))};
+  });
+}
+
+/* ---------- lecciones desde cero ---------- */
+var CH_LESSONS=[
+ {title:"El tablero",ic:"🏁",mode:"tap",
+  text:"El ajedrez se juega en un tablero de 8 por 8: 64 casillas claras y oscuras. Cada casilla tiene nombre: una letra y un número, como e4. Tocá cualquier casilla para escuchar su nombre.",
+  say:"El tablero tiene sesenta y cuatro casillas. Cada casilla tiene nombre, como e cuatro. Tocá una casilla.",
+  pos:function(){return chStart()}},
+ {title:"El peón ♟",ic:"♟️",mode:"move",sq:"e2",
+  text:"El peón camina hacia adelante, de a 1 casilla. En su primera jugada puede avanzar 2. Tocá un punto para moverlo.",
+  say:"El peón camina hacia adelante de a una casilla. La primera vez puede avanzar dos. Tocá un punto.",
+  pos:function(){return chPos([["a8","k","b"],["h1","k","w"],["e2","p","w"]])}},
+ {title:"La torre ♜",ic:"🏰",mode:"move",sq:"d4",
+  text:"La torre se mueve en línea recta: para adelante, para atrás y para los costados, todas las casillas que quiera. Probá moverla lejos.",
+  say:"La torre se mueve en línea recta, para adelante, atrás y los costados. Probá moverla lejos.",
+  pos:function(){return chPos([["a8","k","b"],["h1","k","w"],["d4","r","w"]])}},
+ {title:"El alfil ♝",ic:"⛪",mode:"move",sq:"d4",
+  text:"El alfil se mueve en diagonal, como una X, todas las casillas que quiera. Siempre queda en casillas del mismo color.",
+  say:"El alfil se mueve en diagonal, como una equis. Probá moverlo.",
+  pos:function(){return chPos([["a8","k","b"],["h1","k","w"],["d4","b","w"]])}},
+ {title:"El caballo ♞",ic:"🐴",mode:"move",sq:"d4",
+  text:"El caballo salta en forma de L: 2 casillas para un lado y 1 para el costado. Es la única pieza que puede saltar por encima de otras.",
+  say:"El caballo salta en forma de ele: dos para un lado y una para el costado. Probá saltar.",
+  pos:function(){return chPos([["a8","k","b"],["h1","k","w"],["d4","n","w"]])}},
+ {title:"La dama ♛",ic:"👑",mode:"move",sq:"d4",
+  text:"La dama es la pieza más fuerte: se mueve como la torre y como el alfil juntos, para todos lados.",
+  say:"La dama es la más fuerte: se mueve como la torre y el alfil juntos. Probá moverla.",
+  pos:function(){return chPos([["a8","k","b"],["h1","k","w"],["d4","q","w"]])}},
+ {title:"El rey ♚",ic:"🤴",mode:"move",sq:"e2",
+  text:"El rey se mueve de a 1 casilla para cualquier lado. Hay que cuidarlo mucho: si el rey no puede escapar, se termina la partida.",
+  say:"El rey se mueve de a una casilla para cualquier lado. Hay que cuidarlo mucho.",
+  pos:function(){return chPos([["a8","k","b"],["e2","k","w"]])}},
+ {title:"Capturar",ic:"🍽️",mode:"capture",sq:"e4",
+  text:"Capturar es comer una pieza del otro: movés tu pieza a su casilla y la suya sale del tablero. El peón camina recto, pero captura en diagonal. ¡Comé un peón negro!",
+  say:"Capturar es comer una pieza del otro. El peón captura en diagonal. Comé un peón negro.",
+  pos:function(){return chPos([["a8","k","b"],["h1","k","w"],["e4","p","w"],["d5","p","b"],["f5","p","b"]])}},
+ {title:"¡Jaque!",ic:"⚠️",mode:"check",sq:"d1",
+  text:"Cuando una pieza tuya ataca al rey negro, eso es jaque: el rey está en peligro y tiene que escapar. Mové la dama para dar jaque al rey negro.",
+  say:"Jaque es cuando atacás al rey del otro. Mové la dama para dar jaque al rey negro.",
+  pos:function(){return chPos([["e8","k","b"],["g1","k","w"],["d1","q","w"]])}},
+ {title:"¡Jaque mate!",ic:"🏆",mode:"mate",sq:"d3",
+  text:"Jaque mate es cuando el rey está en jaque y no puede escapar a ningún lado. Ahí ganás la partida. El rey negro está escondido detrás de sus peones… ¿a dónde va la dama para dar mate en 1?",
+  say:"Jaque mate es jaque sin escape. Mové la dama y da mate en una jugada.",
+  pos:function(){return chPos([["g8","k","b"],["f7","p","b"],["g7","p","b"],["h7","p","b"],["g1","k","w"],["d3","q","w"]])}},
+ {title:"Desafío final",ic:"⭐",mode:"mate",sq:"a3",
+  text:"¡Último desafío! Con la torre también se puede dar mate. El rey negro está en la esquina. Buscá el mate en 1 y después ya podés jugar una partida en Fácil.",
+  say:"Desafío final. Da jaque mate en una jugada con la torre.",
+  pos:function(){return chPos([["h8","k","b"],["g7","p","b"],["h7","p","b"],["g1","k","w"],["a3","r","w"]])}}
+];
+function chLesson(idx){
+  var L=CH_LESSONS[idx],state=L.pos(),done=false,msg="";
+  var pieceSq=L.sq?chFromAlg(L.sq):-1;
+  function lessonMoves(){
+    if(pieceSq<0)return [];
+    return chLegal(state,"w").filter(function(m){return m.from===pieceSq});
+  }
+  function render(){
+    var moves=done?[]:lessonMoves();
+    var checkSq=chInCheck(state,"b")?chKingSq(state.b,"b"):-1;
+    card().innerHTML='<p class="sub">Lección '+(idx+1)+' de '+CH_LESSONS.length+' · Aprender desde cero</p>'
+      +'<p class="instr">'+L.ic+' '+esc(L.title)+'</p>'
+      +'<p class="sub" style="font-size:17.5px">'+esc(L.text)+'</p>'
+      +chBoardHTML(state,{sel:done?-1:pieceSq,moves:moves,checkSq:checkSq})
+      +(msg?'<div class="statusbox">'+esc(msg)+'</div>':"")
+      +'<div class="row" style="margin-top:10px">'
+      +(idx>0?'<button class="btn grey" id="chPrev">← Anterior</button>':"")
+      +'<button class="btn blue" id="chReset">↺ Repetir ejemplo</button>'
+      +(idx<CH_LESSONS.length-1
+        ?'<button class="btn '+(done?"green":"grey")+'" id="chNext">Siguiente →</button>'
+        :'<button class="btn green" id="chPlay">😊 Jugar en Fácil</button>')
+      +'<button class="btn violet" id="chMenu">Menú de ajedrez</button>'
+      +'</div>';
+    card().querySelectorAll(".bsq").forEach(function(b){
+      b.onclick=function(){tap(+b.getAttribute("data-sq"))};
+    });
+    if($("chPrev"))$("chPrev").onclick=function(){sfx("click");chLesson(idx-1)};
+    $("chReset").onclick=function(){sfx("click");chLesson(idx)};
+    if($("chNext"))$("chNext").onclick=function(){sfx("click");chLesson(idx+1)};
+    if($("chPlay"))$("chPlay").onclick=function(){sfx("click");chessGame("facil")};
+    $("chMenu").onclick=function(){sfx("click");chessMenu()};
+  }
+  function succeed(text){
+    done=true;msg=text;sfx("good");addStars(2);confetti();
+    speak(text);render();
+  }
+  function tap(sq){
+    if(done)return;
+    if(L.mode==="tap"){
+      sfx("pop");msg="Esa casilla se llama "+chAlg(sq)+". ¡Muy bien!";
+      speak("Esa casilla se llama "+chAlg(sq).split("").join(" "));
+      if(!done){done=true;addStars(1)}
+      render();return;
+    }
+    var m=lessonMoves().filter(function(x){return x.to===sq})[0];
+    if(!m){
+      sfx("bad");
+      msg="Ahí no puede ir. Tocá uno de los puntos marcados, sin apuro.";
+      speak(msg);render();return;
+    }
+    var before=state;
+    state=chApply(state,m);
+    var captured=!!before.b[m.to];
+    if(L.mode==="capture"){
+      if(captured)succeed("¡Capturaste! El peón comió en diagonal. Así se comen las piezas.");
+      else{state=before;msg="Casi: para capturar, el peón tiene que ir en diagonal, a la casilla del peón negro.";speak(msg);render()}
+    }else if(L.mode==="check"){
+      if(chInCheck(state,"b"))succeed("¡Jaque! El rey negro está en peligro y tiene que escapar.");
+      else{state=before;msg="Esa jugada no da jaque. Buscá una casilla desde donde la dama ataque al rey, en su misma columna o diagonal.";speak(msg);render()}
+    }else if(L.mode==="mate"){
+      var replies=chLegal(state,"b");
+      if(chInCheck(state,"b")&&!replies.length)succeed("¡JAQUE MATE! 🎉 El rey no puede escapar. ¡Ganaste la partida!");
+      else if(chInCheck(state,"b")){state=before;msg="¡Es jaque, pero el rey todavía puede escapar! Buscá la jugada de la que no pueda salir.";speak(msg);render()}
+      else{state=before;msg="Todavía no es mate. Pensá: ¿desde dónde atacás al rey sin que pueda escapar?";speak(msg);render()}
+    }else{
+      succeed(praise()+" Moviste: "+chMoveText(before,m)+".");
+    }
+  }
+  speak(L.say);
+  render();
+}
+
+/* ---------- partida contra la computadora ---------- */
+var chToken=0;
+function chessGame(level){
+  var token=++chToken;
+  var levelName={facil:"Fácil 😊",dificil:"Difícil 💪",experto:"Experto 🏆"}[level];
+  var g={s:chStart(),sel:-1,history:[],over:false,busy:false,last:null,hintTo:-1,
+         msg:"Tu turno. Tocá una pieza blanca para ver a dónde puede ir."};
+  function myMoves(){return g.over||g.busy?[]:chLegal(g.s,"w")}
+  function render(){
+    var moves=g.sel>=0?myMoves().filter(function(m){return m.from===g.sel}):[];
+    var checkSq=chInCheck(g.s,g.s.turn)?chKingSq(g.s.b,g.s.turn):-1;
+    card().innerHTML='<p class="instr">♟️ Ajedrez · '+levelName+'</p>'
+      +'<p class="sub">Vos sos las blancas y empezás vos</p>'
+      +chCapturedHTML(g.s)
+      +chBoardHTML(g.s,{sel:g.sel,moves:moves,last:g.last,checkSq:checkSq,hintTo:g.hintTo})
+      +'<div class="statusbox">'+esc(g.msg)+'</div>'
+      +'<div class="row">'
+      +'<button class="btn violet" id="chHint" '+(g.over||g.busy?"disabled":"")+'>💡 Pista</button>'
+      +'<button class="btn blue" id="chUndo" '+(g.history.length&&!g.busy?"":"disabled")+'>↩ Deshacer</button>'
+      +'<button class="btn orange" id="chRestart">↺ Nueva partida</button>'
+      +'<button class="btn grey" id="chBack">Menú</button>'
+      +'</div>'
+      +'<p class="sub" style="margin-top:10px">Si un peón llega al otro lado, se convierte en dama 👑. Podés enrocar moviendo el rey dos casillas.</p>';
+    card().querySelectorAll(".bsq").forEach(function(b){
+      b.onclick=function(){tap(+b.getAttribute("data-sq"))};
+    });
+    $("chHint").onclick=hint;
+    $("chUndo").onclick=undo;
+    $("chRestart").onclick=function(){sfx("click");chessGame(level)};
+    $("chBack").onclick=function(){chToken++;sfx("click");chessMenu()};
+  }
+  function endCheck(){
+    var moves=chLegal(g.s,g.s.turn);
+    if(moves.length)return false;
+    g.over=true;
+    if(chInCheck(g.s,g.s.turn)){
+      if(g.s.turn==="b"){
+        g.msg="¡JAQUE MATE! 🎉 ¡Ganaste la partida, campeona!";
+        sfx("win");confetti();addStars(5);
+      }else{
+        g.msg="Jaque mate de la compu. ¡Buena partida igual! Deshacé la última jugada o empezá otra, sin apuro.";
+        sfx("bad");addStars(1);
+      }
+    }else{
+      g.msg="¡Empate! El rey no está en jaque pero no hay jugadas posibles. Eso se llama rey ahogado.";
+      sfx("good");addStars(2);
+    }
+    speak(g.msg);
+    return true;
+  }
+  function tap(sq){
+    if(g.over||g.busy)return;
+    var p=g.s.b[sq];
+    if(g.sel>=0){
+      var m=myMoves().filter(function(x){return x.from===g.sel&&x.to===sq})[0];
+      if(m){playerMove(m);return}
+    }
+    if(p&&p.c==="w"){
+      g.sel=sq;g.hintTo=-1;sfx("click");
+      var n=myMoves().filter(function(x){return x.from===sq}).length;
+      g.msg=n?("Elegiste el "+CH_NAME[p.t]+" de "+chAlg(sq)+". Tocá un punto para moverlo.")
+             :("Ese "+CH_NAME[p.t]+" no se puede mover ahora. Probá con otra pieza.");
+      render();return;
+    }
+    if(g.sel>=0){
+      sfx("bad");
+      g.msg="Ahí no puede ir esa pieza. Tocá uno de los puntos marcados.";
+      render();
+    }
+  }
+  function playerMove(m){
+    g.history.push(chClone(g.s));
+    var text=chMoveText(g.s,m);
+    g.s=chApply(g.s,m);
+    g.last={from:m.from,to:m.to};g.sel=-1;g.hintTo=-1;
+    sfx("pop");
+    if(endCheck()){render();return}
+    g.busy=true;
+    g.msg="Jugaste: "+text+"."+(chInCheck(g.s,"b")?" ¡Jaque!":"")+" La compu está pensando…";
+    speak(g.msg);
+    render();
+    setTimeout(function(){
+      if(token!==chToken)return;
+      cpuMove();
+    },level==="experto"?350:650);
+  }
+  function cpuMove(){
+    var moves=chLegal(g.s,"b");
+    if(!moves.length){g.busy=false;endCheck();render();return}
+    var chosen;
+    if(level==="facil"&&Math.random()<0.55){
+      chosen=pick(moves);
+    }else{
+      var depth=level==="facil"?1:level==="dificil"?2:3;
+      var res=chBest(g.s,depth);
+      if(level==="dificil"&&res.scored.length>2&&Math.random()<0.35){
+        var sorted=res.scored.slice().sort(function(a,b){return a.v-b.v});
+        chosen=pick(sorted.slice(0,3)).m;
+      }else chosen=res.move;
+    }
+    var text=chMoveText(g.s,chosen);
+    g.s=chApply(g.s,chosen);
+    g.last={from:chosen.from,to:chosen.to};
+    g.busy=false;
+    sfx("click");
+    if(endCheck()){render();return}
+    g.msg="La compu jugó: "+text+"."+(chInCheck(g.s,"w")?" ¡Jaque! Cuidá a tu rey.":"")+" Tu turno.";
+    speak(g.msg);
+    render();
+  }
+  function hint(){
+    if(g.over||g.busy)return;
+    var res=chBest(g.s,2);
+    if(!res.move)return;
+    g.sel=res.move.from;g.hintTo=res.move.to;
+    g.msg="💡 Pista: probá "+chMoveText(g.s,res.move)+". Tocá la casilla marcada en verde.";
+    speak(g.msg);sfx("pop");render();
+  }
+  function undo(){
+    if(!g.history.length||g.busy)return;
+    g.s=g.history.pop();
+    g.sel=-1;g.last=null;g.hintTo=-1;g.over=false;
+    g.msg="Deshecho. Tu turno otra vez, tranquila.";
+    speak(g.msg);sfx("click");render();
+  }
+  speak("Partida de ajedrez en nivel "+levelName+". Jugás con las blancas y empezás vos. Tocá una pieza.");
+  render();
+}
+
+
+/* ============================================================
+   DAMAS contra la computadora, con niveles, pista y deshacer.
+   Reglas claras: diagonal, capturar saltando, coronar.
+   ============================================================ */
+function dmStart(){
+  var b=new Array(64).fill(null);
+  for(var r=0;r<8;r++)for(var c=0;c<8;c++){
+    if((r+c)%2!==1)continue;
+    if(r<3)b[chSq(r,c)]={c:"b",k:false};
+    if(r>4)b[chSq(r,c)]={c:"w",k:false};
+  }
+  return b;
+}
+function dmClone(b){return b.map(function(p){return p?{c:p.c,k:p.k}:null})}
+function dmPieceMoves(b,i,onlyCaptures){
+  var p=b[i];if(!p)return[];
+  var rc=chRC(i),r=rc[0],c=rc[1],moves=[];
+  var dirs=[[-1,-1],[-1,1],[1,-1],[1,1]];
+  dirs.forEach(function(d){
+    var r1=r+d[0],c1=c+d[1];
+    if(r1<0||r1>7||c1<0||c1>7)return;
+    var mid=chSq(r1,c1),q=b[mid];
+    if(q&&q.c!==p.c){
+      var r2=r+2*d[0],c2=c+2*d[1];
+      if(r2>=0&&r2<8&&c2>=0&&c2<8&&!b[chSq(r2,c2)])
+        moves.push({from:i,to:chSq(r2,c2),cap:mid});
+    }else if(!q&&!onlyCaptures){
+      var forward=p.c==="w"?d[0]===-1:d[0]===1;
+      if(p.k||forward)moves.push({from:i,to:mid,cap:-1});
+    }
+  });
+  return moves;
+}
+function dmMoves(b,color){
+  var caps=[],quiet=[],i;
+  for(i=0;i<64;i++){
+    if(!b[i]||b[i].c!==color)continue;
+    dmPieceMoves(b,i,false).forEach(function(m){(m.cap>=0?caps:quiet).push(m)});
+  }
+  return caps.length?caps:quiet;
+}
+function dmApply(b,m){
+  var n=dmClone(b),p=n[m.from];
+  n[m.from]=null;
+  if(m.cap>=0)n[m.cap]=null;
+  var rc=chRC(m.to);
+  if((p.c==="w"&&rc[0]===0)||(p.c==="b"&&rc[0]===7))p={c:p.c,k:true};
+  n[m.to]=p;
+  return n;
+}
+function dmEval(b){
+  var score=0;
+  for(var i=0;i<64;i++){
+    var p=b[i];if(!p)continue;
+    var rc=chRC(i),v=p.k?300:100;
+    if(!p.k)v+=(p.c==="w"?(7-rc[0]):rc[0])*4;
+    if(rc[1]>=2&&rc[1]<=5&&rc[0]>=2&&rc[0]<=5)v+=6;
+    score+=p.c==="w"?v:-v;
+  }
+  return score;
+}
+function dmSearch(b,turn,depth,alpha,beta){
+  var moves=dmMoves(b,turn);
+  if(!moves.length)return turn==="w"?-(100000+depth):(100000+depth);
+  if(depth===0)return dmEval(b);
+  var i,val;
+  if(turn==="w"){
+    val=-Infinity;
+    for(i=0;i<moves.length;i++){
+      var n=dmApply(b,moves[i]);
+      var again=moves[i].cap>=0?dmPieceMoves(n,moves[i].to,true):[];
+      var v=again.length?dmSearchMulti(n,"w",moves[i].to,depth-1,alpha,beta)
+                        :dmSearch(n,"b",depth-1,alpha,beta);
+      val=Math.max(val,v);alpha=Math.max(alpha,val);if(beta<=alpha)break;
+    }
+  }else{
+    val=Infinity;
+    for(i=0;i<moves.length;i++){
+      var n2=dmApply(b,moves[i]);
+      var again2=moves[i].cap>=0?dmPieceMoves(n2,moves[i].to,true):[];
+      var v2=again2.length?dmSearchMulti(n2,"b",moves[i].to,depth-1,alpha,beta)
+                          :dmSearch(n2,"w",depth-1,alpha,beta);
+      val=Math.min(val,v2);beta=Math.min(beta,val);if(beta<=alpha)break;
+    }
+  }
+  return val;
+}
+function dmSearchMulti(b,turn,sq,depth,alpha,beta){
+  var moves=dmPieceMoves(b,sq,true);
+  if(!moves.length||depth<=0)return dmSearch(b,turn==="w"?"b":"w",Math.max(depth,0),alpha,beta);
+  var val=turn==="w"?-Infinity:Infinity;
+  for(var i=0;i<moves.length;i++){
+    var n=dmApply(b,moves[i]);
+    var again=dmPieceMoves(n,moves[i].to,true);
+    var v=again.length?dmSearchMulti(n,turn,moves[i].to,depth-1,alpha,beta)
+                      :dmSearch(n,turn==="w"?"b":"w",depth-1,alpha,beta);
+    if(turn==="w"){val=Math.max(val,v);alpha=Math.max(alpha,val)}
+    else{val=Math.min(val,v);beta=Math.min(beta,val)}
+    if(beta<=alpha)break;
+  }
+  return val;
+}
+function dmBest(b,turn,depth){
+  var moves=dmMoves(b,turn),best=null,bestVal=turn==="w"?-Infinity:Infinity,scored=[];
+  moves.forEach(function(m){
+    var n=dmApply(b,m);
+    var again=m.cap>=0?dmPieceMoves(n,m.to,true):[];
+    var v=again.length?dmSearchMulti(n,turn,m.to,depth-1,-Infinity,Infinity)
+                      :dmSearch(n,turn==="w"?"b":"w",depth-1,-Infinity,Infinity);
+    scored.push({m:m,v:v});
+    if(turn==="w"?v>bestVal:v<bestVal){bestVal=v;best=m}
+  });
+  return {move:best,scored:scored};
+}
+function dmBoardHTML(b,opts){
+  opts=opts||{};
+  var dests={};
+  (opts.moves||[]).forEach(function(m){dests[m.to]=m});
+  var html='<div class="boardwrap"><div class="bboard" role="grid" aria-label="Tablero de damas">';
+  for(var r=0;r<8;r++)for(var c=0;c<8;c++){
+    var i=chSq(r,c),p=b[i],cls="bsq "+(((r+c)%2===0)?"light":"dark");
+    if(opts.sel===i)cls+=" sel";
+    if(opts.last&&(opts.last.from===i||opts.last.to===i))cls+=" last";
+    if(opts.hintTo===i)cls+=" hintdest";
+    html+='<button class="'+cls+'" data-sq="'+i+'" aria-label="'+chAlg(i)+(p?" ficha "+(p.c==="w"?"rosa":"azul")+(p.k?" coronada":""):"")+'">';
+    if(dests[i])html+=dests[i].cap>=0?'<span class="ringcap"></span>':'<span class="dotmove"></span>';
+    if(p)html+='<span class="disc '+p.c+'">'+(p.k?"♛":"")+'</span>';
+    html+='</button>';
+  }
+  return html+'</div></div>';
+}
+function damasMenu(){
+  $("gameTitle").textContent="🔴 Damas";
+  card().innerHTML='<p class="instr">Jugar a las damas contra la computadora</p>'
+    +'<div class="menu" style="margin-top:6px">'
+    +'<button class="tile c-green" data-level="facil"><span class="ic">😊</span><span class="t">Fácil</span><span class="s">para aprender</span></button>'
+    +'<button class="tile c-orange" data-level="dificil"><span class="ic">💪</span><span class="t">Difícil</span><span class="s">ya sabés jugar</span></button>'
+    +'<button class="tile c-violet" data-level="experto"><span class="ic">🏆</span><span class="t">Experto</span><span class="s">¡a pensar mucho!</span></button>'
+    +'</div>'
+    +'<div class="rulesbox"><b>¿Cómo se juega?</b><br>'
+    +'• Tus fichas son las <b>rosas</b> y empezás vos.<br>'
+    +'• Cada ficha se mueve <b>1 casilla en diagonal</b>, hacia adelante, a una casilla oscura vacía.<br>'
+    +'• Para <b>capturar</b>, saltás por encima de una ficha azul que esté al lado, en diagonal, y caés en la casilla vacía de atrás. La ficha saltada sale del tablero. Si podés capturar, tenés que capturar: la app te marca las fichas que pueden saltar. Y si después del salto podés seguir saltando, ¡seguís!<br>'
+    +'• Si una ficha llega al otro lado, se <b>corona</b> 👑 y desde ahí se mueve en diagonal para todos lados.<br>'
+    +'• Ganás si la compu se queda sin fichas o sin movimientos. Sin reloj: pedí <b>pista</b> o <b>deshacé</b> cuando quieras.</div>';
+  speak("Damas. Tus fichas son las rosas. Se mueven en diagonal y capturan saltando. Elegí fácil, difícil o experto.");
+  card().querySelectorAll("[data-level]").forEach(function(b){
+    b.onclick=function(){sfx("click");damasGame(b.getAttribute("data-level"))};
+  });
+}
+var dmToken=0;
+function damasGame(level){
+  var token=++dmToken;
+  var levelName={facil:"Fácil 😊",dificil:"Difícil 💪",experto:"Experto 🏆"}[level];
+  var g={b:dmStart(),sel:-1,history:[],over:false,busy:false,last:null,hintTo:-1,
+         forced:-1,turnStarted:false,
+         msg:"Tu turno. Tocá una ficha rosa para ver a dónde puede ir."};
+  function myMoves(){
+    if(g.over||g.busy)return[];
+    if(g.forced>=0)return dmPieceMoves(g.b,g.forced,true);
+    return dmMoves(g.b,"w");
+  }
+  function counts(){
+    var w=0,b=0;
+    g.b.forEach(function(p){if(p){if(p.c==="w")w++;else b++}});
+    return {w:w,b:b};
+  }
+  function render(){
+    var moves=g.sel>=0?myMoves().filter(function(m){return m.from===g.sel}):[];
+    var ct=counts();
+    card().innerHTML='<p class="instr">🔴 Damas · '+levelName+'</p>'
+      +'<p class="sub">Tus fichas rosas: '+ct.w+' · Fichas azules de la compu: '+ct.b+'</p>'
+      +dmBoardHTML(g.b,{sel:g.sel,moves:moves,last:g.last,hintTo:g.hintTo})
+      +'<div class="statusbox">'+esc(g.msg)+'</div>'
+      +'<div class="row">'
+      +'<button class="btn violet" id="dmHint" '+(g.over||g.busy?"disabled":"")+'>💡 Pista</button>'
+      +'<button class="btn blue" id="dmUndo" '+(g.history.length&&!g.busy?"":"disabled")+'>↩ Deshacer</button>'
+      +'<button class="btn orange" id="dmRestart">↺ Nueva partida</button>'
+      +'<button class="btn grey" id="dmBack">Menú</button>'
+      +'</div>';
+    card().querySelectorAll(".bsq").forEach(function(b){
+      b.onclick=function(){tap(+b.getAttribute("data-sq"))};
+    });
+    $("dmHint").onclick=hint;
+    $("dmUndo").onclick=undo;
+    $("dmRestart").onclick=function(){sfx("click");damasGame(level)};
+    $("dmBack").onclick=function(){dmToken++;sfx("click");damasMenu()};
+  }
+  function endCheck(turn){
+    if(dmMoves(g.b,turn).length)return false;
+    g.over=true;
+    if(turn==="b"){
+      g.msg="🎉 ¡Ganaste a las damas! La compu se quedó sin movimientos. ¡Campeona!";
+      sfx("win");confetti();addStars(5);
+    }else{
+      g.msg="Esta vez ganó la compu. ¡Buena partida igual! Deshacé o empezá otra, sin apuro.";
+      sfx("bad");addStars(1);
+    }
+    speak(g.msg);
+    return true;
+  }
+  function tap(sq){
+    if(g.over||g.busy)return;
+    var p=g.b[sq];
+    if(g.sel>=0){
+      var m=myMoves().filter(function(x){return x.from===g.sel&&x.to===sq})[0];
+      if(m){playerMove(m);return}
+    }
+    if(p&&p.c==="w"){
+      var can=myMoves().filter(function(x){return x.from===sq});
+      if(!can.length){
+        sfx("bad");
+        var mustCapture=myMoves().some(function(x){return x.cap>=0});
+        g.msg=g.forced>=0?"Tenés que seguir saltando con la misma ficha. ¡Podés capturar otra!"
+              :mustCapture?"Hay una captura posible: tenés que saltar. Tocá una ficha que pueda capturar."
+              :"Esa ficha no se puede mover ahora. Probá con otra.";
+        speak(g.msg);render();return;
+      }
+      g.sel=sq;g.hintTo=-1;sfx("click");
+      g.msg=can[0].cap>=0?"¡Podés capturar! Tocá la casilla marcada con el círculo rojo para saltar."
+                          :"Tocá un punto para mover la ficha en diagonal.";
+      render();return;
+    }
+    if(g.sel>=0){
+      sfx("bad");
+      g.msg="Ahí no puede ir. Las fichas se mueven en diagonal a las casillas marcadas.";
+      render();
+    }
+  }
+  function playerMove(m){
+    if(!g.turnStarted){g.history.push(dmClone(g.b));g.turnStarted=true}
+    var wasKing=g.b[m.from].k;
+    g.b=dmApply(g.b,m);
+    g.last={from:m.from,to:m.to};g.hintTo=-1;
+    var crowned=!wasKing&&g.b[m.to].k;
+    if(m.cap>=0){
+      sfx("pop");addStars(1);
+      var again=dmPieceMoves(g.b,m.to,true);
+      if(again.length&&!crowned){
+        g.forced=m.to;g.sel=m.to;
+        g.msg="¡Capturaste! Y podés seguir saltando con la misma ficha. Tocá el círculo rojo.";
+        speak(g.msg);render();return;
+      }
+    }else sfx("click");
+    g.forced=-1;g.sel=-1;g.turnStarted=false;
+    if(endCheck("b")){render();return}
+    g.busy=true;
+    g.msg=(m.cap>=0?"¡Capturaste una ficha! ":"")+(crowned?"¡Tu ficha se coronó! 👑 ":"")+"La compu está pensando…";
+    speak(g.msg);render();
+    setTimeout(function(){if(token===dmToken)cpuTurn()},650);
+  }
+  function cpuTurn(){
+    var moves=dmMoves(g.b,"b");
+    if(!moves.length){g.busy=false;endCheck("b");render();return}
+    var depth=level==="facil"?1:level==="dificil"?3:5;
+    var captured=0,crowned=false,guard=0;
+    while(true){
+      var chosen;
+      if(level==="facil"&&Math.random()<0.5&&guard===0)chosen=pick(moves);
+      else{
+        var res=dmBest(g.b,"b",depth);
+        if(level==="dificil"&&res.scored.length>2&&Math.random()<0.3&&guard===0){
+          var sorted=res.scored.slice().sort(function(a,b){return a.v-b.v});
+          chosen=pick(sorted.slice(0,3)).m;
+        }else chosen=res.move;
+      }
+      var wasKing=g.b[chosen.from].k;
+      if(chosen.cap>=0)captured++;
+      g.b=dmApply(g.b,chosen);
+      g.last={from:chosen.from,to:chosen.to};
+      if(!wasKing&&g.b[chosen.to].k)crowned=true;
+      guard++;
+      if(chosen.cap>=0&&!crowned){
+        var again=dmPieceMoves(g.b,chosen.to,true);
+        if(again.length&&guard<8){moves=again;continue}
+      }
+      break;
+    }
+    g.busy=false;
+    sfx("click");
+    if(endCheck("w")){render();return}
+    var mustCapture=dmMoves(g.b,"w").some(function(x){return x.cap>=0});
+    g.msg="La compu movió"+(captured?(" y capturó "+captured+(captured>1?" fichas":" ficha")):"")
+         +(crowned?". ¡Y se coronó una ficha azul!":"")+". Tu turno"
+         +(mustCapture?": ¡podés capturar saltando!":".");
+    speak(g.msg);render();
+  }
+  function hint(){
+    if(g.over||g.busy)return;
+    var m;
+    if(g.forced>=0)m=dmPieceMoves(g.b,g.forced,true)[0];
+    else m=dmBest(g.b,"w",3).move;
+    if(!m)return;
+    g.sel=m.from;g.hintTo=m.to;
+    g.msg="💡 Pista: mové la ficha de "+chAlg(m.from)+" a "+chAlg(m.to)
+         +(m.cap>=0?", saltando y capturando":"")+". Tocá la casilla marcada en verde.";
+    speak(g.msg);sfx("pop");render();
+  }
+  function undo(){
+    if(!g.history.length||g.busy)return;
+    g.b=g.history.pop();
+    g.sel=-1;g.last=null;g.hintTo=-1;g.over=false;g.forced=-1;g.turnStarted=false;
+    g.msg="Deshecho. Tu turno otra vez, tranquila.";
+    speak(g.msg);sfx("click");render();
+  }
+  speak("Partida de damas en nivel "+levelName+". Tus fichas son las rosas y empezás vos.");
+  render();
+}
+
+/* ============================================================
+   CONTAR NÚMEROS dentro de Matemáticas
+   1-100 de 1 en 1 · 100-1000 de 10 en 10 · y saltos grandes
+   hasta 1.000.000, con nombre en palabras y voz opcional.
+   ============================================================ */
+var COUNT_RANGES=[
+ {from:1,to:100,step:1,label:"1 al 100",sub:"de 1 en 1"},
+ {from:100,to:1000,step:10,label:"100 al 1.000",sub:"de 10 en 10"},
+ {from:1000,to:10000,step:100,label:"1.000 al 10.000",sub:"de 100 en 100"},
+ {from:10000,to:100000,step:1000,label:"10.000 al 100.000",sub:"de 1.000 en 1.000"},
+ {from:100000,to:1000000,step:10000,label:"100.000 al 1.000.000",sub:"de 10.000 en 10.000"}
+];
+function fmtNum(n){
+  return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".");
+}
+var NUM_U=["cero","uno","dos","tres","cuatro","cinco","seis","siete","ocho","nueve","diez",
+ "once","doce","trece","catorce","quince","dieciséis","diecisiete","dieciocho","diecinueve","veinte"];
+function wordsUnder1000(n){
+  if(n<21)return NUM_U[n];
+  if(n<100){
+    var d=["","","veinti","treinta","cuarenta","cincuenta","sesenta","setenta","ochenta","noventa"];
+    var t=Math.floor(n/10),u=n%10;
+    if(t===2)return u===3?"veintitrés":u===6?"veintiséis":u?("veinti"+NUM_U[u]):"veinte";
+    return d[t]+(u?(" y "+NUM_U[u]):"");
+  }
+  var h=Math.floor(n/100),rest=n%100;
+  var hs=["","ciento","doscientos","trescientos","cuatrocientos","quinientos","seiscientos","setecientos","ochocientos","novecientos"];
+  if(n===100)return "cien";
+  return hs[h]+(rest?(" "+wordsUnder1000(rest)):"");
+}
+function numWordsBig(n){
+  if(n===1000000)return "un millón";
+  if(n<1000)return wordsUnder1000(n);
+  var th=Math.floor(n/1000),rest=n%1000;
+  var head=th===1?"mil":(wordsUnder1000(th).replace(/veintiuno$/,"veintiún").replace(/uno$/,"un")+" mil");
+  return head+(rest?(" "+wordsUnder1000(rest)):"");
+}
+function contarMenu(){
+  $("gameTitle").textContent="🔢 Contar números";
+  var html='<p class="instr">¿Hasta dónde querés contar hoy?</p>'
+    +'<p class="sub">Elegí un grupo de números, sin apuro</p><div class="ladder">';
+  COUNT_RANGES.forEach(function(r,i){
+    html+='<button class="step" data-r="'+i+'" style="background:'+COLORS[i%COLORS.length]+'">'
+      +'<span class="big" style="font-size:clamp(26px,7vw,36px)">'+r.label+'</span>'
+      +'<small>contando '+r.sub+'</small></button>';
+  });
+  html+='</div><div class="row"><button class="btn grey" id="contarBack">← Volver a Matemáticas</button></div>';
+  card().innerHTML=html;
+  speak("Contar números. Podés contar del uno al cien, del cien al mil de diez en diez, y seguir hasta un millón.");
+  card().querySelectorAll("[data-r]").forEach(function(b){
+    b.onclick=function(){sfx("click");contarRange(+b.getAttribute("data-r"))};
+  });
+  $("contarBack").onclick=function(){sfx("click");mateMenu()};
+}
+function contarRange(ri){
+  var r=COUNT_RANGES[ri];
+  $("gameTitle").textContent="🔢 Contar del "+r.label;
+  card().innerHTML='<p class="instr">Contando del '+r.label+'</p>'
+    +'<p class="sub">Saltamos '+r.sub+': '+fmtNum(r.from)+', '+fmtNum(r.from+r.step)+', '+fmtNum(r.from+2*r.step)+'…</p>'
+    +'<div class="menu" style="margin-top:6px">'
+    +'<button class="tile c-green" data-mode="explorar"><span class="ic">👀</span><span class="t">Aprender contando</span><span class="s">mirar, escuchar y repetir</span></button>'
+    +'<button class="tile c-orange" data-mode="sigue"><span class="ic">➡️</span><span class="t">¿Qué número sigue?</span><span class="s">completá el que falta</span></button>'
+    +'<button class="tile c-violet" data-mode="serie"><span class="ic">🧩</span><span class="t">Completá la serie</span><span class="s">falta uno en el medio</span></button>'
+    +'<button class="tile c-blue" data-mode="escucha"><span class="ic">👂</span><span class="t">Escuchá y tocá</span><span class="s">tocá el número que oís</span></button>'
+    +'</div>'
+    +'<div class="row" style="margin-top:12px"><button class="btn grey" id="rangeBack">← Otros números</button></div>';
+  speak("Contando del "+numWordsBig(r.from)+" al "+numWordsBig(r.to)+", "+r.sub+". ¿Cómo querés practicar?");
+  card().querySelectorAll("[data-mode]").forEach(function(b){
+    b.onclick=function(){
+      sfx("click");
+      var mode=b.getAttribute("data-mode");
+      if(mode==="explorar")contarExplorar(ri);
+      else contarEjercicio(ri,mode);
+    };
+  });
+  $("rangeBack").onclick=function(){sfx("click");contarMenu()};
+}
+function contarExplorar(ri){
+  var r=COUNT_RANGES[ri],cur=r.from;
+  function render(sayIt){
+    var strip="";
+    for(var k=-2;k<=2;k++){
+      var v=cur+k*r.step;
+      if(v<r.from||v>r.to)continue;
+      strip+='<button class="seqnum'+(k===0?" now":"")+'" data-v="'+v+'">'+fmtNum(v)+'</button>';
+    }
+    card().innerHTML='<p class="sub">Contando del '+r.label+' · '+r.sub+'</p>'
+      +'<div class="countbig">'+fmtNum(cur)+'</div>'
+      +'<div class="countwords">'+esc(numWordsBig(cur))+'</div>'
+      +'<div class="seqstrip">'+strip+'</div>'
+      +'<div class="row">'
+      +'<button class="btn grey" id="cPrev" '+(cur<=r.from?"disabled":"")+'>← Anterior</button>'
+      +'<button class="btn blue" id="cSay">🔊 Escuchar</button>'
+      +'<button class="btn green" id="cNext" '+(cur>=r.to?"disabled":"")+'>Siguiente →</button>'
+      +'</div>'
+      +'<div class="row" style="margin-top:10px">'
+      +'<button class="btn violet" id="cCount5">🎵 Contar 5 conmigo</button>'
+      +'<button class="btn orange" id="cPlay">🎮 ¡A jugar!</button>'
+      +'<button class="btn grey" id="cBack">← Volver</button>'
+      +'</div>'
+      +(cur>=r.to?'<div class="statusbox">🎉 ¡Llegaste al '+fmtNum(r.to)+'! Contaste todo el grupo.</div>':"");
+    card().querySelectorAll(".seqnum").forEach(function(b){
+      b.onclick=function(){cur=+b.getAttribute("data-v");sfx("pop");render(true)};
+    });
+    $("cPrev").onclick=function(){if(cur>r.from){cur-=r.step;sfx("click");render(true)}};
+    $("cNext").onclick=function(){
+      if(cur<r.to){cur+=r.step;sfx("pop");if(cur>=r.to){addStars(2);confetti()}render(true)}
+    };
+    $("cSay").onclick=function(){speak(fmtNum(cur)+". "+numWordsBig(cur)+". Repetí: "+numWordsBig(cur))};
+    $("cCount5").onclick=function(){
+      var vals=[],v=cur;
+      for(var i=0;i<5&&v<=r.to;i++){vals.push(numWordsBig(v));v+=r.step}
+      speak("Contemos juntos: "+vals.join(", ")+".");
+      cur=Math.min(cur+4*r.step,r.to);
+      setTimeout(function(){render(false)},600);
+    };
+    $("cPlay").onclick=function(){sfx("click");contarRange(ri)};
+    $("cBack").onclick=function(){sfx("click");contarRange(ri)};
+    if(sayIt)speak(numWordsBig(cur));
+  }
+  speak("Aprender contando. Empezamos en "+numWordsBig(r.from)+". Tocá Siguiente y repetí cada número.");
+  render(false);
+}
+function contarEjercicio(ri,mode){
+  var r=COUNT_RANGES[ri],total=6,done=0,lastStart=-1;
+  var titles={sigue:"¿Qué número sigue?",serie:"Completá la serie",escucha:"Escuchá y tocá"};
+  function round(){
+    var stepsTotal=Math.floor((r.to-r.from)/r.step);
+    var span=mode==="serie"?5:mode==="sigue"?4:1;
+    var startIdx;
+    do{startIdx=rnd(Math.max(1,stepsTotal-span+1))}while(startIdx===lastStart&&stepsTotal>4);
+    lastStart=startIdx;
+    var start=r.from+startIdx*r.step;
+    var answer,shown=[],blankPos=-1;
+    if(mode==="sigue"){
+      shown=[start,start+r.step,start+2*r.step];
+      answer=start+3*r.step;blankPos=3;
+    }else if(mode==="serie"){
+      blankPos=1+rnd(3);
+      for(var i=0;i<5;i++)shown.push(start+i*r.step);
+      answer=shown[blankPos];
+    }else{
+      answer=start+rnd(Math.max(1,stepsTotal-2))*r.step;
+      if(answer>r.to)answer=r.to;
+    }
+    var opts=[answer];
+    [answer+r.step,answer-r.step,answer+2*r.step,answer-2*r.step].forEach(function(v){
+      if(opts.length<4&&v>=0&&opts.indexOf(v)<0)opts.push(v);
+    });
+    opts=shuffle(opts);
+    var solved=false;
+    var seqHTML="";
+    if(mode!=="escucha"){
+      seqHTML='<div class="seqstrip">';
+      var cells=mode==="sigue"?shown.concat([null]):shown;
+      cells.forEach(function(v,i){
+        if(i===blankPos)seqHTML+='<span class="seqnum blank" id="blankCell">?</span>';
+        else seqHTML+='<button class="seqnum" data-v="'+v+'">'+fmtNum(v)+'</button>';
+      });
+      seqHTML+='</div>';
+    }else{
+      seqHTML='<div class="countbig">👂 ?</div>'
+        +'<div class="row"><button class="btn blue" id="hearBtn" style="font-size:22px">🔊 Escuchar el número</button></div>';
+    }
+    card().innerHTML='<p class="sub">Contando del '+r.label+' · '+r.sub+' · Ejercicio '+(done+1)+' de '+total+'</p>'
+      +'<p class="instr">'+titles[mode]+'</p>'
+      +seqHTML
+      +'<div class="numopts">'+opts.map(function(v,i){
+          return '<button class="numopt" data-v="'+v+'" style="background:'+COLORS[(i+ri)%COLORS.length]+'">'+fmtNum(v)+'</button>';
+        }).join("")+'</div>'
+      +'<div class="statusbox" id="cMsg" style="display:none"></div>'
+      +'<div class="row"><button class="btn violet" id="cHelp">💡 Ayuda</button>'
+      +'<button class="btn grey" id="cBack">← Volver</button></div>';
+    function msg(t,showIt){
+      var el=$("cMsg");el.style.display="block";el.textContent=t;
+      if(showIt)speak(t);
+    }
+    var promptSay=mode==="escucha"
+      ?"Escuchá y tocá el número: "+numWordsBig(answer)+". Otra vez: "+numWordsBig(answer)+"."
+      :mode==="sigue"
+        ?"Contamos "+r.sub+": "+shown.map(numWordsBig).join(", ")+". ¿Qué número sigue?"
+        :"Completá la serie. Contamos "+r.sub+". Falta un número en el medio.";
+    speak(promptSay);
+    if($("hearBtn"))$("hearBtn").onclick=function(){speak(numWordsBig(answer)+". Tocá el "+numWordsBig(answer)+".")};
+    card().querySelectorAll(".seqnum[data-v]").forEach(function(b){
+      b.onclick=function(){speak(numWordsBig(+b.getAttribute("data-v")))};sfx("pop");
+    });
+    $("cHelp").onclick=function(){
+      var prev=mode==="escucha"?answer-r.step:(blankPos>0?shown[blankPos-1]:start);
+      if(mode==="escucha")
+        msg("💡 El número que buscás se dice «"+numWordsBig(answer)+"». Escuchalo otra vez con el botón azul y compará los números.",true);
+      else
+        msg("💡 Cada número suma "+fmtNum(r.step)+". Después del "+fmtNum(prev)+" viene "+fmtNum(prev)+" + "+fmtNum(r.step)+" = "+fmtNum(answer)+".",true);
+    };
+    $("cBack").onclick=function(){sfx("click");contarRange(ri)};
+    card().querySelectorAll(".numopt").forEach(function(b){
+      b.onclick=function(){
+        if(solved)return;
+        var v=+b.getAttribute("data-v");
+        if(v===answer){
+          solved=true;done++;
+          b.classList.add("good");sfx("good");addStars(1);
+          var bc=$("blankCell");
+          if(bc){bc.textContent=fmtNum(answer);bc.className="seqnum filled"}
+          msg(praise()+" Es el "+fmtNum(answer)+", que se dice «"+numWordsBig(answer)+"».",true);
+          setTimeout(function(){
+            if(done>=total){
+              finishGame("¡Contaste hasta el "+fmtNum(r.to)+"!",
+                "Completaste los ejercicios contando "+r.sub+". ¡Campeona de los números grandes!",
+                "¡Muy bien! Contaste del "+numWordsBig(r.from)+" al "+numWordsBig(r.to)+", "+r.sub+".",
+                function(){contarMenu()});
+            }else round();
+          },1500);
+        }else{
+          b.classList.add("bad","shake");sfx("bad");
+          msg("Casi. Ese es el "+fmtNum(v)+" («"+numWordsBig(v)+"»). Probá con otro, sin apuro. Si querés, tocá Ayuda.",true);
+        }
+      };
+    });
+  }
+  round();
+}
+
+/* ============================================================
+   MÚSICA: el pentagrama y las notas do, re, mi, fa, sol, la, si
+   ============================================================ */
+var NOTES=[
+ {n:"do",label:"do",f:261.63,y:260,color:"#ff5d8f",where:"debajo del pentagrama, con una rayita que lo cruza"},
+ {n:"re",label:"re",f:293.66,y:245,color:"#ff9f2e",where:"debajo de la primera línea"},
+ {n:"mi",label:"mi",f:329.63,y:230,color:"#ffb400",where:"en la primera línea"},
+ {n:"fa",label:"fa",f:349.23,y:215,color:"#3ecf6e",where:"en el primer espacio, entre la primera y la segunda línea"},
+ {n:"sol",label:"sol",f:392.00,y:200,color:"#12b5a5",where:"en la segunda línea"},
+ {n:"la",label:"la",f:440.00,y:185,color:"#35b6ff",where:"en el segundo espacio"},
+ {n:"si",label:"si",f:493.88,y:170,color:"#8b6cff",where:"en la tercera línea"},
+ {n:"do",label:"do agudo",f:523.25,y:155,color:"#ff6b6b",where:"en el tercer espacio"}
+];
+function playNote(freq){
+  if(!soundOn)return;
+  try{
+    if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();
+    if(AC.state==="suspended")AC.resume();
+    var now=AC.currentTime;
+    [[freq,"sine",0.20],[freq*2,"triangle",0.05]].forEach(function(part){
+      var o=AC.createOscillator(),g=AC.createGain();
+      o.type=part[1];o.frequency.value=part[0];
+      g.gain.setValueAtTime(0.0001,now);
+      g.gain.exponentialRampToValueAtTime(part[2],now+0.04);
+      g.gain.exponentialRampToValueAtTime(0.0001,now+1.1);
+      o.connect(g);g.connect(AC.destination);
+      o.start(now);o.stop(now+1.2);
+    });
+  }catch(e){}
+}
+function staffSVG(opts){
+  opts=opts||{};
+  var lines=[110,140,170,200,230],svg="";
+  svg+='<svg viewBox="0 0 720 330" role="img" aria-label="Pentagrama en clave de sol con las notas do, re, mi, fa, sol, la, si y do agudo">';
+  lines.forEach(function(y){
+    svg+='<line x1="30" y1="'+y+'" x2="695" y2="'+y+'" stroke="#26306b" stroke-width="3.5" stroke-linecap="round"/>';
+  });
+  svg+='<text x="38" y="238" font-size="168" fill="#26306b">𝄞</text>';
+  NOTES.forEach(function(note,i){
+    var x=168+i*72,stemUp=note.y>170;
+    if(i===0)svg+='<line x1="'+(x-30)+'" y1="260" x2="'+(x+30)+'" y2="260" stroke="#26306b" stroke-width="3.5" stroke-linecap="round"/>';
+    if(opts.highlight===i)
+      svg+='<circle cx="'+x+'" cy="'+note.y+'" r="34" fill="none" stroke="#ff5d8f" stroke-width="6" stroke-dasharray="8 7"/>';
+    svg+='<g data-note="'+i+'" style="cursor:pointer">';
+    svg+='<circle cx="'+x+'" cy="'+note.y+'" r="36" fill="transparent"/>';
+    svg+='<line x1="'+(stemUp?x+16:x-16)+'" y1="'+note.y+'" x2="'+(stemUp?x+16:x-16)+'" y2="'+(stemUp?note.y-72:note.y+72)+'" stroke="#26306b" stroke-width="4" stroke-linecap="round"/>';
+    svg+='<ellipse cx="'+x+'" cy="'+note.y+'" rx="22" ry="16" fill="'+note.color+'" stroke="#26306b" stroke-width="3" transform="rotate(-16 '+x+' '+note.y+')"/>';
+    if(opts.showNames)
+      svg+='<text x="'+x+'" y="312" text-anchor="middle" font-size="27" font-weight="900" fill="'+note.color+'" font-family="inherit">'+(note.label==="do agudo"?"do′":note.label)+'</text>';
+    svg+='</g>';
+  });
+  return svg+'</svg>';
+}
+function wireStaff(onNote){
+  card().querySelectorAll("[data-note]").forEach(function(g){
+    g.addEventListener("click",function(){onNote(+g.getAttribute("data-note"))});
+  });
+}
+function musicMenu(){
+  $("gameTitle").textContent="🎵 Música y pentagrama";
+  card().innerHTML='<p class="instr">El pentagrama 🎼</p>'
+    +'<p class="sub">Tiene 5 líneas y 4 espacios. Al principio va la clave de sol 𝄞. Tocá cada nota para escucharla y ver su nombre.</p>'
+    +'<div class="staffwrap">'+staffSVG({showNames:true})+'</div>'
+    +'<div class="countwords" id="noteName">do · re · mi · fa · sol · la · si · do</div>'
+    +'<div class="row">'
+    +'<button class="btn violet" id="scaleBtn">🎵 Escuchar la escala</button>'
+    +'<button class="btn green" id="quizWhat">❓ ¿Qué nota es?</button>'
+    +'<button class="btn orange" id="quizTouch">👆 Tocá la nota que te pido</button>'
+    +'</div>'
+    +'<div class="rulesbox">Las notas se ubican así: <b>mi, sol, si, re, fa</b> van en las líneas (de abajo para arriba) y <b>fa, la, do, mi</b> en los espacios. El <b>do</b> grave va debajo del pentagrama con una rayita, y el <b>do agudo</b> en el tercer espacio. Suenan suavecito, sin ruidos fuertes.</div>';
+  speak("Música. Este es el pentagrama, con clave de sol. Tocá cada nota para escucharla: do, re, mi, fa, sol, la, si y do agudo.");
+  wireStaff(function(i){
+    playNote(NOTES[i].f);
+    $("noteName").textContent="♪ "+NOTES[i].label+" ♪";
+    $("noteName").style.color=NOTES[i].color;
+    speak(NOTES[i].label);
+  });
+  $("scaleBtn").onclick=function(){
+    NOTES.forEach(function(note,i){
+      setTimeout(function(){
+        playNote(note.f);
+        var el=$("noteName");
+        if(el){el.textContent="♪ "+note.label+" ♪";el.style.color=note.color}
+      },i*520);
+    });
+    speak("Escuchá la escala: do, re, mi, fa, sol, la, si, do.");
+  };
+  $("quizWhat").onclick=function(){sfx("click");musicQuiz("what")};
+  $("quizTouch").onclick=function(){sfx("click");musicQuiz("touch")};
+}
+function musicQuiz(mode){
+  var total=6,done=0,last=-1;
+  function round(){
+    var target;
+    do{target=rnd(NOTES.length)}while(target===last);
+    last=target;
+    var note=NOTES[target],solved=false;
+    var opts=[target];
+    while(opts.length<4){
+      var v=rnd(NOTES.length);
+      if(opts.indexOf(v)<0)opts.push(v);
+    }
+    opts=shuffle(opts);
+    card().innerHTML='<p class="sub">Música · Ejercicio '+(done+1)+' de '+total+'</p>'
+      +'<p class="instr">'+(mode==="what"?"¿Qué nota es la marcada con el círculo?":"Tocá la nota <b>"+esc(note.label)+"</b> en el pentagrama")+'</p>'
+      +'<div class="staffwrap">'+staffSVG({showNames:false,highlight:mode==="what"?target:-1})+'</div>'
+      +(mode==="what"
+        ?'<div class="notebtns">'+opts.map(function(i){
+            return '<button class="notebtn" data-i="'+i+'" style="background:'+NOTES[i].color+'">'+NOTES[i].label+'</button>';
+          }).join("")+'</div>'
+        :'<div class="row"><button class="btn blue" id="hearNote">🔊 Escuchar cómo suena</button></div>')
+      +'<div class="statusbox" id="mMsg" style="display:none"></div>'
+      +'<div class="row"><button class="btn violet" id="mHelp">💡 Ayuda</button>'
+      +'<button class="btn grey" id="mBack">← Volver al pentagrama</button></div>';
+    function msg(t){
+      var el=$("mMsg");el.style.display="block";el.textContent=t;speak(t);
+    }
+    speak(mode==="what"?"¿Qué nota es la marcada con el círculo? Tocá su nombre."
+                       :"Tocá la nota "+note.label+" en el pentagrama.");
+    function correct(){
+      solved=true;done++;playNote(note.f);sfx("good");addStars(1);
+      msg(praise()+" Es el "+note.label+", que está "+note.where+".");
+      setTimeout(function(){
+        if(done>=total){
+          finishGame("¡Conocés las notas!",
+            "Reconociste las notas del pentagrama: do, re, mi, fa, sol, la, si y do agudo.",
+            "¡Conocés las notas del pentagrama! Do, re, mi, fa, sol, la, si, do.",
+            function(){musicMenu()});
+        }else round();
+      },1700);
+    }
+    function wrong(i){
+      sfx("bad");
+      msg("Casi: esa es el "+NOTES[i].label+". Buscá el "+note.label+": está "+note.where+". Probá otra vez, sin apuro.");
+    }
+    wireStaff(function(i){
+      if(solved)return;
+      playNote(NOTES[i].f);
+      if(mode==="touch"){
+        if(i===target)correct();else wrong(i);
+      }else{
+        msg("Esa nota es el "+NOTES[i].label+". Ahora tocá el nombre de la nota marcada.");
+      }
+    });
+    if(mode==="what"){
+      card().querySelectorAll(".notebtn").forEach(function(b){
+        b.onclick=function(){
+          if(solved)return;
+          var i=+b.getAttribute("data-i");
+          if(i===target){b.classList.add("good");correct()}
+          else{b.classList.add("bad","shake");wrong(i)}
+        };
+      });
+    }
+    if($("hearNote"))$("hearNote").onclick=function(){playNote(note.f);speak("Así suena el "+note.label)};
+    $("mHelp").onclick=function(){
+      msg("💡 El "+note.label+" está "+note.where+". Contá las líneas desde abajo: mi, sol, si, re, fa.");
+    };
+    $("mBack").onclick=function(){sfx("click");musicMenu()};
+  }
+  round();
+}
+
+
+/* ============================================================
+   CUENTOS PARA ESCUCHAR: 100 cuentos cortos.
+   Clásicos infantiles de dominio público recontados con palabras
+   propias y versiones suaves para 6 años, más cuentos originales.
+   ============================================================ */
+var CUENTOS=[
+["Blancanieves","🍎","clasico","Blancanieves era una princesa buena que vivía con una reina celosa de su belleza. Un día escapó al bosque y encontró una casita donde vivían siete enanitos trabajadores. Ellos la recibieron con cariño y ella los ayudó a ordenar y cocinar. La reina mala le ofreció una manzana envenenada y Blancanieves se durmió profundamente. Un príncipe amable llegó, la manzana salió de su boca y ella despertó sonriendo. Desde entonces vivió feliz, rodeada de amigos que la querían de verdad."],
+["Los tres cerditos","🐷","clasico","Tres cerditos hermanos decidieron construir cada uno su casa. El primero la hizo de paja, el segundo de palitos y el tercero, que era muy trabajador, de ladrillos. Un lobo sopló y sopló: la casa de paja cayó, la de palitos también, y los cerditos corrieron a la casa de ladrillos. El lobo sopló con todas sus fuerzas, pero esa casa no se movió. Cansado, el lobo se fue lejos y los tres hermanos vivieron juntos y seguros, aprendiendo que el trabajo bien hecho protege."],
+["Caperucita Roja","🧺","clasico","Caperucita Roja llevaba una canasta con comida para su abuela enferma. En el bosque, un lobo le preguntó a dónde iba y luego corrió a la casa de la abuela. Cuando Caperucita llegó, notó algo raro: «¡Qué orejas tan grandes tenés!». Un leñador que pasaba escuchó los gritos, entró y ahuyentó al lobo, que salió corriendo y no volvió. La abuela salió sana de su escondite, comieron juntas y Caperucita aprendió a no hablar con desconocidos y a ir siempre por el camino indicado."],
+["Cenicienta","👠","clasico","Cenicienta vivía con su madrastra y sus hermanastras, que la hacían trabajar todo el día. Una noche hubo un baile en el palacio y su hada madrina la ayudó con un vestido hermoso y unos zapatos de cristal, con la condición de volver antes de medianoche. Bailó con el príncipe, pero al sonar las doce salió corriendo y perdió un zapato. El príncipe buscó a la dueña del zapato por todo el reino hasta encontrarla. Cenicienta se casó con él y, con su buen corazón, perdonó a su familia."],
+["La Bella Durmiente","🌹","clasico","Cuando nació la princesa Aurora, las hadas le regalaron belleza, bondad y una voz dulce. Un hada enojada lanzó un hechizo: al cumplir dieciséis años se pincharía con una rueca y dormiría cien años. Así sucedió, y todo el castillo durmió con ella, rodeado de rosas. Pasado el tiempo, un príncipe valiente atravesó el jardín de espinas, llegó hasta la princesa y ella despertó. Todo el castillo despertó también, y celebraron con una gran fiesta llena de música y alegría."],
+["Hansel y Gretel","🍬","clasico","Hansel y Gretel eran dos hermanos que se perdieron en el bosque. Hansel había dejado piedritas brillantes en el camino, pero igual llegaron a una casita hecha de dulces y galletitas. Allí vivía una señora mala que quiso encerrarlos. Gretel fue valiente e inteligente: distrajo a la señora, liberó a su hermano y escaparon juntos. Siguiendo las piedritas volvieron a casa, donde su papá los abrazó llorando de alegría. Desde ese día nunca más se alejaron sin avisar."],
+["Pulgarcito","👦","clasico","Pulgarcito era un nene tan chiquito como un dedo pulgar, pero muy ingenioso. Un día se perdió en el bosque con sus hermanos y subió a un árbol para ver una luz lejana. En la casa de un ogro dormilón, Pulgarcito cambió las coronas de oro de las hijas del ogro por los gorros de sus hermanos, y así escaparon. Después se escondió y logró que el ogro dejara sus botas mágicas, que daban pasos enormes. Con ellas volvió a casa y ayudó a su familia a vivir mejor."],
+["El patito feo","🦢","clasico","En un nido nació un patito distinto: más grande y gris que sus hermanos. Todos se burlaban de él y el patito se fue triste a buscar su lugar. Pasó el otoño y el invierno escondido entre los juncos, con frío y soledad. Cuando llegó la primavera, vio unos cisnes hermosos en el lago y se acercó con miedo. Al mirarse en el agua descubrió que él también era un cisne blanco y elegante. Ya no estaba solo: encontró a su familia y nadó feliz."],
+["El soldadito de plomo","💂","clasico","Un soldadito de juguete, al que le faltaba una pierna, se enamoró de una bailarina de papel. Una noche cayó por la ventana y viajó en un barquito de papel por la calle, pasando muchas aventuras. Un pez grande se lo tragó, pero el pez llegó al mercado y el soldadito volvió a la misma casa de donde había salido. Allí estaba la bailarina esperándolo junto a la ventana. El viento los acercó y desde entonces estuvieron siempre juntos, cuidándose el uno al otro."],
+["La sirenita","🧜‍♀️","clasico","La sirenita vivía en el fondo del mar y soñaba con conocer el mundo de arriba. Una noche de tormenta salvó a un príncipe que había caído de su barco y lo llevó hasta la orilla. Después visitó la playa muchas veces y se hizo amiga del príncipe, ayudándolo a conocer los secretos del mar. Aunque extrañaba a su familia, aprendió que podía querer dos lugares a la vez. Volvió al océano con sus hermanas y, cada tanto, nadaba hasta la costa para saludar a su amigo."],
+["Pinocho","🤥","clasico","Geppetto, un carpintero bueno, talló un muñeco de madera llamado Pinocho, que cobró vida. El muñeco era travieso y cada vez que decía una mentira, la nariz le crecía. Un grillo sabio trataba de aconsejarlo, pero Pinocho se escapó a un teatro y vivió muchas aventuras, hasta terminar dentro de una ballena junto a Geppetto. Allí ayudó a su papá a escapar y prometió portarse bien y estudiar. El hada azul, viendo su buen corazón, lo convirtió en un niño de verdad."],
+["Aladino y la lámpara maravillosa","🪔","clasico","Aladino era un muchacho pobre que encontró una lámpara vieja en una cueva. Al frotarla apareció un genio amable que podía cumplir deseos. Aladino no pidió riquezas solo para él: pidió comida para su mamá, una casa linda y ayuda para los vecinos del barrio. Un mago envidioso quiso robar la lámpara, pero Aladino fue listo y la recuperó. Al final liberó al genio, que se fue feliz a recorrer el mundo, y Aladino se casó con la princesa, querido por todos."],
+["Alí Babá y la cueva del tesoro","🗝️","clasico","Alí Babá era un leñador pobre que un día vio a unos ladrones abrir una cueva secreta diciendo: «¡Ábrete, sésamo!». Cuando se fueron, entró y encontró montañas de oro y joyas. Tomó solo unas monedas para ayudar a su familia y a los vecinos que pasaban hambre. Su hermano codicioso quiso llevarse todo y quedó atrapado, pero Alí Babá lo rescató. Al final compartió el tesoro con todo el pueblo, construyeron una escuela y la cueva quedó cerrada para siempre."],
+["Simbad el marino","⛵","clasico","Simbad era un marinero que amaba viajar por los mares. En uno de sus viajes llegó a una isla que en realidad era el lomo de una ballena dormida, y tuvo que nadar hasta la orilla. En otro viaje conoció un ave gigante llamada roc y se ató a su pata para volar hasta un valle de diamantes. Siempre volvía a casa con historias increíbles y regalos para su familia. Ya viejito, contaba sus aventuras a los niños del puerto, que lo escuchaban con los ojos bien abiertos."],
+["El gato con botas","🐱","clasico","Un molinero dejó a su hijo menor solo un gato. Pero el gato era muy listo: pidió unas botas y una bolsa, y empezó a llevarle regalos al rey diciendo que eran de su amo, el «marqués de Carabás». Después convenció a un ogro rico de convertirse en ratón, y el ogro salió corriendo asustado, dejando su castillo. Cuando el rey vio el castillo y conoció al muchacho, lo aceptó como esposo de la princesa. El gato vivió feliz, con botas nuevas y mucha leche."],
+["Juan y las habichuelas mágicas","🌱","clasico","Juan cambió su vaca por unas habichuelas mágicas que crecieron hasta tocar las nubes. Subió por el tallo gigante y llegó al castillo de un ogro que tenía una gallina que ponía huevos de oro. Juan tomó la gallina para ayudar a su mamá, pero el ogro lo persiguió bajando por el tallo. Juan llegó abajo y cortó la planta, que cayó con un gran ruido, y el ogro quedó arriba sin poder bajar. Con los huevos de oro, Juan y su mamá vivieron tranquilos y ayudaron a sus vecinos."],
+["Ricitos de Oro y los tres osos","🐻","clasico","Ricitos de Oro entró a una casita en el bosque donde vivían tres osos. Probó la sopa del oso grande: muy caliente. La de la osa: muy fría. La del osito: ¡perfecta, y se la comió toda! Después probó las sillas y rompió la del osito, y se durmió en su camita. Cuando los osos volvieron, Ricitos se despertó asustada, pidió perdón y salió corriendo a su casa. Aprendió que no hay que entrar a casas ajenas sin permiso ni tocar las cosas de otros."],
+["La liebre y la tortuga","🐢","clasico","Una liebre muy rápida se burlaba de la tortuga por caminar despacio. La tortuga la desafió a una carrera y todos los animales fueron a mirar. La liebre salió corriendo y, segura de ganar, se acostó a dormir una siesta bajo un árbol. La tortuga caminó y caminó sin parar, paso a paso, hasta cruzar la meta. Cuando la liebre despertó, ya era tarde. La tortuga ganó y enseñó a todos que con paciencia y constancia se llega lejos."],
+["La cigarra y la hormiga","🐜","clasico","Durante el verano, la cigarra cantaba todo el día mientras la hormiga guardaba comida en su hormiguero. «¿Para qué trabajás tanto?», se reía la cigarra. Pero llegó el invierno, con frío y sin comida, y la cigarra fue a pedir ayuda. La hormiga, que era buena, la dejó entrar y compartió su comida, pero le dijo: «El próximo verano, cantá un rato y guardá otro rato». La cigarra aprendió la lección y desde entonces cantó y trabajó, y el invierno ya no la asustó."],
+["El león y el ratón","🦁","clasico","Un león atrapó a un ratoncito que le pidió perdón y le prometió ayudarlo algún día. El león se rió, pero lo dejó ir. Tiempo después, el león cayó en una red de cazadores y rugía sin poder salir. El ratón escuchó los rugidos, corrió hasta allí y mordió las cuerdas con sus dientitos hasta liberarlo. El león le agradeció emocionado. Así aprendió que hasta el más chiquito puede ayudar al más grande, y que la bondad siempre vuelve."],
+["El zorro y las uvas","🦊","clasico","Un zorro hambriento vio unas uvas jugosas colgando de una parra muy alta. Saltó una vez, saltó dos veces, saltó con todas sus fuerzas, pero no alcanzó ni una. Cansado y enojado, se fue diciendo: «Seguro están verdes y ácidas, ni las quería». Pero en el fondo sabía que sí las quería. Es fácil decir que algo no nos gusta cuando no lo podemos conseguir. Mejor es pedir ayuda o buscar una escalera, como haría un zorro más sabio."],
+["El pastor y el lobo","🐑","clasico","Un pastor cuidaba ovejas cerca del pueblo y se aburría. Para divertirse gritó: «¡Viene el lobo!», y los vecinos corrieron a ayudarlo, pero era mentira. Lo hizo otra vez y todos se enojaron. Un día el lobo vino de verdad y el pastor gritó con todas sus fuerzas, pero nadie le creyó. El lobo asustó a las ovejas y se escaparon al bosque. El pastor tuvo que buscarlas una por una y aprendió que quien miente pierde la confianza de los demás."],
+["La gallina de los huevos de oro","🥚","clasico","Un granjero tenía una gallina especial que cada día ponía un huevo de oro. Con eso vivía tranquilo y contento. Pero un día pensó: «Si la abro, saco todo el oro junto y seré rico de una vez». Hizo esa tontería y descubrió que adentro no había nada: la gallina era como todas. Se quedó sin gallina y sin huevos de oro. Aprendió, muy triste, que la ambición hace perder lo que ya tenemos. Quien cuida lo suyo con paciencia, siempre tiene."],
+["Los músicos de Bremen","🎺","clasico","Un burro viejo, un perro cansado, un gato sin dientes y un gallo madrugador decidieron ir a la ciudad de Bremen para ser músicos. En el camino vieron una casa con luz donde unos ladrones contaban un tesoro robado. Los cuatro se subieron uno sobre otro junto a la ventana y cantaron todos a la vez: ¡rebuzno, ladrido, maullido y quiquiriquí! Los ladrones salieron corriendo del susto. Los animales se quedaron en la casa, devolvieron el tesoro a sus dueños y vivieron felices haciendo música."],
+["El flautista de Hamelín","🪈","clasico","La ciudad de Hamelín estaba llena de ratas que se comían la comida. Un flautista de ropa colorida prometió llevárselas si le pagaban. Tocó una melodía mágica y todas las ratas lo siguieron bailando hasta el río, donde se alejaron nadando para siempre. Pero el alcalde no quiso pagarle lo prometido. El flautista, enojado, tocó otra melodía y los niños lo siguieron hasta una montaña. Al final el alcalde pagó y pidió perdón, y los niños volvieron a casa. Cumplir las promesas es importante."],
+["La princesa y el guisante","🫛","clasico","Un príncipe buscaba una princesa de verdad para casarse. Una noche de tormenta llegó al castillo una muchacha empapada que decía ser princesa. La reina, para probarla, puso un guisante debajo de veinte colchones y veinte mantas. A la mañana siguiente, la muchacha dijo que había dormido pésimo por algo duro bajo la cama. Solo una princesa verdadera podía sentir un guisante tan lejos. El príncipe se casó con ella y el guisante quedó guardado en el museo del reino."],
+["El traje nuevo del emperador","👑","clasico","Dos pícaros le dijeron al emperador que tejían una tela mágica invisible para los tontos. El emperador, por vanidad, les pagó mucho oro y fingió ver el traje, aunque no había nada. Todos en el palacio fingían verlo también. El día del desfile, el emperador salió sin ropa, y un niño gritó: «¡Pero si no lleva nada puesto!». Todos se rieron y el emperador entendió su error. Desde entonces escuchó más a los niños, que dicen la verdad sin miedo."],
+["Rapunzel","💇‍♀️","clasico","Rapunzel vivía encerrada en una torre alta sin puerta, con un pelo larguísimo y dorado. Una bruja subía trepando por su pelo, llamándola: «Rapunzel, soltá tu pelo». Un príncipe escuchó su canto, descubrió el secreto y subió a visitarla. Juntos planearon escapar: Rapunzel tejió una escalera con cintas de seda que el príncipe le llevaba. Una noche bajaron, corrieron lejos de la torre y vivieron libres y felices en un reino donde nadie encerraba a nadie."],
+["La reina de las nieves","❄️","clasico","Kay y Gerda eran dos amigos inseparables. Un día, la Reina de las Nieves se llevó a Kay a su palacio de hielo y su corazón se volvió frío. Gerda salió a buscarlo, cruzando ríos, bosques y jardines, ayudada por un reno y una niña valiente. Cuando por fin lo encontró, lo abrazó llorando de alegría, y sus lágrimas calientes derritieron el hielo del corazón de Kay. Volvieron a casa de la mano, porque el amor de una amiga verdadera puede derretir hasta el invierno más frío."],
+["El enano saltarín","🧙","clasico","Una muchacha prometió a un enano mágico entregarle lo que más quisiera si la ayudaba a hilar paja y convertirla en oro. El enano lo hizo tres noches, pero cuando ella fue reina y tuvo un bebé, no quiso cumplir. El enano le dio una oportunidad: si adivinaba su nombre en tres días, quedaba libre. Un mensajero lo escuchó cantar en el bosque: «Me llamo Rumpelstiltskin». La reina lo dijo, el enano se enojó, zapateó y se fue para siempre. Hay que pensar bien antes de prometer."],
+["La ratita presumida","🐭","clasico","Una ratita muy coqueta barría su puerta cuando encontró una moneda de oro. Se compró un lazo rojo y se sentó a esperar pretendientes. Pasó un gallo, un perro, un gato y un cerdo, pero a todos les preguntó cómo harían de noche y ninguno le gustó. Al final llegó el ratón Pérez, que le prometió dormir calladito y cuidarla. La ratita aceptó contenta y se casaron con una fiesta de quesos y nueces. Elegir con calma y escuchar bien es la mejor manera."],
+["El zapatero y los duendes","👞","clasico","Un zapatero pobre dejó unas piezas de cuero cortadas sobre la mesa y se fue a dormir. A la mañana siguiente encontró unos zapatos perfectos ya terminados. Pasó varias noches seguidas y vendió los zapatos, mejorando su vida. Una noche se escondió y vio a dos duendecitos desnudos trabajando felices. Para agradecerles, les cosió ropitas y zapatitos pequeños. Los duendes, contentos con su regalo, bailaron y se fueron a ayudar a otros. La gratitud es el mejor pago."],
+["La lechera","🥛","clasico","Una lechera llevaba un balde de leche en la cabeza camino al mercado, soñando despierta: «Vendo la leche, compro huevos, nacen pollitos, los vendo y compro un vestido nuevo, y todos me van a admirar». De tanto soñar, movió la cabeza con orgullo y el balde cayó: la leche se derramó por el suelo. Se quedó sin leche, sin huevos y sin vestido. Soñar está bien, pero hay que mirar por dónde caminamos y cuidar lo que ya tenemos."],
+["El viento y el sol","☀️","clasico","El viento y el sol discutían quién era más fuerte. Vieron a un viajero con una capa y apostaron quién lograba quitársela. El viento sopló con todas sus fuerzas, pero el viajero se agarró la capa más fuerte todavía. Después el sol brilló suave y calentito, y el viajero, con calor, se quitó la capa solo y se sentó a la sombra. El sol ganó la apuesta y enseñó que la amabilidad y la calma consiguen más que la fuerza y los gritos."],
+["La zorra y la cigüeña","🦩","clasico","La zorra invitó a la cigüeña a comer y le sirvió sopa en un plato playo: la cigüeña, con su pico largo, no pudo tomar ni una gota, y la zorra se rió. Días después, la cigüeña invitó a la zorra y sirvió la comida en una jarra alta y angosta: la zorra no pudo meter el hocico. «Así como trataste, te trataron», dijo la cigüeña. La zorra pidió perdón y aprendió a pensar en los demás antes de hacer una broma."],
+["El ratón de campo y el ratón de ciudad","🏙️","clasico","El ratón de ciudad invitó a su primo del campo a una cena de lujo: quesos finos, tortas y dulces. Pero en plena cena apareció un gato enorme y tuvieron que esconderse temblando. Después vino el perro y otra vez a correr. El ratón de campo volvió a su casa y comió su comida sencilla en paz, bajo las estrellas. «Prefiero comer poco y tranquilo», dijo, «que banquetes con miedo». La tranquilidad vale más que el lujo."],
+["Los tres cabritos","🐐","clasico","Tres cabritos hermanos querían cruzar un puente para comer el pasto verde del otro lado, pero bajo el puente vivía un trol gruñón. El cabrito chiquito cruzó primero: «Esperá al que viene atrás, es más grande», dijo, y el trol lo dejó pasar. Lo mismo hizo el mediano. Cuando cruzó el cabrito grande, el trol saltó al puente, pero el cabrito lo empujó con sus cuernos y el trol cayó al río y se fue nadando lejos. Los tres comieron pasto tranquilos y felices."],
+["La gallinita roja","🌾","clasico","La gallinita roja encontró unos granos de trigo y preguntó: «¿Quién me ayuda a sembrar?». «Yo no», dijo el gato. «Yo no», dijo el perro. «Yo no», dijo el pato. La gallinita sembró sola, cuidó sola, cosechó sola e hizo el pan sola. Cuando el pan salió dorado y rico del horno, todos quisieron comer. «El que no ayudó, no come», dijo la gallinita, y compartió el pan con sus pollitos. La próxima vez, todos ayudaron desde el principio."],
+["El nabo gigante","🥕","clasico","Un abuelo plantó un nabo que creció y creció hasta hacerse gigante. Tiró y tiró, pero no salía. Llamó a la abuela: tiraron juntos y nada. Vino la nieta, después el perro, después el gato y por último el ratoncito más chiquito. Todos tiraron a la vez, contando «uno, dos, ¡tres!», y el nabo salió de golpe y todos cayeron sentados riendo. Esa noche cenaron sopa de nabo entre todos. Hasta la ayuda más pequeña cuenta cuando trabajamos juntos."],
+
+["La tortuga que llevaba una biblioteca","🐢","original","La tortuga Martina llevaba sobre su caparazón una biblioteca pequeña, con cuentos para todos los animales del monte. Caminaba despacio, pero llegaba siempre. Cada tarde, los pájaros, los conejos y hasta el zorro se sentaban en ronda a escuchar una historia. Un día de lluvia, Martina abrió su paraguas grande y nadie se mojó. «No importa ir despacio», decía, «lo importante es llegar con algo bueno para compartir». Y su biblioteca siguió creciendo, cuento a cuento."],
+["El lapacho que floreció en invierno","🌸","original","En la vereda de la escuela había un lapacho que dormía sin hojas en invierno. Los niños pensaban que estaba triste y le colgaron dibujos de flores de papel para acompañarlo. Una mañana fría, el árbol se despertó cubierto de flores rosadas de verdad, como si hubiera escuchado el cariño. Todos salieron a mirarlo y aplaudieron. La maestra dijo: «A veces, lo que parece dormido solo está juntando fuerzas para florecer». Y el lapacho floreció más lindo que nunca."],
+["Ñandú y la carrera de las nubes","🪶","original","El ñandú Ñande corría tan rápido que quiso hacer una carrera con las nubes. «¡A ver quién llega primero a la laguna!», gritó, y salió disparado levantando polvo. Las nubes avanzaban despacio, pero sin parar, y de paso regaron los campos y dieron sombra a los animales. Ñande llegó primero, cansadísimo y con la lengua afuera. Las nubes llegaron después, frescas y contentas. «Ganaste la carrera», dijeron, «pero nosotros disfrutamos el viaje». Ñande aprendió a correr y también a mirar el cielo."],
+["La chipa que quería viajar","🥯","original","Una chipa redondita y dorada soñaba con conocer el mundo más allá de la panadería. Rodó por la vereda, cruzó la plaza y llegó hasta la terminal, donde un nene la recogió con cuidado. «¡Qué chipa tan viajera!», dijo, y la compartió con su hermana en el colectivo. La chipa no llegó a otro país, pero viajó en manos amigas y fue la merienda más rica del camino. A veces, el mejor viaje es el que se comparte."],
+["El tereré de la amistad","🧉","original","Don Ramón preparaba tereré bajo el mango todas las tardes, pero un día se le acabó el hielo. Su vecina le trajo hielo, otro vecino trajo limón, y una nena trajo hojas de menta de su jardín. El tereré salió más rico que nunca. «Este es el tereré de la amistad», dijo don Ramón, sirviendo la guampa para todos. Desde entonces, cada tarde alguien traía algo: hielo, limón, chipa o una historia. Y la ronda bajo el mango nunca faltó."],
+["Yacaré y el espejo del río","🐊","original","El yacaré Jacinto se miraba en el río y se veía muy serio, con los dientes grandes. Los pececitos le tenían miedo y no querían jugar con él. Un día, Jacinto sonrió despacito y les ofreció llevarlos de paseo sobre su lomo, como un barco tranquilo. Los pececitos subieron uno por uno y cruzaron el río cantando. Desde entonces, el espejo del río le devolvía una sonrisa, y Jacinto entendió que una cara amable abre más puertas que los dientes grandes."],
+["La luciérnaga farolera","✨","original","Luli la luciérnaga tenía la lucecita más pequeña del jardín y se sentía menos que las demás. Una noche sin luna, un grillo viejito se perdió entre las plantas y no encontraba su casa. Luli voló bajito, alumbrando el camino paso a paso, hasta dejarlo en su puerta. «Tu luz es justo la que hacía falta», dijo el grillo. Desde esa noche, Luli fue la farolera del jardín: cada noche guiaba a quien lo necesitaba, orgullosa de su lucecita."],
+["El carpincho salvavidas","🦫","original","Capí el carpincho pasaba las tardes en la orilla de la laguna, tranquilo y observador. Un día, un patito se alejó nadando y la corriente lo empezó a llevar. Capí entró al agua sin apuro, se puso al lado del patito y lo empujó suavemente con el hocico hasta la orilla. La mamá pata le agradeció con un gran abrazo de alas. Desde entonces, los animales lo nombraron salvavidas oficial de la laguna, con una hojita de honor en la cabeza."],
+["La hormiga arquitecta","🐜","original","Hormiga Hilda soñaba con construir un hormiguero con biblioteca, cocina y una sala para contar cuentos. Las demás hormigas se reían: «¡Eso es imposible!». Pero Hilda dibujó los planos en una hoja y empezó de a poco, grano a grano, con ayuda de sus hermanas. Al llegar el invierno, el hormiguero nuevo era el más calentito y lindo del jardín. Y en la sala de cuentos, Hilda contaba cómo los sueños grandes se construyen con pasos chiquitos."],
+["El colibrí mensajero","🐦","original","Picaflor Pipo volaba de flor en flor llevando mensajes: «La rosa dice que mañana florece», «El jazmín manda saludos». Un día, una flor viejita del fondo del jardín estaba triste porque nadie la visitaba. Pipo avisó a todas las flores y organizaron una visita sorpresa, llevando polen y canciones. La flor viejita se puso tan contenta que abrió sus pétalos como hacía años no lo hacía. Llevar buenas noticias, descubrió Pipo, es el mejor trabajo del mundo."],
+["La luna perdió su sombrero","🌙","original","Una noche de viento, la luna perdió su sombrero de nubes y quedó con frío en la cabeza. Las estrellas buscaron por todo el cielo: detrás de la Vía Láctea, entre los planetas, nada. Un nene desde su ventana vio el sombrero enganchado en la punta de un árbol alto y avisó soplando su flauta. El viento, arrepentido, lo subió de vuelta con cuidado. La luna se lo puso, guiñó un ojo y esa noche alumbró más suave que nunca."],
+["El tren de las estrellas","🚂","original","Cada noche, cuando los niños duermen, pasa el tren de las estrellas recogiendo los sueños. En cada vagón viaja un sueño distinto: uno de volar, uno de nadar con delfines, uno de comer helado gigante. El maquinista es un búho con gorra que revisa los boletos: «¿Trajiste tu imaginación?». Una noche, una nena dejó su sueño en la almohada y el tren esperó un ratito más. Porque el tren de las estrellas nunca deja a nadie sin soñar."],
+["La mochila que guardaba abrazos","🎒","original","La mochila de Sofía guardaba cuadernos, lápices y algo más: abrazos. Cada mañana su mamá le ponía uno antes de ir a la escuela. Un día, su amiga estaba triste porque extrañaba a su abuela, y Sofía abrió la mochila y le dio un abrazo guardado. Después le dio otro a la maestra y otro al portero. Al volver a casa, la mochila estaba vacía pero el corazón de Sofía estaba llenísimo. Los abrazos, cuando se comparten, se multiplican."],
+["El paraguas de colores","☂️","original","El paraguas de don Pedro era de todos los colores del arcoíris. Cuando llovía, los vecinos corrían a refugiarse debajo: entraban la vecina con las compras, dos niños, un perrito y hasta un gato. Don Pedro decía que su paraguas crecía con cada persona que ayudaba. Un día de tormenta, todo el barrio llegó seco a la parada del colectivo bajo aquel paraguas enorme. Y cuando salió el sol, el paraguas de colores parecía un arcoíris chiquito en la vereda."],
+["La semilla valiente","🌱","original","Una semillita cayó en una grieta del patio, entre las baldosas. «Ahí no vas a crecer», le dijeron las piedras. Pero la semilla tomó agua de lluvia, buscó el sol con paciencia y empujó, empujó, hasta sacar una hojita verde. Después otra, y otra. Con el tiempo se convirtió en una planta con flores amarillas que alegraba todo el patio. La nena de la casa la regaba cada día. Ser chiquita no impide ser valiente y crecer."],
+["El río que cantaba bajito","🏞️","original","El río Paraguay cantaba bajito entre las piedras, pero nadie lo escuchaba por el ruido de la ciudad. Una abuela se sentó en la orilla con su nieta y le enseñó a escuchar: el agua hacía «glu, glu», las olas «shhh», y los peces saltaban como notas. La nieta cerró los ojos y escuchó la canción completa. Desde entonces, cada domingo iban a escuchar el río. Algunas canciones solo se oyen cuando estamos en silencio y con el corazón tranquilo."],
+["La abuela y el ovillo infinito","🧶","original","La abuela Rosa tenía un ovillo de lana que nunca se acababa. Tejía bufandas para los nietos, mantas para los vecinos y gorritos para los bebés del barrio, y el ovillo seguía igual de grande. «Es porque tejo pensando en cada persona», explicaba. Un invierno muy frío, todo el barrio amaneció con algo tejido por la abuela. Y el ovillo, dicen, todavía sigue en su canasta, esperando a quien necesite un poco de calor y cariño."],
+["El gato que aprendió a nadar","🐱","original","Michi el gato le tenía miedo al agua y miraba la pileta desde lejos. Un verano de mucho calor, su amiga la tortuga le prestó un flotador con forma de pato. Michi metió una patita, después la otra, y de a poco flotó feliz, moviendo la cola como timón. No se convirtió en pez, pero descubrió que probar cosas nuevas, con ayuda y sin apuro, puede ser divertido. Desde entonces, cada tarde de calor, Michi pide su flotador."],
+["La pelota que rodó hasta la plaza","⚽","original","La pelota de Benjamín rodó calle abajo, cruzó la esquina y llegó sola hasta la plaza. Allí la esperaban niños que no tenían pelota y empezaron a jugar. Cuando Benjamín llegó corriendo, en vez de enojarse, se sumó al partido. Jugaron hasta que el sol se escondió y se hicieron amigos. Al día siguiente, Benjamín llevó su pelota a la plaza a propósito. A veces las cosas se pierden para encontrar amigos nuevos."],
+["El perro que cuidaba el jardín","🐶","original","Firulais cuidaba el jardín de la casa: espantaba a los gatos que pisaban las flores y avisaba cuando venía el cartero. Un día encontró un pajarito caído del nido y, en vez de ladrar, se acostó al lado para darle calor hasta que la mamá pájaro volvió. La familia lo vio y le hizo una casita nueva con su nombre. Firulais entendió que cuidar no es solo ladrar fuerte: también es quedarse cerca de quien lo necesita."],
+["La mariposa de alas transparentes","🦋","original","Todas las mariposas del jardín tenían alas de colores, menos Clara, que las tenía transparentes como el vidrio. Clara se escondía avergonzada. Pero un día de sol, la luz atravesó sus alas y dibujó un arcoíris en el suelo. Todos los insectos se acercaron maravillados. «Tus alas dejan pasar la luz», dijo la abeja. Clara voló alto, orgullosa, repartiendo arcoíris por el jardín. Ser distinta, descubrió, era justamente su superpoder."],
+["El búho que tenía miedo a la oscuridad","🦉","original","Búho Bruno tenía un secreto: le daba miedo la oscuridad, justo a él, que debía estar despierto de noche. Una noche, la luciérnaga Luli se ofreció a acompañarlo con su lucecita. Volaron juntos entre los árboles y Bruno descubrió que la noche estaba llena de sonidos lindos: grillos, hojas, un río lejano. De a poco, el miedo se hizo chiquito. Pedir compañía cuando tenemos miedo, aprendió Bruno, es de valientes."],
+["La nube que quería ser almohada","☁️","original","Nube Nubita estaba cansada de viajar por el cielo y soñaba con ser almohada de alguien. Bajó despacito hasta la ventana de una nena que no podía dormir y se acomodó bajo su cabeza, suave y fresquita. La nena durmió toda la noche soñando con ovejas de algodón. Al amanecer, Nubita volvió al cielo contenta. Desde entonces, cuando una nube pasa bajito al atardecer, es Nubita buscando a quién ayudar a dormir."],
+["El sol y la siesta","☀️","original","El sol trabajaba todo el día alumbrando campos, ríos y ciudades. Al mediodía, en Paraguay, el calor era tan fuerte que hasta el sol quería dormir la siesta. Las nubes le hicieron una sombra grande y el pueblo entero descansó: los perros bajo los árboles, la gente en hamacas, los pájaros calladitos. Después de la siesta, el sol volvió más suave y dorado. Descansar un rato, entendió, también es parte de hacer bien el trabajo."],
+["La escoba bailarina","🧹","original","En el rincón de la cocina vivía una escoba que soñaba con bailar. Cada vez que barrían, ella se movía con ritmo: «chis, chas, chis, chas». Una noche de fiesta en la casa, alguien puso música y la escoba bailó sola por el patio, barriendo y girando al compás. Todos aplaudieron y el patio quedó limpísimo. Desde entonces, barrer en esa casa es una fiesta: ponen música y la escoba bailarina hace su show."],
+["El lápiz que dibujaba solo","✏️","original","El lápiz de Emma dibujaba solo cuando ella dormía: dejaba en el cuaderno casas con chimenea, perros con sombrero y flores sonrientes. Emma se despertaba y agregaba los colores. Un día el lápiz dibujó un mapa del tesoro que llevaba hasta el jardín. Emma siguió las pistas y encontró una cajita con semillas y una nota: «Plantá y mirá crecer». El tesoro era un jardín nuevo. La imaginación, cuando trabaja en equipo, hace maravillas."],
+["La caja de los sonidos suaves","🎵","original","En la casa de la abuela había una caja que guardaba sonidos suaves: lluvia en el techo, un gato ronroneando, la risa de un bebé, el viento entre las hojas. Cuando alguien estaba nervioso o triste, abría la caja y escuchaba un ratito. El corazón se le calmaba como por arte de magia. Una tarde, la nieta agregó un sonido nuevo: su propia voz cantando una canción de cuna. La caja, desde entonces, suena todavía más linda."],
+["El barco de papel","⛵","original","Tomás hizo un barco de papel y lo puso en el arroyo después de la lluvia. El barquito navegó esquivando piedras, pasando bajo puentes de palitos y saludando a las ranas. Tomás lo siguió corriendo por la orilla, imaginando que llevaba un tesoro de galletitas para una isla lejana. Al final, el barco llegó a una lagunita y se quedó flotando tranquilo. Tomás volvió a casa con los pies mojados y la cabeza llena de aventuras."],
+["La estrella que bajó a merendar","⭐","original","Una estrellita curiosa bajó del cielo para ver qué era la merienda. Llegó a una casa donde había chipa, cocido con leche y mermelada. La familia le hizo un lugar en la mesa y la estrellita probó todo, brillando de alegría. Contó cómo se ve la Tierra desde arriba: azul, verde y llena de lucecitas. Al anochecer volvió a su lugar en el cielo, pero desde entonces guiña más fuerte sobre esa casa, como diciendo «gracias»."],
+["El zorro cocinero","🦊","original","Zorro Zacarías estaba cansado de que todos le tuvieran miedo, así que abrió una cocinita en el bosque. Cocinaba sopa de verduras, torta de zanahoria y jugo de naranja. Al principio nadie venía, hasta que el conejo probó la sopa y avisó a todos: «¡Está riquísima!». Pronto la cocinita se llenó de animales que compartían la mesa. Zacarías entendió que la mejor manera de hacer amigos es ofrecer algo rico, hecho con cariño."],
+["La rana cantante","🐸","original","Rana Renata cantaba en la laguna cada noche: «croac, croac», con una voz que hacía bailar a los juncos. Los demás animales organizaron un concierto y Renata fue la estrella. Pero una noche se quedó sin voz de tanto cantar. Todos los animales cantaron por ella, cada uno a su manera, y fue el concierto más lindo de todos. Renata aprendió que la música es mejor cuando se comparte, y que descansar la voz también importa."],
+["El mono y los anteojos","🐵","original","Mono Moncho encontró unos anteojos en el camino y se los puso para hacerse el importante. Veía todo borroso y se chocaba con los árboles, pero igual decía: «¡Qué bien veo!». La lechuza, que sí necesitaba anteojos, le explicó que cada uno debe usar lo que le sirve. Moncho se los regaló y la lechuza pudo leer sus libros otra vez. Y Moncho volvió a trepar feliz, viendo perfecto con sus propios ojos."],
+
+["La jirafa que ayudaba a todos","🦒","original","Jirafa Josefina tenía el cuello más largo de la sabana y lo usaba para ayudar: alcanzaba las hojas altas para los animales chiquitos, avisaba si venía una tormenta y rescataba cometas de los árboles. Un día se le quedó una espina en la pata y no podía caminar. Todos los animales a los que había ayudado vinieron a cuidarla, llevándole agua y comida. Josefina sonrió: «Ayudar vuelve, como un abrazo grande». Y se curó rodeada de amigos."],
+["El elefante y la pluma","🐘","original","Elefante Ernesto era enorme y fuerte, pero le tenía miedo a una pluma que le hacía cosquillas en la trompa. Todos se reían hasta que un día la pluma cayó sobre una hormiguita y la tapó por completo. Ernesto, con mucho cuidado y conteniendo la risa, sopló despacito y liberó a la hormiga. «¡Mi héroe!», dijo ella. Ernesto aprendió que ser valiente no es no tener miedo: es ayudar a pesar del miedo, aunque sea con cosquillas."],
+["La abeja que repartía miel","🐝","original","Abeja Anita trabajaba todo el día juntando néctar y haciendo miel en la colmena. Un invierno, el oso estaba resfriado y no tenía nada dulce para su té. Anita le llevó un tarrito de miel y el oso se curó cantando. Después llevó miel a la ardilla, al conejo y a la abuela del bosque. La colmena nunca se quedó sin miel, porque las flores, agradecidas, le daban más néctar que nunca. Compartir hace que todo alcance."],
+["El pingüino que visitó Paraguay","🐧","original","Pingüino Pino viajó desde el hielo hasta Paraguay para conocer el calor. Llegó con bufanda y se la tuvo que sacar enseguida. Los niños le ofrecieron tereré bien frío, sombra bajo el mango y una pileta para chapotear. Pino jugó, rio y aprendió a decir «¡qué calor!». Al volver al hielo, contó a todos que en Paraguay la gente es tan cálida como el sol. Y cada invierno, mandaba una postal con dibujos de pingüinos tomando tereré."],
+["La vaca que contaba nubes","🐮","original","Vaca Violeta contaba nubes en el campo: «Una con forma de barco, dos con forma de oveja, tres...». Las demás vacas pensaban que perdía el tiempo. Pero Violeta avisaba cuando las nubes se ponían grises y venía la lluvia, y todas corrían al galpón a tiempo. También avisaba los días de sol para salir a pastar temprano. Gracias a su costumbre de mirar el cielo, el rebaño siempre estaba preparado. Mirar con atención también es un trabajo importante."],
+["El gallo que se quedó dormido","🐓","original","Gallo Galo cantaba cada mañana para despertar a la granja, pero un día se quedó dormido. El sol salió sin su canto y los animales se despertaron tarde, confundidos. Galo se sintió culpable, pero la gallina le dijo: «Todos merecemos descansar alguna vez». Los animales organizaron turnos para despertar a la granja y Galo pudo dormir tranquilo algunos días. La granja funcionó mejor que nunca, porque el trabajo compartido pesa menos."],
+["La oveja que tejía bufandas","🐑","original","Oveja Olivia tenía la lana más suave del campo y aprendió a tejer con las agujas de la granjera. Tejía bufandas para los corderitos, gorros para los patos y mantitas para los conejos bebés. Cuando llegó el invierno más frío, ningún animal de la granja pasó frío gracias a Olivia. Ella, en cambio, se quedó con la lana cortita y temblando. Entonces todos los animales se acurrucaron alrededor de ella para darle calor. Quien da calor, también lo recibe."],
+["El ratón bibliotecario","🐭","original","Ratón Ramón vivía en la biblioteca del pueblo, entre libros gigantes. De noche leía cuentos a las polillas y a las arañitas, usando una miga de pan como marcador. Un día, una nena dejó olvidado su cuento favorito y estaba muy triste. Ramón lo empujó con todas sus fuerzas hasta la puerta, donde la bibliotecaria lo encontró y se lo devolvió. Nadie supo cómo llegó ahí, pero Ramón sonrió desde su rincón. Los libros, pensó, siempre encuentran a quien los ama."],
+["La paloma cartero","🕊️","original","Paloma Paloma llevaba cartas de un pueblo a otro, volando sobre ríos y campos. Un día llevó una carta muy especial: una abuela le escribía a su nieto que vivía lejos. La paloma voló contra el viento, descansó en un lapacho y siguió hasta entregar la carta. El nieto la leyó llorando de alegría y escribió la respuesta enseguida. Desde entonces, la paloma lleva y trae cartas entre ellos cada semana. Una carta puede abrazar a la distancia."],
+["El sapo que saltaba charcos","🐸","original","Sapo Sapito amaba saltar charcos después de la lluvia: «¡plop!», «¡plop!», de charco en charco. Un día encontró un charco enorme que parecía un lago y dudó. Su amiga la rana le dijo: «Saltá conmigo, juntas es más fácil». Tomaron impulso, saltaron a la vez y cayeron en el medio, riendo y salpicando. No cruzaron el charco, pero se divirtieron como nunca. Algunos charcos no son para cruzar: son para jugar."],
+["La araña tejedora de hamacas","🕷️","original","Araña Amelia tejía telarañas perfectas, pero soñaba con tejer hamacas para que los insectos descansaran. Tejió una hamaca entre dos ramas y el primer cliente fue un escarabajo cansado, que durmió una siesta maravillosa. Después vinieron mariposas, abejas y hasta un pajarito chiquito. Amelia cobraba solo una cosa: que le contaran un cuento mientras descansaban. Así, su hamaca se convirtió en el lugar más feliz del jardín, lleno de historias."],
+["El pez que coleccionaba burbujas","🐠","original","Pez Pecoso coleccionaba burbujas: grandes, chiquitas, con forma de corazón. Las guardaba en una cueva de coral y las miraba brillar. Un día, una tortuga marina estaba triste porque extrañaba a su familia. Pecoso le regaló su burbuja más linda, que subió hasta la superficie llevando un mensaje de amor. La tortuga sonrió por primera vez en semanas. Pecoso entendió que las colecciones más lindas son las que se comparten."],
+["La gallina que puso un huevo de colores","🐔","original","Gallina Gala puso un huevo con manchas de colores y toda la granja vino a verlo. «¡Es mágico!», decían. Gala lo cuidó con cariño, y cuando se abrió, salió un pollito amarillo común y corriente, pero con una plumita de cada color en la cola. Era el pollito más alegre de la granja y todos lo querían. Gala estaba orgullosa: no hacía falta ser mágico para ser especial; alcanzaba con ser uno mismo."],
+["El caballo que trotaba despacio","🐴","original","Caballo Camilo trotaba despacio y los demás caballos se burlaban: «¡Apurate, tortuga!». Pero Camilo notaba cosas que los otros no veían: flores escondidas, un nido caído, una nena que había perdido su muñeca en el camino. Un día, en una excursión, Camilo encontró el camino de vuelta siguiendo las huellas con calma, mientras los apurados se perdían. Desde entonces, todos querían trotar al lado de Camilo. Ir despacio también es una manera de llegar lejos."],
+["La cabra y la campanita","🐐","original","Cabra Camila llevaba una campanita que sonaba «tilín, tilín» cuando caminaba por la montaña. Un día de niebla, el rebaño se perdió entre las piedras. Camila se quedó quieta y tocó su campanita sin parar, hasta que el pastor escuchó el sonido y encontró a todas las cabras. «Tu campanita nos salvó», dijo el pastor, y le dio la mejor alfalfa. A veces, la voz más chiquita es la que guía a todos de vuelta a casa."],
+["El oso que compartía su miel","🐻","original","Oso Osvaldo guardaba tarros de miel en su cueva para todo el invierno. Un día de nieve, los animales del bosque no tenían comida y tocaron su puerta. Osvaldo dudó un momento, pero abrió y compartió su miel con todos, en té caliente y en tostadas. La cueva se llenó de risas y el invierno pareció más corto. Al llegar la primavera, las abejas le regalaron el doble de miel. Compartir en los días difíciles hace amigos para siempre."],
+["La ardilla y las nueces del invierno","🐿️","original","Ardilla Ardi guardaba nueces todo el otoño en el hueco de un árbol. Contaba: «Una para mí, una para el invierno, una por si acaso». Cuando llegó el frío, un pajarito sin comida tocó su puerta. Ardi compartió sus nueces y el pajarito le cantó canciones todo el invierno para agradecerle. Al llegar la primavera, del hueco del árbol brotó una plantita de las nueces olvidadas. Guardar está bien, y compartir está mejor."],
+["El castor constructor de puentes","🦫","original","Castor Casimiro construía puentes de troncos sobre el arroyo para que los animales cruzaran sin mojarse. Primero hizo uno para los conejos, después uno ancho para los ciervos y uno con baranda para los más chiquitos. Un día de crecida, el agua casi se lleva el puente grande, pero todos los animales ayudaron a sostenerlo. Casimiro entendió que los puentes más fuertes no son de madera: son los que construimos entre todos."],
+["Abi y el jardín de las palabras","🌻","original","Abi plantó en su jardín unas semillas especiales que le regaló su maestra: semillas de palabras. Cada día las regaba leyendo en voz alta: «mamá», «sol», «luna», «amigo». De a poco brotaron flores con letras en los pétalos. Cuando Abi leía una palabra nueva, una flor se abría. Al final del año, su jardín estaba lleno de colores y Abi leía cuentos enteros a su familia. Leer un poquito cada día hace florecer la imaginación."],
+["Rafa y el mapa de las estrellas","🔭","original","Rafa tenía un mapa del cielo y cada noche buscaba las constelaciones desde el patio. Una noche le enseñó a su hermana a encontrar la Cruz del Sur y le contó que los viajeros de antes se guiaban con las estrellas. Abi dibujó las estrellas con tiza en el suelo y jugaron a viajar de planeta en planeta. Antes de dormir, Rafa guardó su mapa y dijo: «El cielo es el libro más grande». Y soñó con cohetes y planetas de colores."],
+["La familia que hizo una huerta","🥬","original","La familia de Lucía decidió hacer una huerta en el patio: papá preparó la tierra, mamá sembró tomates, Lucía plantó lechugas y el abuelo cuidó las zanahorias. Cada día regaban y miraban crecer las plantitas. Cuando llegó la cosecha, hicieron una ensalada gigante y convidaron a los vecinos. «Sabe más rico porque lo hicimos juntos», dijo Lucía. Y guardaron semillas para la próxima siembra, porque una huerta también siembra paciencia."],
+["El mercado de los colores","🍊","original","En el mercado del barrio, cada puesto tenía un color: naranjas anaranjadas, tomates rojos, lechugas verdes, berenjenas violetas y limones amarillos. Una nena llamada Clara recorría los puestos nombrando los colores en voz alta, como si pintara con palabras. El verdulero le regaló una manzana y le dijo: «Vos hacés que el mercado se vea más lindo». Clara volvió a casa con la bolsa llena y la cabeza llena de colores. Mirar con atención convierte lo común en un cuadro."],
+["La biblioteca de la plaza","📚","original","En la plaza del barrio pusieron una biblioteca chiquita, como una casita de madera llena de cuentos. La regla era simple: llevás un libro y dejás otro. Los niños dejaban cuentos con dibujos y los abuelos dejaban historias de antes. Una tarde, un nene encontró en un libro una nota que decía: «Este cuento me hizo reír mucho. ¡Que te haga reír a vos también!». Desde entonces, todos dejan notitas en los libros. Compartir historias multiplica la alegría."],
+["El cumpleaños de la tortuga centenaria","🎂","original","La tortuga Teodora cumplió cien años y todo el barrio preparó su fiesta. Los niños hicieron guirnaldas, las abuelas hornearon tortas y el coro de pájaros cantó. Teodora llegó despacito, como siempre, y sopló las velitas una por una, sin apuro. «¿Cuál es tu secreto para vivir tanto?», le preguntaron. «Caminar tranquila, comer ensalada y tener amigos», respondió. Y bailó un vals lento con el carpincho, mientras todos aplaudían."],
+["La lluvia que llenó los baldes","🌧️","original","Después de muchos días de calor, por fin llovió. Los niños pusieron baldes en el patio para juntar agua y regar las plantas. La lluvia cantaba en el techo y hacía ríos chiquitos en la vereda. Cuando paró, el aire olía a tierra mojada y salió un arcoíris enorme. Regaron la huerta, lavaron las bicicletas y dejaron un balde para los pájaros. La lluvia, cuando llega después de esperar, se siente como un regalo."],
+["El viento que ordenaba las hojas","🍃","original","El viento de otoño jugaba a ordenar las hojas caídas: las amarillas en un montón, las rojas en otro, las marrones en otro. Los niños del parque lo miraban y después saltaban sobre los montones, desordenando todo entre risas. El viento no se enojaba: volvía a ordenarlas, como un juego sin fin. «Ordenar y desordenar», soplaba contento, «es mi manera de jugar». Y el parque entero olía a otoño y a diversión."],
+["La hamaca bajo el mango","🌳","original","Bajo el mango grande de la casa de la abuela colgaba una hamaca paraguaya de colores. Allí se dormía la siesta, se leían cuentos y se miraban las nubes pasar. Un día, la hamaca sostuvo a toda la familia junta: abuela, mamá, papá y dos niños, balanceándose despacito. «Esta hamaca guarda los mejores momentos», dijo la abuela. Y era verdad: cada siesta, cada cuento y cada risa quedaban tejidos entre sus hilos de colores."],
+["El mango más dulce del barrio","🥭","original","El mango de don José era famoso en todo el barrio: grande, dorado y dulcísimo. Cuando maduraba, don José no lo vendía: lo cortaba en pedazos y convidaba a los niños que pasaban. «Un mango compartido sabe el doble», decía. Los niños, agradecidos, le ayudaban a barrer la vereda y a regar las plantas. Así, el mango más dulce del barrio también era el más querido, porque su dulzura se repartía entre todos."],
+["El faro que guiaba barquitos","🗼","original","En la orilla del río había un faro chiquito que alumbraba el camino de los barquitos de noche. Su luz giraba despacio: «aquí estoy, por aquí es seguro». Una noche de niebla, un barquito de pescadores se perdió y el faro brilló más fuerte que nunca hasta guiarlo a la orilla. Los pescadores le dejaron flores en la puerta. El faro siguió alumbrando cada noche, orgulloso de su trabajo: ayudar a otros a llegar a casa."],
+];
+
+/* ---------- pantalla de cuentos ---------- */
+var storyToken=0,storyState=null;
+function storyStop(){
+  storyToken++;
+  if("speechSynthesis" in window)speechSynthesis.cancel();
+  storyState=null;
+}
+function cuentosMenu(filter){
+  storyStop();
+  filter=filter||"todos";
+  $("gameTitle").textContent="📖 Cuentos para escuchar";
+  var list=CUENTOS.map(function(c,i){return {c:c,i:i}})
+    .filter(function(x){return filter==="todos"||x.c[2]===filter});
+  card().innerHTML='<p class="instr">📖 '+CUENTOS.length+' cuentos para escuchar</p>'
+    +'<p class="sub">Clásicos como Blancanieves y Los tres cerditos, y muchos cuentos más. Tocá uno y escuchalo con la voz.</p>'
+    +'<div class="row"><button class="btn pink" id="storyRandom" style="font-size:22px">🎲 ¡Un cuento al azar!</button></div>'
+    +'<div class="chips">'
+    +'<button class="chip" data-f="todos" '+(filter==="todos"?'style="background:#ff5d8f;color:#fff"':"")+'>Todos ('+CUENTOS.length+')</button>'
+    +'<button class="chip" data-f="clasico" '+(filter==="clasico"?'style="background:#ff5d8f;color:#fff"':"")+'>Clásicos</button>'
+    +'<button class="chip" data-f="original" '+(filter==="original"?'style="background:#ff5d8f;color:#fff"':"")+'>Cuentos nuevos</button>'
+    +'</div>'
+    +'<input id="storySearch" type="search" placeholder="🔍 Buscar un cuento…" aria-label="Buscar un cuento" '
+    +'style="width:100%;font-family:inherit;font-size:20px;font-weight:700;padding:14px 16px;border:4px solid #dbe4ff;border-radius:18px;margin:6px 0 12px;color:var(--ink)">'
+    +'<div class="storylist" id="storyList">'
+    +list.map(function(x){
+        return '<button class="storybtn" data-i="'+x.i+'" data-title="'+esc(x.c[0].toLowerCase())+'">'
+          +'<span class="se">'+x.c[1]+'</span><span class="st">'+esc(x.c[0])+'</span>'
+          +'<span class="sc">'+(x.c[2]==="clasico"?"Clásico":"Cuento nuevo")+'</span></button>';
+      }).join("")
+    +'</div>'
+    +'<p class="sub" id="storyNone" style="display:none">No encontré ese cuento. Probá con otra palabra.</p>';
+  speak("Cuentos para escuchar. Hay "+CUENTOS.length+" cuentos. Tocá uno, o pedí uno al azar.");
+  $("storyRandom").onclick=function(){sfx("click");openStory(rnd(CUENTOS.length))};
+  card().querySelectorAll("[data-f]").forEach(function(b){
+    b.onclick=function(){sfx("click");cuentosMenu(b.getAttribute("data-f"))};
+  });
+  card().querySelectorAll(".storybtn").forEach(function(b){
+    b.onclick=function(){sfx("click");openStory(+b.getAttribute("data-i"))};
+  });
+  $("storySearch").addEventListener("input",function(){
+    var q=this.value.trim().toLowerCase(),visible=0;
+    card().querySelectorAll(".storybtn").forEach(function(b){
+      var showIt=!q||b.getAttribute("data-title").indexOf(q)>=0;
+      b.style.display=showIt?"":"none";
+      if(showIt)visible++;
+    });
+    $("storyNone").style.display=visible?"none":"block";
+  });
+}
+function storySentences(text){
+  var parts=text.match(/[^.!?]+[.!?]+["»]?/g);
+  return parts?parts.map(function(s){return s.trim()}):[text];
+}
+function openStory(idx){
+  storyStop();
+  var c=CUENTOS[idx],sentences=storySentences(c[3]);
+  var token=++storyToken;
+  storyState={idx:idx,sentences:sentences,pos:-1,playing:false,paused:false,token:token};
+  $("gameTitle").textContent="📖 "+c[0];
+  card().innerHTML='<div class="pic" style="font-size:76px">'+c[1]+'</div>'
+    +'<p class="instr" style="font-size:clamp(26px,7vw,36px)">'+esc(c[0])+'</p>'
+    +'<p class="sub">'+(c[2]==="clasico"?"Cuento clásico":"Cuento nuevo")+' · cuento '+(idx+1)+' de '+CUENTOS.length+'</p>'
+    +'<div class="row" style="margin:12px 0">'
+    +'<button class="btn green" id="storyPlay" style="font-size:22px">▶ Escuchar el cuento</button>'
+    +'<button class="btn orange" id="storyPause" disabled>⏸ Pausar</button>'
+    +'<button class="btn grey" id="storyStopBtn" disabled>⏹ Parar</button>'
+    +'</div>'
+    +'<div class="storytext" id="storyText">'
+    +sentences.map(function(s,i){return '<span class="sent" data-s="'+i+'">'+esc(s)+'</span> '}).join("")
+    +'</div>'
+    +'<div class="row" style="margin-top:16px">'
+    +'<button class="btn blue" id="storyAgain">🎲 Otro al azar</button>'
+    +'<button class="btn violet" id="storyListBtn">📚 Ver todos los cuentos</button>'
+    +'</div>'
+    +'<p class="sub" style="margin-top:10px">La oración que se escucha se pinta de amarillo. Podés seguirla con el dedo.</p>';
+  function highlight(pos){
+    card().querySelectorAll(".sent").forEach(function(el){
+      el.classList.toggle("now",+el.getAttribute("data-s")===pos);
+    });
+    var cur=card().querySelector(".sent.now");
+    if(cur)cur.scrollIntoView({behavior:"smooth",block:"center"});
+  }
+  function setButtons(){
+    var st=storyState;
+    $("storyPlay").textContent=st&&st.playing?(st.paused?"▶ Seguir":"🔊 Escuchando…"):"▶ Escuchar el cuento";
+    $("storyPause").disabled=!(st&&st.playing);
+    $("storyPause").textContent=st&&st.paused?"▶ Seguir":"⏸ Pausar";
+    $("storyStopBtn").disabled=!(st&&st.playing);
+  }
+  function speakFrom(pos){
+    var st=storyState;
+    if(!st||st.token!==token)return;
+    if(pos>=sentences.length){
+      st.playing=false;st.paused=false;st.pos=-1;
+      highlight(-1);setButtons();addStars(2);sfx("good");
+      toast("🌙 Fin del cuento. ¡Que sueñes lindo!");
+      return;
+    }
+    st.pos=pos;highlight(pos);
+    var u=new SpeechSynthesisUtterance(sentences[pos]);
+    u.lang="es-ES";u.rate=0.88;u.pitch=1.05;
+    var vs=speechSynthesis.getVoices();
+    for(var i=0;i<vs.length;i++){
+      if(/^es/i.test(vs[i].lang)){u.voice=vs[i];if(/es[-_](ES|MX|AR|PY)/i.test(vs[i].lang))break}
+    }
+    st.currentUtt=u;
+    u.onend=function(){
+      if(storyState&&storyState.currentUtt===u&&storyState.token===token&&storyState.playing&&!storyState.paused)
+        speakFrom(pos+1);
+    };
+    u.onerror=function(){
+      if(storyState&&storyState.currentUtt===u&&storyState.token===token&&storyState.playing){
+        storyState.playing=false;storyState.paused=false;storyState.pos=-1;
+        highlight(-1);setButtons();
+        toast("La voz no está disponible en este aparato. Podés leer el cuento en la pantalla 📖");
+      }
+    };
+    speechSynthesis.speak(u);
+  }
+  $("storyPlay").onclick=function(){
+    if(!("speechSynthesis" in window)){toast("Este aparato no tiene voz para leer 😢");return}
+    var st=storyState;
+    if(st.playing&&st.paused){
+      st.paused=false;speechSynthesis.resume();setButtons();return;
+    }
+    if(st.playing)return;
+    speechSynthesis.cancel();
+    st.playing=true;st.paused=false;setButtons();
+    speakFrom(0);
+  };
+  $("storyPause").onclick=function(){
+    var st=storyState;
+    if(!st||!st.playing)return;
+    if(st.paused){st.paused=false;speechSynthesis.resume()}
+    else{st.paused=true;speechSynthesis.pause()}
+    setButtons();
+  };
+  $("storyStopBtn").onclick=function(){
+    var st=storyState;
+    if(st){st.playing=false;st.paused=false;st.pos=-1}
+    if("speechSynthesis" in window)speechSynthesis.cancel();
+    highlight(-1);setButtons();
+  };
+  $("storyAgain").onclick=function(){
+    var next;
+    do{next=rnd(CUENTOS.length)}while(next===idx);
+    sfx("click");openStory(next);
+  };
+  $("storyListBtn").onclick=function(){sfx("click");cuentosMenu()};
+  setButtons();
+}
+
+
 /* ============ MENÚ PRINCIPAL ============ */
 var MENU=[
  {ic:"🎲",t:"Ludo de las letras",s:"dado, fichas y desafíos",cls:"c-violet",title:"🎲 Ludo de las letras",
@@ -2609,8 +4134,16 @@ var MENU=[
   run:function(){lecturaMenu()}},
  {ic:"✏️",t:"Completar palabras",s:WORDS.length+" palabras · m_m_ → mamá",cls:"c-orange",title:"✏️ Completá la palabra",
   run:function(){var otra=function(){gamePalabra(bolsaPick("palabras",WORDS),function(){finishGame("¡Palabra completa!","Leíste la palabra entera. Hay "+WORDS.length+" palabras distintas para practicar.","¡Palabra completa!",otra)})};otra()}},
- {ic:"🧮",t:"Matemáticas",s:"sumar, restar, tablas",cls:"c-green",title:"🧮 Matemáticas",
+ {ic:"🧮",t:"Matemáticas",s:"sumar, restar, contar hasta 1.000.000",cls:"c-green",title:"🧮 Matemáticas",
   run:function(){mateMenu()}},
+ {ic:"♟️",t:"Ajedrez",s:"desde cero · fácil, difícil, experto",cls:"c-violet",title:"♟️ Ajedrez",
+  run:function(){chessMenu()}},
+ {ic:"🔴",t:"Damas",s:"saltá y capturá fichas",cls:"c-red",title:"🔴 Damas",
+  run:function(){damasMenu()}},
+ {ic:"🎵",t:"Música y pentagrama",s:"do, re, mi, fa, sol, la, si",cls:"c-pink",title:"🎵 Música y pentagrama",
+  run:function(){musicMenu()}},
+ {ic:"📖",t:"Cuentos para escuchar",s:CUENTOS.length+" cuentos con voz",cls:"c-orange",title:"📖 Cuentos para escuchar",
+  run:function(){cuentosMenu()}},
  {ic:"🛒",t:"Ordenar la tienda",s:"juntá 3 iguales",cls:"c-blue",title:"🛒 Ordenar la tienda",
   run:function(){gameTienda(false,function(){finishGame("¡Tienda ordenada!","Juntaste todos los objetos.","¡Tienda ordenada!",function(){gameTienda(false,function(){finishGame("¡Tienda ordenada!","Otra vez perfecta.","¡Tienda ordenada!",function(){show("screen-home")})})})})}},
  {ic:"🔍",t:"Sopa de letras",s:Object.keys(SOPA_THEMES).length+" temas · 8 palabras",cls:"c-teal",title:"🔍 Sopa de letras",
@@ -2639,14 +4172,14 @@ function buildMenu(){
   $("menu").querySelectorAll(".tile").forEach(function(b){
     b.onclick=function(){
       var m=MENU[+b.getAttribute("data-i")];
-      adventure=null;sfx("click");
+      adventure=null;storyStop();sfx("click");
       openGame(m.title);m.run();
     };
   });
 }
 $("adventureBtn").onclick=function(){sfx("click");startAdventure()};
 $("backBtn").onclick=function(){
-  adventure=null;
+  adventure=null;storyStop();
   if("speechSynthesis" in window)speechSynthesis.cancel();
   show("screen-home");
 };
