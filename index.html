@@ -322,6 +322,65 @@ body{
 .notebtn:active{transform:translateY(4px)}
 .notebtn.good{background:linear-gradient(180deg,#63e08a,#2fbf5a)!important}
 .notebtn.bad{opacity:.35}
+/* música: menú, melodías, figuras y juego del pentagrama */
+.musicgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.musicbtn{border:none;cursor:pointer;border-radius:22px;padding:16px 10px 13px;font-family:inherit;color:#fff;text-align:center;min-height:118px;box-shadow:0 7px 0 rgba(38,48,107,.22)}
+.musicbtn:active{transform:translateY(4px);box-shadow:0 3px 0 rgba(38,48,107,.22)}
+.musicbtn .mic{font-size:40px;line-height:1.1;display:block;filter:drop-shadow(0 4px 0 rgba(0,0,0,.15))}
+.musicbtn .mt{font-size:19px;font-weight:900;display:block;margin-top:5px;line-height:1.15}
+.musicbtn .ms{font-size:13.5px;font-weight:700;opacity:.95;display:block;margin-top:3px}
+.searchinput{width:100%;font-family:inherit;font-size:20px;font-weight:800;color:var(--ink);
+  padding:15px 16px;border:4px solid #dbe4ff;border-radius:20px;margin:8px 0 2px;background:#fff}
+.searchinput:focus{outline:none;border-color:var(--pink)}
+.chip.on{background:var(--pink);color:#fff}
+.chip.small{font-size:17px;padding:10px 14px;min-height:48px}
+.mellist{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:560px){.mellist{grid-template-columns:1fr 1fr}}
+.melitem{display:flex;align-items:center;gap:12px;border:none;cursor:pointer;font-family:inherit;background:#eef2ff;color:var(--ink);
+  border-radius:20px;padding:13px 15px;text-align:left;box-shadow:0 5px 0 rgba(38,48,107,.18);min-height:76px;width:100%}
+.melitem:active{transform:translateY(3px)}
+.melitem .melemoji{font-size:36px;line-height:1;flex:none}
+.melitem .melmain{flex:1;min-width:0}
+.melitem .melname{font-size:19px;font-weight:900;display:block;line-height:1.2}
+.melitem .melnotes{font-size:14.5px;font-weight:800;color:#5a67a8;display:block;margin-top:3px;line-height:1.3}
+.melitem .melmeta{font-size:13px;font-weight:900;color:#8492c4;text-align:right;line-height:1.45;flex:none}
+.melodyseq{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin:14px 0;background:#fffdf4;
+  border:3px solid #f0dfae;border-radius:20px;padding:14px 10px}
+.nchip{display:inline-flex;align-items:center;justify-content:center;min-width:52px;padding:9px 8px;border-radius:14px;
+  background:#eef2ff;color:var(--ink);font-size:18px;font-weight:900;box-shadow:inset 0 -4px 0 rgba(38,48,107,.12);
+  border:3px solid transparent}
+.nchip.done{background:#d9f9e3;color:#177245;border-color:var(--green)}
+.nchip.now{background:var(--nc,#ffd93d);color:#fff;transform:scale(1.14);border-color:#fff;box-shadow:0 5px 0 rgba(38,48,107,.25)}
+.nchip.next{border-color:var(--pink);background:#ffe3ee;animation:nextpulse 1s ease-in-out infinite}
+@keyframes nextpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.13)}}
+.nchip.poponce{animation:pop .35s}
+.notekeys{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+@media(min-width:640px){.notekeys{grid-template-columns:repeat(8,1fr)}}
+.notekey{border:none;cursor:pointer;font-family:inherit;font-size:21px;font-weight:900;color:#fff;border-radius:18px;
+  padding:16px 4px;min-height:68px;box-shadow:0 6px 0 rgba(38,48,107,.28)}
+.notekey:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(38,48,107,.28)}
+.notekey.now{outline:6px solid #fff;box-shadow:0 0 0 9px var(--yellow);transform:scale(1.08)}
+.notekey.hint{outline:6px solid var(--pink);animation:nextpulse .8s ease-in-out infinite}
+.figgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+@media(max-width:430px){.figgrid{grid-template-columns:1fr 1fr;gap:9px}}
+.figcard{background:#fffdf4;border:3px solid #f0dfae;border-radius:22px;padding:12px 10px;text-align:center;
+  box-shadow:0 5px 0 rgba(38,48,107,.12);display:flex;flex-direction:column}
+.figdraw svg{width:100%;max-width:190px;height:auto;display:block;margin:0 auto}
+.figname{font-size:21px;font-weight:900;line-height:1.15;margin-top:2px}
+.figcount{font-size:19px;font-weight:900;color:#c98a00;background:#fff3c4;border-radius:999px;
+  padding:6px 10px;margin:8px 0 2px;min-height:38px}
+.figcount.counting{background:var(--yellow);color:var(--ink);transform:scale(1.05)}
+.figdesc{font-size:15.5px;font-weight:700;color:#46538f;line-height:1.4;margin:8px 0 12px;flex:1}
+.figbtn{font-size:16.5px;padding:12px 10px;min-height:52px;width:100%}
+.wheregrid{display:grid;grid-template-columns:1fr;gap:10px;margin:14px 0}
+@media(min-width:560px){.wheregrid{grid-template-columns:1fr 1fr}}
+.wherecard{display:flex;align-items:center;gap:12px;border:none;cursor:pointer;font-family:inherit;background:#eef2ff;
+  color:var(--ink);border-radius:20px;padding:12px 14px;text-align:left;box-shadow:0 5px 0 rgba(38,48,107,.18);min-height:68px;width:100%}
+.wherecard:active{transform:translateY(3px)}
+.wherebadge{flex:none;min-width:58px;text-align:center;color:#fff;font-size:20px;font-weight:900;
+  border-radius:14px;padding:12px 6px;box-shadow:0 4px 0 rgba(38,48,107,.22)}
+.wheremain{flex:1;font-size:17px;font-weight:700;line-height:1.35}
+.wherehear{font-size:24px;flex:none}
 /* cuentos */
 .storylist{display:grid;grid-template-columns:1fr;gap:10px}
 @media(min-width:560px){.storylist{grid-template-columns:1fr 1fr}}
@@ -3878,7 +3937,8 @@ var NOTES=[
  {n:"si",label:"si",f:493.88,y:170,color:"#8b6cff",where:"en la tercera línea"},
  {n:"do",label:"do agudo",f:523.25,y:155,color:"#ff6b6b",where:"en el tercer espacio"}
 ];
-function playNote(freq){
+function playNote(freq,dur){
+  dur=dur||1.1;
   if(!soundOn)return;
   try{
     if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();
@@ -3889,9 +3949,9 @@ function playNote(freq){
       o.type=part[1];o.frequency.value=part[0];
       g.gain.setValueAtTime(0.0001,now);
       g.gain.exponentialRampToValueAtTime(part[2],now+0.04);
-      g.gain.exponentialRampToValueAtTime(0.0001,now+1.1);
+      g.gain.exponentialRampToValueAtTime(0.0001,now+dur);
       o.connect(g);g.connect(AC.destination);
-      o.start(now);o.stop(now+1.2);
+      o.start(now);o.stop(now+dur+0.1);
     });
   }catch(e){}
 }
@@ -3923,39 +3983,742 @@ function wireStaff(onNote){
     g.addEventListener("click",function(){onNote(+g.getAttribute("data-note"))});
   });
 }
+/* ---------- temporizadores de música (se cortan al salir) ---------- */
+var musicTimers=[];
+function musicLater(fn,ms){
+  var id=setTimeout(fn,ms);musicTimers.push(id);return id;
+}
+function stopMusicTimers(){
+  musicTimers.forEach(function(id){clearTimeout(id)});
+  musicTimers=[];
+}
+function stopMelodyPlayback(){stopMusicTimers()}
+function noteDisplay(i){return i===7?"Do′":["Do","Re","Mi","Fa","Sol","La","Si"][i]}
+function noteSay(i){return NOTES[i].label}
+var NOTE_PLACE=[
+ "debajo del pentagrama, con una rayita que lo cruza",
+ "debajo de la primera línea",
+ "en la primera línea",
+ "en el primer espacio",
+ "en la segunda línea",
+ "en el segundo espacio",
+ "en la tercera línea",
+ "en el tercer espacio"
+];
+var NOTE_PLACE_SHORT=["con rayita abajo","debajo de la 1ª línea","1ª línea","1er espacio","2ª línea","2º espacio","3ª línea","3er espacio"];
+
+/* ============================================================
+   200 MELODÍAS: canciones tradicionales en versión simple
+   (dominio público, sin letras) + melodías de práctica hechas
+   con patrones de escala, saltos y ecos, por niveles.
+   Cada nota es [índice en NOTES, duración en tiempos].
+   ============================================================ */
+function parseMelody(str){
+  var map={do:0,re:1,mi:2,fa:3,sol:4,la:5,si:6,"do'":7};
+  return str.trim().split(/\s+/).map(function(tok){
+    var m=tok.match(/^(do'|do|re|mi|fa|sol|la|si)([0-9]*\.?[0-9]*)?$/);
+    return [map[m[1]],m[2]?parseFloat(m[2]):1];
+  });
+}
+var MELODIES_FAMOUS=[
+ ["Estrellita, ¿dónde estás?","⭐",1,"do do sol sol la la sol2 fa fa mi mi re re do2 sol sol fa fa mi mi re2 sol sol fa fa mi mi re2 do do sol sol la la sol2 fa fa mi mi re re do2"],
+ ["María tenía un corderito","🐑",1,"mi re do re mi mi mi2 re re re2 mi sol sol2 mi re do re mi mi mi mi re re mi re do2"],
+ ["Fray Santiago","🔔",1,"do re mi do do re mi do mi fa sol2 mi fa sol2 sol la sol fa mi do sol la sol fa mi do do2"],
+ ["Himno a la alegría","🌈",2,"mi mi fa sol sol fa mi re do do re mi mi re re2 mi mi fa sol sol fa mi re do do re mi re do do2"],
+ ["Rema, rema tu barquito","🚣",1,"do do do re mi2 mi re mi fa sol2 do' do' do' sol sol sol mi mi mi do do do sol fa mi re do2"],
+ ["El viejo MacDonald","🐮",2,"sol sol sol re mi mi re2 si si la la sol2 re sol sol sol re mi mi re2 si si la la sol2"],
+ ["El puente de Londres","🌉",1,"sol la sol fa mi fa sol2 re mi fa2 mi fa sol2 sol la sol fa mi fa sol2 re sol mi do2"],
+ ["Panecillos calientes","🥐",1,"mi re do2 mi re do2 do do do do re re re re mi re do2"],
+ ["La araña chiquitita","🕷️",2,"sol do do do re mi mi2 mi fa mi re do re mi do2 mi fa mi re do re mi do2"],
+ ["Cumpleaños feliz","🎂",2,"do do re do fa mi2 do do re do sol fa2 do do do' la fa mi re2 si si la fa sol fa2"],
+ ["La cucaracha","🪳",2,"do do do fa la2 do do do fa la2 fa fa mi mi re re do2 do do do fa la2 fa fa mi mi re re do2"],
+ ["Oh, Susana","🌾",2,"do re mi sol sol la sol mi do re mi mi re do re2 do re mi sol sol la sol mi do re mi re do do2"],
+ ["Yankee Doodle","🎩",2,"do do re mi do mi re sol do do re mi do2 do do re mi fa mi re do si sol la si do2"],
+ ["Cascabeles","🔔",2,"mi mi mi2 mi mi mi2 mi sol do re mi2 fa fa fa fa fa mi mi mi mi re re mi re2 sol2"],
+ ["Alondra, linda alondra","🐦",2,"do re mi fa sol2 la si do'2 do' si la sol fa mi re do2 do re mi fa sol2 la si do'2 do' si la sol fa mi re do2"],
+ ["Bajo la luna","🌜",1,"do do do re mi2 re2 do mi re re do2 do do do re mi2 re2 do mi re re do2"],
+ ["Los pollitos dicen","🐥",1,"mi sol sol la sol mi do re mi2 mi sol sol la sol mi do2"],
+ ["Arroz con leche","🍚",1,"sol sol mi do re mi fa2 sol sol mi do re mi do2"],
+ ["Que llueva, que llueva","🌧️",1,"mi sol la sol mi do re mi2 mi sol la sol mi re do2"],
+ ["El patio de mi casa","🏠",2,"do mi sol sol la sol mi fa mi re mi sol sol la sol mi re do2"],
+ ["A la rueda, rueda","🎡",1,"sol mi sol mi la sol mi2 sol mi sol mi re do2"],
+ ["Pin Pon","🤖",1,"do mi sol sol la sol mi2 fa mi re mi do2"],
+ ["La vaca lechera","🐮",2,"sol do do re mi fa sol2 la sol fa mi re do2 sol do do re mi fa sol2 fa mi re do2"],
+ ["Tengo una muñeca","👧",1,"sol mi do mi sol la sol mi2 fa mi re mi do2"]
+];
+var MELODY_THEMES=[
+ ["El zorro saltarín","🦊"],["La tortuga bailarina","🐢"],["El pajarito cantor","🐦"],
+ ["La rana del charco","🐸"],["El trenecito alegre","🚂"],["La mariposa de colores","🦋"],
+ ["El gatito juguetón","🐱"],["El perrito fiel","🐶"],["La abeja trabajadora","🐝"],
+ ["El barquito de papel","⛵"],["La luna dormilona","🌙"],["El sol de la mañana","☀️"],
+ ["La lluvia suavecita","🌦️"],["El caballito blanco","🐴"],["La gallina clueca","🐔"],
+ ["El patito nadador","🦆"],["La ovejita lanuda","🐑"],["El canguro saltador","🦘"],
+ ["La ardilla veloz","🐿️"],["El búho sabio","🦉"],["La jirafa alta","🦒"],
+ ["El elefante trompita","🐘"],["La ballena azul","🐳"],["El delfín amigo","🐬"],
+ ["La estrella fugaz","🌠"],["El arcoíris feliz","🌈"],["La flor del jardín","🌸"],
+ ["El árbol grande","🌳"],["La manzana roja","🍎"],["La banana amarilla","🍌"],
+ ["El tambor sonoro","🥁"],["La flauta dulce","🪈"],["El piano de juguete","🎹"],
+ ["La guitarra criolla","🎸"],["El violín cantarín","🎻"],["La trompeta valiente","🎺"],
+ ["El cohete a la luna","🚀"],["El avión de papel","✈️"],["La bicicleta roja","🚲"],
+ ["El autito amarillo","🚗"],["La pelota saltarina","⚽"],["El trompo girador","🌀"],
+ ["La cometa voladora","🪁"],["El globito rosa","🎈"]
+];
+/* Patrones musicales: intervalos desde la nota de partida.
+   Se repiten como eco y se responden terminando en Do o Sol,
+   para que suenen como cancioncitas y no como notas sueltas. */
+var MELODY_PATTERNS=[
+ [0,1,2,1],[0,2,4,2],[0,0,1,2],[2,1,0,1],[0,1,2,3],[4,3,2,1],
+ [0,2,1,2],[0,4,3,2],[2,2,1,0],[0,1,0,1],[0,3,2,1],[4,2,0,2],
+ [0,1,2,4],[2,3,4,3],[0,-1,0,1],[0,2,4,4],[3,2,1,2],[0,0,4,3],
+ [1,2,3,2],[0,4,2,1],[2,0,1,2],[0,1,3,2],[4,4,3,2],[0,2,0,2]
+];
+function buildGeneratedMelodies(count){
+  var out=[],seen={};
+  MELODIES_FAMOUS.forEach(function(f){
+    seen[parseMelody(f[3]).map(function(n){return n.join(":")}).join(",")]=true;
+  });
+  for(var i=0;i<count;i++){
+    var level=i<64?1:(i<128?2:3);
+    var pat=MELODY_PATTERNS[i%MELODY_PATTERNS.length];
+    var pat2=MELODY_PATTERNS[(i*7+5)%MELODY_PATTERNS.length];
+    var start=level===1?[0,0,2,4][i%4]:(i*3)%5;
+    var shift=[0,1,-1,2][Math.floor(i/MELODY_PATTERNS.length)%4];
+    if(level===1)shift=0;
+    var seq=[];
+    function addPhrase(p,base,beats){
+      p.forEach(function(iv,j){seq.push([base+iv,beats[j%beats.length]])});
+    }
+    var beatsA=level===1?[1,1,1,1]:(level===2?[1,1,0.5,0.5]:[0.5,0.5,1,1]);
+    var beatsB=level===3?[1,0.5,0.5,1]:[1,1,1,1];
+    addPhrase(pat,start,beatsA);
+    if(level>=2)addPhrase(pat,start+shift,beatsB);
+    if(level===3)addPhrase(pat2,start,beatsA);
+    /* respuesta cortita que termina en Do (o en Sol cada tanto) */
+    var endNote=(i%4===3)?4:0;
+    seq.push([endNote+2,1],[endNote+1,1],[endNote,2]);
+    if(level===1&&i%3===0)seq=seq.slice(0,4).concat([[endNote+1,1],[endNote,2]]);
+    /* acomodar todo dentro de Do..Do agudo corriendo la frase entera */
+    var min=99,max=-99;
+    seq.forEach(function(n){if(n[0]<min)min=n[0];if(n[0]>max)max=n[0]});
+    var move=0;
+    if(min<0)move=-min;else if(max>7)move=7-max;
+    seq=seq.map(function(n){return [Math.max(0,Math.min(7,n[0]+move)),n[1]]});
+    /* sin repeticiones: si ya existe, se cambia una nota del medio */
+    var key=seq.map(function(n){return n.join(":")}).join(","),guard=0;
+    while(seen[key]&&guard<40){
+      var mid=1+(guard%(seq.length-2));
+      seq[mid]=[(seq[mid][0]+1+guard)%8,seq[mid][1]];
+      key=seq.map(function(n){return n.join(":")}).join(",");
+      guard++;
+    }
+    seen[key]=true;
+    var theme=MELODY_THEMES[i%MELODY_THEMES.length];
+    var num=Math.floor(i/MELODY_THEMES.length)+1;
+    out.push({
+      name:theme[0]+" "+num,emoji:theme[1],level:level,famous:false,notes:seq
+    });
+  }
+  return out;
+}
+var MELODIES=MELODIES_FAMOUS.map(function(f){
+  return {name:f[0],emoji:f[1],level:f[2],famous:true,notes:parseMelody(f[3])};
+}).concat(buildGeneratedMelodies(176));
+function melodyTag(m){return m.famous?"Conocida":(m.level===1?"Fácil":"Para practicar")}
+function melodyStars(m){return m.level===1?"⭐":(m.level===2?"⭐⭐":"⭐⭐⭐")}
+
+/* ============================================================
+   MENÚ DE MÚSICA
+   ============================================================ */
 function musicMenu(){
+  stopMusicTimers();
   $("gameTitle").textContent="🎵 Música y pentagrama";
   card().innerHTML='<p class="instr">El pentagrama 🎼</p>'
     +'<p class="sub">Tiene 5 líneas y 4 espacios. Al principio va la clave de sol 𝄞. Tocá cada nota para escucharla y ver su nombre.</p>'
     +'<div class="staffwrap">'+staffSVG({showNames:true})+'</div>'
-    +'<div class="countwords" id="noteName">do · re · mi · fa · sol · la · si · do</div>'
-    +'<div class="row">'
-    +'<button class="btn violet" id="scaleBtn">🎵 Escuchar la escala</button>'
-    +'<button class="btn green" id="quizWhat">❓ ¿Qué nota es?</button>'
-    +'<button class="btn orange" id="quizTouch">👆 Tocá la nota que te pido</button>'
+    +'<div class="countwords" id="noteName">Do · Re · Mi · Fa · Sol · La · Si · Do′</div>'
+    +'<div class="musicgrid">'
+    +'<button class="musicbtn c-pink" id="mMelodies"><span class="mic">🎶</span><span class="mt">'+MELODIES.length+' melodías</span><span class="ms">escuchalas y tocalas vos</span></button>'
+    +'<button class="musicbtn c-violet" id="mFigures"><span class="mic">🎼</span><span class="mt">Figuras de las notas</span><span class="ms">redonda, blanca, negra…</span></button>'
+    +'<button class="musicbtn c-blue" id="mWhere"><span class="mic">📍</span><span class="mt">Dónde va cada nota</span><span class="ms">líneas y espacios</span></button>'
+    +'<button class="musicbtn c-green" id="mPlace"><span class="mic">🎯</span><span class="mt">Juego: poné la nota</span><span class="ms">con ayuda, por niveles</span></button>'
+    +'<button class="musicbtn c-orange" id="mWhat"><span class="mic">❓</span><span class="mt">¿Qué nota es?</span><span class="ms">adiviná la marcada</span></button>'
+    +'<button class="musicbtn c-teal" id="scaleBtn"><span class="mic">🎵</span><span class="mt">Escuchar la escala</span><span class="ms">Do Re Mi Fa Sol La Si Do</span></button>'
     +'</div>'
-    +'<div class="rulesbox">Las notas se ubican así: <b>mi, sol, si, re, fa</b> van en las líneas (de abajo para arriba) y <b>fa, la, do, mi</b> en los espacios. El <b>do</b> grave va debajo del pentagrama con una rayita, y el <b>do agudo</b> en el tercer espacio. Suenan suavecito, sin ruidos fuertes.</div>';
-  speak("Música. Este es el pentagrama, con clave de sol. Tocá cada nota para escucharla: do, re, mi, fa, sol, la, si y do agudo.");
+    +'<div class="rulesbox">Las notas se ubican así: <b>Mi, Sol, Si, Re, Fa</b> van en las líneas (de abajo para arriba) y <b>Fa, La, Do, Mi</b> en los espacios. El <b>Do</b> grave va debajo del pentagrama con una rayita, y el <b>Do agudo</b> en el tercer espacio. Suenan suavecito, sin ruidos fuertes.</div>';
+  speak("Música. Este es el pentagrama, con clave de sol. Tocá cada nota para escucharla, o elegí una de las "+MELODIES.length+" melodías para practicar.");
   wireStaff(function(i){
     playNote(NOTES[i].f);
-    $("noteName").textContent="♪ "+NOTES[i].label+" ♪";
+    $("noteName").textContent="♪ "+noteDisplay(i)+" ♪";
     $("noteName").style.color=NOTES[i].color;
-    speak(NOTES[i].label);
+    speak(noteSay(i));
   });
   $("scaleBtn").onclick=function(){
+    stopMusicTimers();
     NOTES.forEach(function(note,i){
-      setTimeout(function(){
+      musicLater(function(){
         playNote(note.f);
         var el=$("noteName");
-        if(el){el.textContent="♪ "+note.label+" ♪";el.style.color=note.color}
+        if(el){el.textContent="♪ "+noteDisplay(i)+" ♪";el.style.color=note.color}
       },i*520);
     });
     speak("Escuchá la escala: do, re, mi, fa, sol, la, si, do.");
   };
-  $("quizWhat").onclick=function(){sfx("click");musicQuiz("what")};
-  $("quizTouch").onclick=function(){sfx("click");musicQuiz("touch")};
+  $("mMelodies").onclick=function(){sfx("click");melodiesMenu()};
+  $("mFigures").onclick=function(){sfx("click");musicFigures()};
+  $("mWhere").onclick=function(){sfx("click");musicWhere()};
+  $("mPlace").onclick=function(){sfx("click");placeMenu()};
+  $("mWhat").onclick=function(){sfx("click");musicQuiz("what")};
 }
+
+/* ============================================================
+   LISTA DE MELODÍAS: buscador, categorías y niveles
+   ============================================================ */
+var melodyFilter={q:"",cat:"todas",level:0,shown:48};
+function normalizeText(s){
+  return String(s).toLowerCase()
+    .replace(/[áàä]/g,"a").replace(/[éèë]/g,"e").replace(/[íìï]/g,"i")
+    .replace(/[óòö]/g,"o").replace(/[úùü]/g,"u").replace(/ñ/g,"n");
+}
+function melodyMatches(m){
+  var f=melodyFilter;
+  if(f.cat==="conocidas"&&!m.famous)return false;
+  if(f.cat==="faciles"&&m.level!==1)return false;
+  if(f.cat==="practicar"&&m.famous)return false;
+  if(f.level&&m.level!==f.level)return false;
+  if(f.q&&normalizeText(m.name).indexOf(normalizeText(f.q))<0)return false;
+  return true;
+}
+function melodiesMenu(){
+  stopMusicTimers();
+  $("gameTitle").textContent="🎶 "+MELODIES.length+" melodías";
+  var cats=[["todas","🎶 Todas"],["conocidas","🌟 Conocidas"],["faciles","🐣 Fáciles"],["practicar","🎹 Para practicar"]];
+  var levels=[[0,"Todos los niveles"],[1,"⭐ Nivel 1"],[2,"⭐⭐ Nivel 2"],[3,"⭐⭐⭐ Nivel 3"]];
+  card().innerHTML='<p class="instr">Elegí una melodía 🎶</p>'
+    +'<p class="sub">Hay '+MELODIES.length+' melodías: canciones conocidas en versión simple y melodías cortitas para practicar. Primero escuchala, después tocala vos con los botones de notas.</p>'
+    +'<input class="searchinput" id="melSearch" type="search" placeholder="🔎 Buscar una melodía…" aria-label="Buscar una melodía" value="'+esc(melodyFilter.q)+'">'
+    +'<div class="chips" id="melCats">'+cats.map(function(c){
+        return '<button class="chip'+(melodyFilter.cat===c[0]?" on":"")+'" data-cat="'+c[0]+'">'+c[1]+'</button>';
+      }).join("")+'</div>'
+    +'<div class="chips" id="melLevels">'+levels.map(function(l){
+        return '<button class="chip small'+(melodyFilter.level===l[0]?" on":"")+'" data-level="'+l[0]+'">'+l[1]+'</button>';
+      }).join("")+'</div>'
+    +'<p class="sub" id="melCount"></p>'
+    +'<div class="mellist" id="melList"></div>'
+    +'<div class="row" style="margin-top:14px"><button class="btn grey" id="melBack">← Volver a Música</button></div>';
+  function renderList(){
+    var all=[];
+    MELODIES.forEach(function(m,i){if(melodyMatches(m))all.push(i)});
+    var show=all.slice(0,melodyFilter.shown);
+    $("melCount").textContent=all.length===0
+      ?"No encontré melodías con ese nombre. Probá con otra palabra."
+      :("Mostrando "+show.length+" de "+all.length+" melodías");
+    $("melList").innerHTML=show.map(function(i){
+      var m=MELODIES[i];
+      var preview=m.notes.slice(0,9).map(function(n){return noteDisplay(n[0])}).join(" · ")
+        +(m.notes.length>9?" …":"");
+      return '<button class="melitem" data-i="'+i+'">'
+        +'<span class="melemoji">'+m.emoji+'</span>'
+        +'<span class="melmain"><span class="melname">'+esc(m.name)+'</span>'
+        +'<span class="melnotes">'+preview+'</span></span>'
+        +'<span class="melmeta">'+melodyStars(m)+'<br>'+melodyTag(m)+'<br>'+m.notes.length+' notas</span>'
+        +'</button>';
+    }).join("")
+    +(all.length>show.length
+      ?'<button class="btn blue" id="melMore" style="width:100%">Mostrar más melodías ('+(all.length-show.length)+' quedan)</button>'
+      :"");
+    $("melList").querySelectorAll(".melitem").forEach(function(b){
+      b.onclick=function(){sfx("click");melodyPlayer(+b.getAttribute("data-i"))};
+    });
+    if($("melMore"))$("melMore").onclick=function(){
+      melodyFilter.shown+=48;sfx("click");renderList();
+    };
+  }
+  renderList();
+  $("melSearch").oninput=function(){
+    melodyFilter.q=this.value;melodyFilter.shown=48;renderList();
+  };
+  $("melCats").querySelectorAll("[data-cat]").forEach(function(b){
+    b.onclick=function(){
+      melodyFilter.cat=b.getAttribute("data-cat");melodyFilter.shown=48;sfx("click");melodiesMenu();
+    };
+  });
+  $("melLevels").querySelectorAll("[data-level]").forEach(function(b){
+    b.onclick=function(){
+      melodyFilter.level=+b.getAttribute("data-level");melodyFilter.shown=48;sfx("click");melodiesMenu();
+    };
+  });
+  $("melBack").onclick=function(){sfx("click");musicMenu()};
+  speak("Elegí una melodía. Hay "+MELODIES.length+": conocidas, fáciles y para practicar. Podés buscar por el nombre.");
+}
+
+/* ============================================================
+   REPRODUCTOR DE MELODÍA: escuchar y tocarla con botones
+   ============================================================ */
+function melodyPlayer(idx){
+  stopMusicTimers();
+  var m=MELODIES[idx];
+  var mode="free",pos=0,playing=false;
+  var beatMs=m.level===1?560:(m.level===2?500:450);
+  $("gameTitle").textContent=m.emoji+" "+m.name;
+  card().innerHTML='<p class="instr">'+m.emoji+' '+esc(m.name)+'</p>'
+    +'<p class="sub">'+melodyTag(m)+' · Nivel '+m.level+' '+melodyStars(m)+' · '+m.notes.length+' notas. '
+    +'Primero tocá <b>Escuchar</b> y mirá las notas. Después tocá <b>¡Tocá vos!</b> y repetila con los botones, en orden.</p>'
+    +'<div class="melodyseq" id="melSeq">'+m.notes.map(function(n,i){
+        return '<span class="nchip" id="mchip-'+i+'" style="--nc:'+NOTES[n[0]].color+'">'+noteDisplay(n[0])+'</span>';
+      }).join("")+'</div>'
+    +'<div class="row">'
+    +'<button class="btn green" id="melPlay">▶ Escuchar</button>'
+    +'<button class="btn pink" id="melPractice">🎹 ¡Tocá vos!</button>'
+    +'<button class="btn violet" id="melHint" style="display:none">💡 Pista</button>'
+    +'<button class="btn orange" id="melStop" style="display:none">⏹ Parar</button>'
+    +'</div>'
+    +'<p class="sub" id="melProgress">Tocá los botones de notas para escuchar cómo suena cada una.</p>'
+    +'<div class="notekeys" id="melKeys">'+NOTES.map(function(note,i){
+        return '<button class="notekey" data-key="'+i+'" style="background:'+note.color+'" aria-label="Nota '+noteDisplay(i)+'">'+noteDisplay(i)+'</button>';
+      }).join("")+'</div>'
+    +'<div class="statusbox" id="melMsg" style="display:none"></div>'
+    +'<div class="row"><button class="btn grey" id="melListBtn">← Todas las melodías</button>'
+    +'<button class="btn blue" id="melNextBtn">🎲 Otra melodía</button></div>';
+  function msg(t,say){
+    var el=$("melMsg");el.style.display="block";el.textContent=personalizeText(t);
+    if(say!==false)speak(t);
+  }
+  function clearMarks(){
+    m.notes.forEach(function(n,i){
+      var c=$("mchip-"+i);if(c)c.className="nchip";
+    });
+    card().querySelectorAll(".notekey").forEach(function(k){k.classList.remove("now","hint")});
+  }
+  function markProgress(){
+    m.notes.forEach(function(n,i){
+      var c=$("mchip-"+i);if(!c)return;
+      c.className="nchip"+(i<pos?" done":(i===pos&&mode==="practice"?" next":""));
+    });
+    $("melProgress").textContent=mode==="practice"
+      ?("Vas por la nota "+Math.min(pos+1,m.notes.length)+" de "+m.notes.length+". Ahora va el "+noteDisplay(m.notes[Math.min(pos,m.notes.length-1)][0])+".")
+      :"Tocá los botones de notas para escuchar cómo suena cada una.";
+  }
+  function setPlaying(on){
+    playing=on;
+    $("melStop").style.display=on?"":"none";
+    $("melPlay").textContent=on?"🔁 Escuchar de nuevo":"▶ Escuchar";
+  }
+  function playAll(){
+    stopMusicTimers();mode="listen";pos=0;clearMarks();markProgress();
+    $("melHint").style.display="none";
+    setPlaying(true);
+    msg("Escuchá «"+m.name+"» y seguí las notas con la mirada.",false);
+    speak("Escuchá la melodía "+m.name+".");
+    var t=350;
+    m.notes.forEach(function(n,i){
+      musicLater(function(){
+        playNote(NOTES[n[0]].f,Math.max(0.35,n[1]*beatMs/1000));
+        clearMarks();
+        var c=$("mchip-"+i);if(c)c.className="nchip now";
+        var k=card().querySelector('[data-key="'+n[0]+'"]');
+        if(k)k.classList.add("now");
+        $("melProgress").textContent="♪ "+noteDisplay(n[0])+" ♪  ("+(i+1)+" de "+m.notes.length+")";
+      },t);
+      t+=n[1]*beatMs;
+    });
+    musicLater(function(){
+      setPlaying(false);clearMarks();mode="free";markProgress();
+      msg(praise()+" Ahora tocá «¡Tocá vos!» y repetila con los botones.");
+    },t+250);
+  }
+  function startPractice(){
+    stopMusicTimers();setPlaying(false);
+    mode="practice";pos=0;clearMarks();markProgress();
+    $("melHint").style.display="";
+    msg("¡Tu turno! Tocá las notas en orden. La primera es el "+noteDisplay(m.notes[0][0])+". Si te equivocás, te ayudo sin apuro.");
+  }
+  function finishPractice(){
+    mode="free";clearMarks();
+    m.notes.forEach(function(n,i){var c=$("mchip-"+i);if(c)c.className="nchip done"});
+    $("melHint").style.display="none";
+    $("melProgress").textContent="¡Melodía completa! 🎉";
+    sfx("win");confetti();addStars(3);
+    msg(praise()+" Tocaste «"+m.name+"» completa, nota por nota. ¡Sos un músico de verdad!");
+  }
+  function hint(){
+    if(mode!=="practice"||pos>=m.notes.length)return;
+    var want=m.notes[pos][0];
+    var k=card().querySelector('[data-key="'+want+'"]');
+    if(k){k.classList.add("hint");musicLater(function(){k.classList.remove("hint")},2200)}
+    msg("💡 Te ayudo: ahora va el "+noteDisplay(want)+". Es el botón que brilla. Tocálo despacito.");
+  }
+  card().querySelectorAll(".notekey").forEach(function(k){
+    k.onclick=function(){
+      var i=+k.getAttribute("data-key");
+      playNote(NOTES[i].f);
+      if(playing||mode!=="practice")return;
+      var want=m.notes[pos][0];
+      if(i===want){
+        pos++;markProgress();
+        var c=$("mchip-"+(pos-1));if(c)c.className="nchip done poponce";
+        if(pos>=m.notes.length){finishPractice();return}
+        if(pos%4===0||pos===Math.floor(m.notes.length/2)){
+          msg(praise()+" Vas por la nota "+(pos+1)+" de "+m.notes.length+". Ahora va el "+noteDisplay(m.notes[pos][0])+".");
+        }else{
+          msg("¡Eso es! Ahora va el "+noteDisplay(m.notes[pos][0])+".",false);
+        }
+      }else{
+        sfx("bad");k.classList.add("shake");
+        musicLater(function(){k.classList.remove("shake")},450);
+        var good=card().querySelector('[data-key="'+want+'"]');
+        if(good){good.classList.add("hint");musicLater(function(){good.classList.remove("hint")},2200)}
+        msg(wrongPhrase()+" Esa fue el "+noteDisplay(i)+". Ahora va el "+noteDisplay(want)+": fijate en el botón que brilla y probá otra vez, sin apuro.");
+      }
+    };
+  });
+  $("melPlay").onclick=function(){sfx("click");playAll()};
+  $("melPractice").onclick=function(){sfx("click");startPractice()};
+  $("melHint").onclick=function(){sfx("click");hint()};
+  $("melStop").onclick=function(){
+    stopMusicTimers();setPlaying(false);clearMarks();mode="free";markProgress();
+    msg("Paramos la melodía. Cuando quieras, tocá Escuchar o ¡Tocá vos!",false);
+  };
+  $("melListBtn").onclick=function(){sfx("click");melodiesMenu()};
+  $("melNextBtn").onclick=function(){
+    sfx("click");
+    var next=idx;
+    while(next===idx)next=rnd(MELODIES.length);
+    melodyPlayer(next);
+  };
+  speak("Esta es la melodía "+m.name+". Tocá Escuchar para oírla completa, y después tocala vos con los botones de notas.");
+}
+
+/* ============================================================
+   FIGURAS DE LAS NOTAS Y SILENCIOS
+   ============================================================ */
+var FIGURES=[
+ {id:"redonda",name:"Redonda",kind:"note",beats:4,count:"1 · 2 · 3 · 4",
+  desc:"Cabeza vacía y sin palito. Es la más larga: suena mientras contás 1, 2, 3, 4."},
+ {id:"blanca",name:"Blanca",kind:"note",beats:2,count:"1 · 2",
+  desc:"Cabeza vacía con palito. Suena mientras contás 1, 2. Vale la mitad que la redonda."},
+ {id:"negra",name:"Negra",kind:"note",beats:1,count:"1",
+  desc:"Cabeza pintada con palito. Suena un tiempo: contás 1. Es la que más se usa."},
+ {id:"corchea",name:"Corchea",kind:"note",beats:0.5,count:"1 y",
+  desc:"Cabeza pintada, palito y una banderita. Entran 2 en un tiempo: contás «1 y»."},
+ {id:"semicorchea",name:"Semicorchea",kind:"note",beats:0.25,count:"1 e y a",
+  desc:"Cabeza pintada, palito y dos banderitas. Entran 4 en un tiempo: es rapidísima."},
+ {id:"sil-redonda",name:"Silencio de redonda",kind:"rest",beats:4,count:"1 · 2 · 3 · 4",
+  desc:"Un rectangulito que cuelga de una línea. No suena nada mientras contás 1, 2, 3, 4."},
+ {id:"sil-blanca",name:"Silencio de blanca",kind:"rest",beats:2,count:"1 · 2",
+  desc:"Un rectangulito apoyado sobre una línea. Silencio mientras contás 1, 2."},
+ {id:"sil-negra",name:"Silencio de negra",kind:"rest",beats:1,count:"1",
+  desc:"Un dibujito como un rayito. Silencio de un tiempo: contás 1 y no suena."},
+ {id:"sil-corchea",name:"Silencio de corchea",kind:"rest",beats:0.5,count:"1 y",
+  desc:"Un palito inclinado con una bolita. Silencio cortito: entran 2 en un tiempo."},
+ {id:"sil-semicorchea",name:"Silencio de semicorchea",kind:"rest",beats:0.25,count:"1 e y a",
+  desc:"Un palito inclinado con dos bolitas. El silencio más cortito: entran 4 en un tiempo."}
+];
+function figureSVG(fig,color){
+  var svg='<svg viewBox="0 0 220 160" role="img" aria-label="Figura '+esc(fig.name)+'">';
+  [40,60,80,100,120].forEach(function(y){
+    svg+='<line x1="14" y1="'+y+'" x2="206" y2="'+y+'" stroke="#c9d4f2" stroke-width="3" stroke-linecap="round"/>';
+  });
+  var cx=104,cy=80;
+  if(fig.kind==="note"){
+    var hollow=(fig.id==="redonda"||fig.id==="blanca");
+    if(fig.id!=="redonda")
+      svg+='<line x1="'+(cx+25)+'" y1="'+cy+'" x2="'+(cx+25)+'" y2="18" stroke="#26306b" stroke-width="5" stroke-linecap="round"/>';
+    if(fig.id==="corchea"||fig.id==="semicorchea")
+      svg+='<path d="M'+(cx+25)+' 18 q34 8 26 38 q-4 -20 -26 -24 z" fill="'+color+'"/>';
+    if(fig.id==="semicorchea")
+      svg+='<path d="M'+(cx+25)+' 44 q34 8 26 38 q-4 -20 -26 -24 z" fill="'+color+'"/>';
+    svg+='<ellipse cx="'+cx+'" cy="'+cy+'" rx="29" ry="20" fill="'+(hollow?"#ffffff":color)
+      +'" stroke="#26306b" stroke-width="5" transform="rotate(-16 '+cx+' '+cy+')"/>';
+  }else if(fig.id==="sil-redonda"){
+    svg+='<rect x="82" y="60" width="44" height="15" rx="3" fill="'+color+'" stroke="#26306b" stroke-width="3"/>';
+  }else if(fig.id==="sil-blanca"){
+    svg+='<rect x="82" y="65" width="44" height="15" rx="3" fill="'+color+'" stroke="#26306b" stroke-width="3"/>';
+  }else if(fig.id==="sil-negra"){
+    svg+='<path d="M116 34 c12 16 -16 24 -13 38 c2 10 16 9 17 20 c1 13 -13 18 -20 30" fill="none" stroke="'+color+'" stroke-width="9" stroke-linecap="round"/>';
+  }else{
+    svg+='<line x1="126" y1="36" x2="92" y2="124" stroke="#26306b" stroke-width="6" stroke-linecap="round"/>';
+    svg+='<circle cx="104" cy="62" r="11" fill="'+color+'" stroke="#26306b" stroke-width="3"/>';
+    if(fig.id==="sil-semicorchea")
+      svg+='<circle cx="96" cy="94" r="11" fill="'+color+'" stroke="#26306b" stroke-width="3"/>';
+  }
+  return svg+'</svg>';
+}
+function musicFigures(){
+  stopMusicTimers();
+  $("gameTitle").textContent="🎼 Figuras de las notas";
+  card().innerHTML='<p class="instr">Las figuras de las notas 🎼</p>'
+    +'<p class="sub">Cada figura dice cuánto dura el sonido. Tocá <b>Escuchar y contar</b> en cada una y contá en voz alta con los números que se encienden.</p>'
+    +'<div class="rulesbox">Pensalo como una torta: la <b>redonda</b> es la torta entera (4 tiempos), la <b>blanca</b> es media torta (2), la <b>negra</b> es un cuarto (1), y las <b>corcheas</b> y <b>semicorcheas</b> son pedacitos cada vez más chiquitos. Los <b>silencios</b> duran lo mismo, pero sin sonido: se cuenta igual.</div>'
+    +'<div class="figgrid">'+FIGURES.map(function(fig,i){
+        var color=COLORS[i%COLORS.length];
+        return '<div class="figcard">'
+          +'<div class="figdraw">'+figureSVG(fig,color)+'</div>'
+          +'<div class="figname" style="color:'+color+'">'+esc(fig.name)+'</div>'
+          +'<div class="figcount" id="figCount-'+i+'">Contá: '+fig.count+'</div>'
+          +'<p class="figdesc">'+esc(fig.desc)+'</p>'
+          +'<button class="btn blue figbtn" data-fig="'+i+'">🔊 Escuchar y contar</button>'
+          +'</div>';
+      }).join("")+'</div>'
+    +'<div class="row" style="margin-top:14px">'
+    +'<button class="btn violet" id="figWhere">📍 Dónde va cada nota</button>'
+    +'<button class="btn grey" id="figBack">← Volver a Música</button></div>';
+  speak("Las figuras de las notas. La redonda dura cuatro tiempos, la blanca dos, la negra uno, y la corchea y la semicorchea son más cortitas. Tocá Escuchar y contar en cada figura.");
+  card().querySelectorAll("[data-fig]").forEach(function(b){
+    b.onclick=function(){playFigure(FIGURES[+b.getAttribute("data-fig")],+b.getAttribute("data-fig"))};
+  });
+  $("figWhere").onclick=function(){sfx("click");musicWhere()};
+  $("figBack").onclick=function(){sfx("click");musicMenu()};
+}
+function playFigure(fig,idx){
+  stopMusicTimers();
+  var el=$("figCount-"+idx);
+  var beatMs=680;
+  function showCount(txt){
+    if(el){el.textContent=txt;el.classList.add("counting")}
+  }
+  function done(){
+    if(el){el.textContent="Contá: "+fig.count;el.classList.remove("counting")}
+  }
+  if(fig.kind==="rest"){
+    speak("Silencio de "+fig.name.replace("Silencio de ","")+". No suena nada, pero contamos igual: "+fig.count.replace(/·/g,",")+".");
+  }else{
+    speak("La "+fig.name.toLowerCase()+". Contá conmigo: "+fig.count.replace(/·/g,",")+".");
+  }
+  var steps;
+  if(fig.beats>=1){
+    steps=[];
+    for(var i=1;i<=fig.beats;i++)steps.push(String(i));
+    if(fig.kind==="note")playNote(392,fig.beats*beatMs/1000);
+    steps.forEach(function(s,i){
+      musicLater(function(){showCount("♪ "+s+" ♪")},i*beatMs);
+    });
+    musicLater(done,fig.beats*beatMs+150);
+  }else{
+    var n=Math.round(1/fig.beats);
+    var labels=n===2?["1","y"]:["1","e","y","a"];
+    var pitches=[261.63,329.63,392,523.25];
+    if(fig.kind==="note"){
+      for(var j=0;j<n;j++){
+        (function(j){
+          musicLater(function(){playNote(pitches[j],0.32)},j*(beatMs/n));
+        })(j);
+      }
+    }
+    labels.forEach(function(s,i){
+      musicLater(function(){
+        showCount("♪ "+labels.slice(0,i+1).join(" ")+" ♪");
+      },i*(beatMs/n));
+    });
+    musicLater(done,beatMs+250);
+  }
+}
+
+/* ============================================================
+   DÓNDE VA CADA NOTA EN EL PENTAGRAMA
+   ============================================================ */
+function musicWhere(){
+  stopMusicTimers();
+  $("gameTitle").textContent="📍 Dónde va cada nota";
+  card().innerHTML='<p class="instr">Dónde va cada nota 📍</p>'
+    +'<p class="sub">En clave de sol 𝄞, cada nota tiene su lugar: en una línea o en un espacio. Tocá cada tarjeta para escucharla.</p>'
+    +'<div class="staffwrap">'+staffSVG({showNames:true})+'</div>'
+    +'<div class="rulesbox">Truco para acordarte:<br>'
+    +'🎼 En las <b>líneas</b>, de abajo para arriba: <b>Mi · Sol · Si · Re · Fa</b>.<br>'
+    +'🎼 En los <b>espacios</b>, de abajo para arriba: <b>Fa · La · Do · Mi</b>.<br>'
+    +'El <b>Do</b> grave va debajo, con una rayita que lo cruza, y el <b>Re</b> justo debajo de la primera línea.</div>'
+    +'<div class="wheregrid">'+NOTES.map(function(note,i){
+        return '<button class="wherecard" data-where="'+i+'">'
+          +'<span class="wherebadge" style="background:'+note.color+'">'+noteDisplay(i)+'</span>'
+          +'<span class="wheremain"><b>'+noteDisplay(i)+'</b> va '+NOTE_PLACE[i]+'.</span>'
+          +'<span class="wherehear">🔊</span></button>';
+      }).join("")+'</div>'
+    +'<div class="statusbox" id="whereMsg" style="display:none"></div>'
+    +'<div class="row" style="margin-top:14px">'
+    +'<button class="btn green" id="wherePlace">🎯 Jugar a poner la nota</button>'
+    +'<button class="btn grey" id="whereBack">← Volver a Música</button></div>';
+  speak("Dónde va cada nota. En las líneas van mi, sol, si, re, fa. En los espacios van fa, la, do, mi. Tocá cada tarjeta para escucharla.");
+  function tell(i){
+    playNote(NOTES[i].f);
+    var el=$("whereMsg");el.style.display="block";
+    el.textContent=personalizeText("El "+noteDisplay(i)+" va "+NOTE_PLACE[i]+".");
+    speak("El "+noteSay(i)+" va "+NOTE_PLACE[i]+".");
+  }
+  wireStaff(tell);
+  card().querySelectorAll("[data-where]").forEach(function(b){
+    b.onclick=function(){tell(+b.getAttribute("data-where"))};
+  });
+  $("wherePlace").onclick=function(){sfx("click");placeMenu()};
+  $("whereBack").onclick=function(){sfx("click");musicMenu()};
+}
+
+/* ============================================================
+   JUEGO: PONÉ LA NOTA EN EL PENTAGRAMA (con ayuda)
+   ============================================================ */
+function emptyStaffSVG(opts){
+  opts=opts||{};
+  /* pentagrama grande y alto: franjas anchas para dedos de niño */
+  var Y=[400,370,340,310,280,250,220,190];
+  var lines=[100,160,220,280,340],svg="";
+  svg+='<svg viewBox="0 0 540 460" role="img" aria-label="Pentagrama vacío en clave de sol para colocar notas">';
+  lines.forEach(function(y){
+    svg+='<line x1="20" y1="'+y+'" x2="520" y2="'+y+'" stroke="#26306b" stroke-width="4" stroke-linecap="round"/>';
+  });
+  svg+='<text x="22" y="352" font-size="235" fill="#26306b">𝄞</text>';
+  if(opts.highlightPos>=0){
+    var hy=Y[opts.highlightPos];
+    svg+='<rect x="145" y="'+(hy-21)+'" width="375" height="42" rx="21" fill="rgba(255,93,143,.20)" stroke="#ff5d8f" stroke-width="4" stroke-dasharray="10 8"/>';
+  }
+  (opts.placed||[]).forEach(function(p){
+    var note=NOTES[p.pos],x=p.x,y=Y[p.pos],stemUp=y>250;
+    if(p.pos===0)svg+='<line x1="'+(x-36)+'" y1="400" x2="'+(x+36)+'" y2="400" stroke="#26306b" stroke-width="4" stroke-linecap="round"/>';
+    svg+='<line x1="'+(stemUp?x+20:x-20)+'" y1="'+y+'" x2="'+(stemUp?x+20:x-20)+'" y2="'+(stemUp?y-92:y+92)+'" stroke="#26306b" stroke-width="5" stroke-linecap="round"/>';
+    svg+='<ellipse cx="'+x+'" cy="'+y+'" rx="27" ry="20" fill="'+(p.wrong?"#c7d0e8":note.color)
+      +'" stroke="'+(p.wrong?"#e8323e":"#26306b")+'" stroke-width="4" transform="rotate(-16 '+x+' '+y+')"/>';
+    if(p.wrong)
+      svg+='<text x="'+(x+42)+'" y="'+(y+10)+'" font-size="36" font-weight="900" fill="#e8323e">✕</text>';
+    else
+      svg+='<text x="'+x+'" y="448" text-anchor="middle" font-size="30" font-weight="900" fill="'+note.color+'">'+noteDisplay(p.pos)+'</text>';
+  });
+  NOTES.forEach(function(note,i){
+    if(opts.showLabels)
+      svg+='<text x="208" y="'+(Y[i]+9)+'" font-size="27" font-weight="900" fill="'+note.color+'">'+noteDisplay(i)+'</text>';
+    svg+='<rect data-pos="'+i+'" role="button" aria-label="Poner la nota en el lugar del '+noteDisplay(i)
+      +'" x="145" y="'+(Y[i]-21)+'" width="375" height="42" fill="transparent" style="cursor:pointer"/>';
+  });
+  return svg+'</svg>';
+}
+function placeMenu(){
+  stopMusicTimers();
+  $("gameTitle").textContent="🎯 Poné la nota";
+  card().innerHTML='<p class="instr">Juego: poné la nota en el pentagrama 🎯</p>'
+    +'<p class="sub">Te pido una nota y vos tocás su lugar en el pentagrama. Si te equivocás, te ayudo paso a paso. Sin apuro y sin castigos.</p>'
+    +'<div class="ladder">'
+    +'<button class="step c-green" data-placelevel="1"><span class="big" style="font-size:26px">⭐ Nivel 1 · Fácil</span><small>Con los nombres escritos al costado · 5 notas</small></button>'
+    +'<button class="step c-orange" data-placelevel="2"><span class="big" style="font-size:26px">⭐⭐ Nivel 2 · Medio</span><small>Sin nombres: acordate de líneas y espacios · 6 notas</small></button>'
+    +'<button class="step c-violet" data-placelevel="3"><span class="big" style="font-size:26px">⭐⭐⭐ Nivel 3 · Difícil</span><small>Colocá melodías de 3 notas, una por una</small></button>'
+    +'</div>'
+    +'<div class="rulesbox">Ayuda para acordarte: en las <b>líneas</b> van <b>Mi, Sol, Si, Re, Fa</b> y en los <b>espacios</b> van <b>Fa, La, Do, Mi</b>, siempre contando de abajo para arriba.</div>'
+    +'<div class="row"><button class="btn blue" id="placeWhere">📍 Repasar dónde va cada nota</button>'
+    +'<button class="btn grey" id="placeBack">← Volver a Música</button></div>';
+  speak("Juego de poner la nota en el pentagrama. Elegí un nivel: fácil, medio o difícil. Yo te ayudo si te equivocás.");
+  card().querySelectorAll("[data-placelevel]").forEach(function(b){
+    b.onclick=function(){sfx("click");placeGame(+b.getAttribute("data-placelevel"))};
+  });
+  $("placeWhere").onclick=function(){sfx("click");musicWhere()};
+  $("placeBack").onclick=function(){sfx("click");musicMenu()};
+}
+function placeGame(level){
+  stopMusicTimers();
+  var totalRounds=level===1?5:(level===2?6:4);
+  var seqLen=level===3?3:1;
+  var round=0,lastSeq="";
+  function newSequence(){
+    var seq,key,guard=0;
+    do{
+      seq=[];
+      var pool=level===1?[0,2,4,5,7]:[0,1,2,3,4,5,6,7];
+      while(seq.length<seqLen){
+        var v=pick(pool);
+        if(seq.length===0||v!==seq[seq.length-1])seq.push(v);
+      }
+      key=seq.join(",");
+      guard++;
+    }while(key===lastSeq&&guard<20);
+    lastSeq=key;
+    return seq;
+  }
+  function playRound(){
+    var seq=newSequence(),step=0,errors=0,solved=false,showHint=false,wrongPos=-1;
+    function slotX(s){return seqLen===1?340:(215+s*125)}
+    function render(){
+      var target=seq[step];
+      var placed=[];
+      for(var s=0;s<step;s++)placed.push({pos:seq[s],x:slotX(s)});
+      if(wrongPos>=0)placed.push({pos:wrongPos,x:slotX(step),wrong:true});
+      if(solved)placed.push({pos:seq[step],x:slotX(step)});
+      card().innerHTML='<p class="sub">Poné la nota · Nivel '+level+' · Ronda '+(round+1)+' de '+totalRounds
+        +(seqLen>1?(" · Nota "+(step+1)+" de "+seqLen):"")+'</p>'
+        +'<p class="instr">Poné el <span style="color:'+NOTES[target].color+'">'+noteDisplay(target)+'</span> en el pentagrama 👆</p>'
+        +(seqLen>1?'<div class="melodyseq">'+seq.map(function(p,s){
+            return '<span class="nchip'+(s<step?" done":(s===step?" next":""))+'" style="--nc:'+NOTES[p].color+'">'+noteDisplay(p)+'</span>';
+          }).join("")+'</div>':"")
+        +'<div class="staffwrap">'+emptyStaffSVG({
+            showLabels:level===1,
+            highlightPos:showHint?target:-1,
+            placed:placed
+          })+'</div>'
+        +'<div class="statusbox" id="placeMsg" style="display:none"></div>'
+        +'<div class="row">'
+        +'<button class="btn blue" id="placeHear">🔊 Escuchar cómo suena</button>'
+        +'<button class="btn violet" id="placeHelp">💡 Ayuda paso a paso</button>'
+        +'<button class="btn grey" id="placeBack2">← Niveles</button></div>';
+      function msg(t){
+        var el=$("placeMsg");el.style.display="block";
+        el.textContent=personalizeText(t);speak(t);
+      }
+      card().querySelectorAll("[data-pos]").forEach(function(r){
+        r.addEventListener("click",function(){
+          if(solved)return;
+          var pos=+r.getAttribute("data-pos");
+          playNote(NOTES[pos].f);
+          if(pos===target){
+            solved=true;wrongPos=-1;showHint=false;
+            addStars(1);sfx("good");
+            render();
+            msg(praise()+" Pusiste el "+noteDisplay(target)+", que va "+NOTE_PLACE[target]+".");
+            musicLater(function(){
+              step++;errors=0;solved=false;
+              if(step>=seqLen){
+                round++;
+                if(round>=totalRounds){
+                  finishGame("¡Ponés las notas en el pentagrama!",
+                    "Completaste el nivel "+level+" colocando cada nota en su línea o su espacio.",
+                    "¡Excelente! Ya sabés poner las notas en el pentagrama.",
+                    function(){placeMenu()});
+                }else playRound();
+              }else{
+                render();
+                speak("Ahora poné el "+noteSay(seq[step])+" en el pentagrama.");
+              }
+            },1700);
+          }else{
+            errors++;wrongPos=pos;sfx("bad");
+            if(errors>=2)showHint=true;
+            render();
+            msg(wrongPhrase()+" Tocaste el lugar del "+noteDisplay(pos)+". Te ayudo: el "
+              +noteDisplay(target)+" va "+NOTE_PLACE[target]
+              +". Contá de abajo para arriba: en las líneas Mi, Sol, Si, Re, Fa; en los espacios Fa, La, Do, Mi. "
+              +(showHint?"Fijate en la franja rosada que brilla: ahí va. ":"")
+              +"Probá otra vez, sin apuro.");
+          }
+        });
+      });
+      $("placeHear").onclick=function(){
+        playNote(NOTES[target].f);
+        speak("Así suena el "+noteSay(target)+".");
+      };
+      $("placeHelp").onclick=function(){
+        showHint=true;render();
+        msg("💡 Te ayudo paso a paso. Primero buscá la clave de sol. Después contá desde abajo: "
+          +"las líneas son Mi, Sol, Si, Re, Fa y los espacios Fa, La, Do, Mi. El "
+          +noteDisplay(target)+" va "+NOTE_PLACE[target]+". Tocá la franja rosada.");
+      };
+      $("placeBack2").onclick=function(){sfx("click");placeMenu()};
+    }
+    render();
+    speak(seqLen>1
+      ?("Colocá esta melodía de tres notas: "+seq.map(function(p){return noteSay(p)}).join(", ")
+        +". Primero poné el "+noteSay(seq[0])+" en el pentagrama.")
+      :("Poné el "+noteSay(seq[0])+" en el pentagrama."));
+  }
+  playRound();
+}
+
+/* ============================================================
+   ¿QUÉ NOTA ES? (la marcada con el círculo)
+   ============================================================ */
 function musicQuiz(mode){
+  stopMusicTimers();
   var total=6,done=0,last=-1;
   function round(){
     var target;
@@ -3969,28 +4732,25 @@ function musicQuiz(mode){
     }
     opts=shuffle(opts);
     card().innerHTML='<p class="sub">Música · Ejercicio '+(done+1)+' de '+total+'</p>'
-      +'<p class="instr">'+(mode==="what"?"¿Qué nota es la marcada con el círculo?":"Tocá la nota <b>"+esc(note.label)+"</b> en el pentagrama")+'</p>'
-      +'<div class="staffwrap">'+staffSVG({showNames:false,highlight:mode==="what"?target:-1})+'</div>'
-      +(mode==="what"
-        ?'<div class="notebtns">'+opts.map(function(i){
-            return '<button class="notebtn" data-i="'+i+'" style="background:'+NOTES[i].color+'">'+NOTES[i].label+'</button>';
-          }).join("")+'</div>'
-        :'<div class="row"><button class="btn blue" id="hearNote">🔊 Escuchar cómo suena</button></div>')
+      +'<p class="instr">¿Qué nota es la marcada con el círculo?</p>'
+      +'<div class="staffwrap">'+staffSVG({showNames:false,highlight:target})+'</div>'
+      +'<div class="notebtns">'+opts.map(function(i){
+          return '<button class="notebtn" data-i="'+i+'" style="background:'+NOTES[i].color+'">'+noteDisplay(i)+'</button>';
+        }).join("")+'</div>'
       +'<div class="statusbox" id="mMsg" style="display:none"></div>'
       +'<div class="row"><button class="btn violet" id="mHelp">💡 Ayuda</button>'
-      +'<button class="btn grey" id="mBack">← Volver al pentagrama</button></div>';
+      +'<button class="btn grey" id="mBack">← Volver a Música</button></div>';
     function msg(t){
       var el=$("mMsg");el.style.display="block";el.textContent=personalizeText(t);speak(t);
     }
-    speak(mode==="what"?"¿Qué nota es la marcada con el círculo? Tocá su nombre."
-                       :"Tocá la nota "+note.label+" en el pentagrama.");
+    speak("¿Qué nota es la marcada con el círculo? Tocá su nombre.");
     function correct(){
       solved=true;done++;playNote(note.f);sfx("good");addStars(1);
-      msg(praise()+" Es el "+note.label+", que está "+note.where+".");
-      setTimeout(function(){
+      msg(praise()+" Es el "+noteDisplay(target)+", que está "+NOTE_PLACE[target]+".");
+      musicLater(function(){
         if(done>=total){
           finishGame("¡Conocés las notas!",
-            "Reconociste las notas del pentagrama: do, re, mi, fa, sol, la, si y do agudo.",
+            "Reconociste las notas del pentagrama: Do, Re, Mi, Fa, Sol, La, Si y Do agudo.",
             "¡Conocés las notas del pentagrama! Do, re, mi, fa, sol, la, si, do.",
             function(){musicMenu()});
         }else round();
@@ -3998,30 +4758,23 @@ function musicQuiz(mode){
     }
     function wrong(i){
       sfx("bad");
-      msg("Casi: esa es el "+NOTES[i].label+". Buscá el "+note.label+": está "+note.where+". Probá otra vez, sin apuro.");
+      msg(wrongPhrase()+" Esa es el "+noteDisplay(i)+". La marcada está "+NOTE_PLACE[target]+". Probá otra vez, sin apuro.");
     }
     wireStaff(function(i){
       if(solved)return;
       playNote(NOTES[i].f);
-      if(mode==="touch"){
-        if(i===target)correct();else wrong(i);
-      }else{
-        msg("Esa nota es el "+NOTES[i].label+". Ahora tocá el nombre de la nota marcada.");
-      }
+      msg("Esa nota es el "+noteDisplay(i)+". Ahora tocá el nombre de la nota marcada.");
     });
-    if(mode==="what"){
-      card().querySelectorAll(".notebtn").forEach(function(b){
-        b.onclick=function(){
-          if(solved)return;
-          var i=+b.getAttribute("data-i");
-          if(i===target){b.classList.add("good");correct()}
-          else{b.classList.add("bad","shake");wrong(i)}
-        };
-      });
-    }
-    if($("hearNote"))$("hearNote").onclick=function(){playNote(note.f);speak("Así suena el "+note.label)};
+    card().querySelectorAll(".notebtn").forEach(function(b){
+      b.onclick=function(){
+        if(solved)return;
+        var i=+b.getAttribute("data-i");
+        if(i===target){b.classList.add("good");correct()}
+        else{b.classList.add("bad","shake");wrong(i)}
+      };
+    });
     $("mHelp").onclick=function(){
-      msg("💡 El "+note.label+" está "+note.where+". Contá las líneas desde abajo: mi, sol, si, re, fa.");
+      msg("💡 La nota marcada está "+NOTE_PLACE[target]+". Contá las líneas desde abajo: Mi, Sol, Si, Re, Fa.");
     };
     $("mBack").onclick=function(){sfx("click");musicMenu()};
   }
@@ -4321,7 +5074,7 @@ var MENU=[
   run:function(){chessMenu()}},
  {ic:"🔴",t:"Damas",s:"saltá y capturá fichas",cls:"c-red",title:"🔴 Damas",
   run:function(){damasMenu()}},
- {ic:"🎵",t:"Música y pentagrama",s:"do, re, mi, fa, sol, la, si",cls:"c-pink",title:"🎵 Música y pentagrama",
+ {ic:"🎵",t:"Música y pentagrama",s:MELODIES.length+" melodías · figuras · juego",cls:"c-pink",title:"🎵 Música y pentagrama",
   run:function(){musicMenu()}},
  {ic:"📖",t:"Cuentos para escuchar",s:CUENTOS.length+" cuentos con voz",cls:"c-orange",title:"📖 Cuentos para escuchar",
   run:function(){cuentosMenu()}},
@@ -4353,14 +5106,14 @@ function buildMenu(){
   $("menu").querySelectorAll(".tile").forEach(function(b){
     b.onclick=function(){
       var m=MENU[+b.getAttribute("data-i")];
-      adventure=null;storyStop();sfx("click");
+      adventure=null;storyStop();stopMusicTimers();sfx("click");
       openGame(m.title);m.run();
     };
   });
 }
 $("adventureBtn").onclick=function(){sfx("click");startAdventure()};
 $("backBtn").onclick=function(){
-  adventure=null;storyStop();sectionIntroPending=false;
+  adventure=null;storyStop();stopMusicTimers();sectionIntroPending=false;
   if("speechSynthesis" in window)speechSynthesis.cancel();
   show("screen-home");
   greetHome();
