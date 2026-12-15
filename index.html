@@ -4147,13 +4147,17 @@ function musicMenu(){
     +'<div class="rulesbox">Las notas se ubican así: <b>Mi, Sol, Si, Re, Fa</b> van en las líneas (de abajo para arriba) y <b>Fa, La, Do, Mi</b> en los espacios. El <b>Do</b> grave va debajo del pentagrama con una rayita, y el <b>Do agudo</b> en el tercer espacio. Suenan suavecito, sin ruidos fuertes.</div>';
   speak("Música. Este es el pentagrama, con clave de sol. Tocá cada nota para escucharla, o elegí una de las "+MELODIES.length+" melodías para practicar.");
   wireStaff(function(i){
+    /* sin voz al tocar cada nota: solo suena la nota y se ve su nombre;
+       si la escala estaba sonando, se corta para escuchar esta nota */
+    stopMusicTimers();
+    try{if("speechSynthesis" in window)speechSynthesis.cancel()}catch(e){}
     playNote(NOTES[i].f);
     $("noteName").textContent="♪ "+noteDisplay(i)+" ♪";
     $("noteName").style.color=NOTES[i].color;
-    speak(noteSay(i));
   });
   $("scaleBtn").onclick=function(){
     stopMusicTimers();
+    try{if("speechSynthesis" in window)speechSynthesis.cancel()}catch(e){}
     NOTES.forEach(function(note,i){
       musicLater(function(){
         playNote(note.f);
@@ -4161,7 +4165,12 @@ function musicMenu(){
         if(el){el.textContent="♪ "+noteDisplay(i)+" ♪";el.style.color=note.color}
       },i*520);
     });
-    speak("Escuchá la escala: do, re, mi, fa, sol, la, si, do.");
+    /* la voz habla recién cuando terminó de sonar toda la escala */
+    musicLater(function(){
+      var n=kidName();
+      speak((n?"¡Excelente, "+n+", lo hiciste muy bien! ":"¡Excelente, lo hiciste muy bien! ")
+        +"Escuchaste la escala completa: do, re, mi, fa, sol, la, si, do.");
+    },NOTES.length*520+700);
   };
   $("mMelodies").onclick=function(){sfx("click");melodiesMenu()};
   $("mFigures").onclick=function(){sfx("click");musicFigures()};
@@ -4308,7 +4317,7 @@ function melodyPlayer(idx){
     $("melHint").style.display="none";
     setPlaying(true);
     msg("Escuchá «"+m.name+"» y seguí las notas con la mirada.",false);
-    speak("Escuchá la melodía "+m.name+".");
+    try{if("speechSynthesis" in window)speechSynthesis.cancel()}catch(e){}
     var t=350;
     m.notes.forEach(function(n,i){
       musicLater(function(){
@@ -4330,15 +4339,20 @@ function melodyPlayer(idx){
     stopMusicTimers();setPlaying(false);
     mode="practice";pos=0;clearMarks();markProgress();
     $("melHint").style.display="";
-    msg("¡Tu turno! Tocá las notas en orden. La primera es el "+noteDisplay(m.notes[0][0])+". Si te equivocás, te ayudo sin apuro.");
+    msg("¡Tu turno! Tocá las notas en orden. La primera es el "+noteDisplay(m.notes[0][0])+". Si te equivocás, el botón correcto brilla para ayudarte.",false);
   }
   function finishPractice(){
     mode="free";clearMarks();
     m.notes.forEach(function(n,i){var c=$("mchip-"+i);if(c)c.className="nchip done"});
     $("melHint").style.display="none";
     $("melProgress").textContent="¡Melodía completa! 🎉";
-    sfx("win");confetti();addStars(3);
-    msg(praise()+" Tocaste «"+m.name+"» completa, nota por nota. ¡Sos un músico de verdad!");
+    confetti();addStars(3);
+    var n=kidName();
+    var praiseText=n?("¡Excelente, "+n+", lo hiciste muy bien!"):"¡Excelente, lo hiciste muy bien!";
+    var fullText=praiseText+" Tocaste «"+m.name+"» completa, nota por nota. ¡Sos un músico de verdad!";
+    msg(fullText,false);
+    /* recién al terminar todas las notas, y dejando sonar la última, se lo alaba */
+    musicLater(function(){sfx("win");speak(fullText)},950);
   }
   function hint(){
     if(mode!=="practice"||pos>=m.notes.length)return;
@@ -4350,6 +4364,7 @@ function melodyPlayer(idx){
   card().querySelectorAll(".notekey").forEach(function(k){
     k.onclick=function(){
       var i=+k.getAttribute("data-key");
+      try{if("speechSynthesis" in window)speechSynthesis.cancel()}catch(e){}
       playNote(NOTES[i].f);
       if(playing||mode!=="practice")return;
       var want=m.notes[pos][0];
@@ -4358,16 +4373,16 @@ function melodyPlayer(idx){
         var c=$("mchip-"+(pos-1));if(c)c.className="nchip done poponce";
         if(pos>=m.notes.length){finishPractice();return}
         if(pos%4===0||pos===Math.floor(m.notes.length/2)){
-          msg(praise()+" Vas por la nota "+(pos+1)+" de "+m.notes.length+". Ahora va el "+noteDisplay(m.notes[pos][0])+".");
+          msg("¡Eso es! Vas por la nota "+(pos+1)+" de "+m.notes.length+". Ahora va el "+noteDisplay(m.notes[pos][0])+".",false);
         }else{
           msg("¡Eso es! Ahora va el "+noteDisplay(m.notes[pos][0])+".",false);
         }
       }else{
-        sfx("bad");k.classList.add("shake");
+        k.classList.add("shake");
         musicLater(function(){k.classList.remove("shake")},450);
         var good=card().querySelector('[data-key="'+want+'"]');
         if(good){good.classList.add("hint");musicLater(function(){good.classList.remove("hint")},2200)}
-        msg(wrongPhrase()+" Esa fue el "+noteDisplay(i)+". Ahora va el "+noteDisplay(want)+": fijate en el botón que brilla y probá otra vez, sin apuro.");
+        msg("Esa fue el "+noteDisplay(i)+". Ahora va el "+noteDisplay(want)+": fijate en el botón que brilla y probá otra vez, sin apuro. Si querés, tocá 💡 Pista y te lo digo.",false);
       }
     };
   });
@@ -4376,6 +4391,7 @@ function melodyPlayer(idx){
   $("melHint").onclick=function(){sfx("click");hint()};
   $("melStop").onclick=function(){
     stopMusicTimers();setPlaying(false);clearMarks();mode="free";markProgress();
+    try{if("speechSynthesis" in window)speechSynthesis.cancel()}catch(e){}
     msg("Paramos la melodía. Cuando quieras, tocá Escuchar o ¡Tocá vos!",false);
   };
   $("melListBtn").onclick=function(){sfx("click");melodiesMenu()};
@@ -4471,6 +4487,9 @@ function musicFigures(){
 }
 function playFigure(fig,idx){
   stopMusicTimers();
+  /* sin voz mientras suena la figura: se escucha la nota y se cuentan
+     los tiempos en pantalla; la voz alaba recién cuando terminó */
+  try{if("speechSynthesis" in window)speechSynthesis.cancel()}catch(e){}
   var el=$("figCount-"+idx);
   var beatMs=680;
   function showCount(txt){
@@ -4478,11 +4497,15 @@ function playFigure(fig,idx){
   }
   function done(){
     if(el){el.textContent="Contá: "+fig.count;el.classList.remove("counting")}
-  }
-  if(fig.kind==="rest"){
-    speak("Silencio de "+fig.name.replace("Silencio de ","")+". No suena nada, pero contamos igual: "+fig.count.replace(/·/g,",")+".");
-  }else{
-    speak("La "+fig.name.toLowerCase()+". Contá conmigo: "+fig.count.replace(/·/g,",")+".");
+    var n=kidName();
+    var praiseText=n?("¡Excelente, "+n+", lo hiciste muy bien! "):"¡Excelente, lo hiciste muy bien! ";
+    if(fig.kind==="rest"){
+      speak(praiseText+"Ese fue el silencio de "+fig.name.replace("Silencio de ","").toLowerCase()
+        +": no suena nada, pero contaste "+fig.count.replace(/·/g,",")+".");
+    }else{
+      speak(praiseText+"Esa fue la "+fig.name.toLowerCase()
+        +": contaste "+fig.count.replace(/·/g,",")+".");
+    }
   }
   var steps;
   if(fig.beats>=1){
@@ -4538,10 +4561,13 @@ function musicWhere(){
     +'<button class="btn grey" id="whereBack">← Volver a Música</button></div>';
   speak("Dónde va cada nota. En las líneas van mi, sol, si, re, fa. En los espacios van fa, la, do, mi. Tocá cada tarjeta para escucharla.");
   function tell(i){
+    /* primero suena la nota sola; la voz habla recién cuando terminó */
+    stopMusicTimers();
+    try{if("speechSynthesis" in window)speechSynthesis.cancel()}catch(e){}
     playNote(NOTES[i].f);
     var el=$("whereMsg");el.style.display="block";
     el.textContent=personalizeText("El "+noteDisplay(i)+" va "+NOTE_PLACE[i]+".");
-    speak("El "+noteSay(i)+" va "+NOTE_PLACE[i]+".");
+    musicLater(function(){speak("El "+noteSay(i)+" va "+NOTE_PLACE[i]+".")},950);
   }
   wireStaff(tell);
   card().querySelectorAll("[data-where]").forEach(function(b){
@@ -4652,20 +4678,23 @@ function placeGame(level){
         +'<button class="btn blue" id="placeHear">🔊 Escuchar cómo suena</button>'
         +'<button class="btn violet" id="placeHelp">💡 Ayuda paso a paso</button>'
         +'<button class="btn grey" id="placeBack2">← Niveles</button></div>';
-      function msg(t){
+      function msg(t,say){
         var el=$("placeMsg");el.style.display="block";
-        el.textContent=personalizeText(t);speak(t);
+        el.textContent=personalizeText(t);if(say!==false)speak(t);
       }
       card().querySelectorAll("[data-pos]").forEach(function(r){
         r.addEventListener("click",function(){
           if(solved)return;
           var pos=+r.getAttribute("data-pos");
+          try{if("speechSynthesis" in window)speechSynthesis.cancel()}catch(e){}
           playNote(NOTES[pos].f);
           if(pos===target){
             solved=true;wrongPos=-1;showHint=false;
-            addStars(1);sfx("good");
+            addStars(1);
             render();
-            msg(praise()+" Pusiste el "+noteDisplay(target)+", que va "+NOTE_PLACE[target]+".");
+            var praiseText=praise()+" Pusiste el "+noteDisplay(target)+", que va "+NOTE_PLACE[target]+".";
+            msg(praiseText,false);
+            musicLater(function(){speak(praiseText)},750);
             musicLater(function(){
               step++;errors=0;solved=false;
               if(step>=seqLen){
@@ -4680,22 +4709,23 @@ function placeGame(level){
                 render();
                 speak("Ahora poné el "+noteSay(seq[step])+" en el pentagrama.");
               }
-            },1700);
+            },2600);
           }else{
-            errors++;wrongPos=pos;sfx("bad");
+            errors++;wrongPos=pos;
             if(errors>=2)showHint=true;
             render();
-            msg(wrongPhrase()+" Tocaste el lugar del "+noteDisplay(pos)+". Te ayudo: el "
+            msg("Tocaste el lugar del "+noteDisplay(pos)+". El "
               +noteDisplay(target)+" va "+NOTE_PLACE[target]
               +". Contá de abajo para arriba: en las líneas Mi, Sol, Si, Re, Fa; en los espacios Fa, La, Do, Mi. "
               +(showHint?"Fijate en la franja rosada que brilla: ahí va. ":"")
-              +"Probá otra vez, sin apuro.");
+              +"Probá otra vez, sin apuro. Si querés, tocá 💡 Ayuda y te lo explico.",false);
           }
         });
       });
       $("placeHear").onclick=function(){
+        try{if("speechSynthesis" in window)speechSynthesis.cancel()}catch(e){}
         playNote(NOTES[target].f);
-        speak("Así suena el "+noteSay(target)+".");
+        musicLater(function(){speak("Así suena el "+noteSay(target)+".")},950);
       };
       $("placeHelp").onclick=function(){
         showHint=true;render();
@@ -4740,13 +4770,15 @@ function musicQuiz(mode){
       +'<div class="statusbox" id="mMsg" style="display:none"></div>'
       +'<div class="row"><button class="btn violet" id="mHelp">💡 Ayuda</button>'
       +'<button class="btn grey" id="mBack">← Volver a Música</button></div>';
-    function msg(t){
-      var el=$("mMsg");el.style.display="block";el.textContent=personalizeText(t);speak(t);
+    function msg(t,say){
+      var el=$("mMsg");el.style.display="block";el.textContent=personalizeText(t);if(say!==false)speak(t);
     }
     speak("¿Qué nota es la marcada con el círculo? Tocá su nombre.");
     function correct(){
-      solved=true;done++;playNote(note.f);sfx("good");addStars(1);
-      msg(praise()+" Es el "+noteDisplay(target)+", que está "+NOTE_PLACE[target]+".");
+      solved=true;done++;playNote(note.f);addStars(1);
+      var praiseText=praise()+" Es el "+noteDisplay(target)+", que está "+NOTE_PLACE[target]+".";
+      msg(praiseText,false);
+      musicLater(function(){speak(praiseText)},750);
       musicLater(function(){
         if(done>=total){
           finishGame("¡Conocés las notas!",
@@ -4754,16 +4786,19 @@ function musicQuiz(mode){
             "¡Conocés las notas del pentagrama! Do, re, mi, fa, sol, la, si, do.",
             function(){musicMenu()});
         }else round();
-      },1700);
+      },2600);
     }
     function wrong(i){
-      sfx("bad");
-      msg(wrongPhrase()+" Esa es el "+noteDisplay(i)+". La marcada está "+NOTE_PLACE[target]+". Probá otra vez, sin apuro.");
+      /* sin voz ni sonido de error al equivocarse: solo el mensaje en pantalla.
+         La voz queda para la respuesta correcta y para el botón de ayuda. */
+      try{if("speechSynthesis" in window)speechSynthesis.cancel()}catch(e){}
+      msg(wrongPhrase()+" Esa es el "+noteDisplay(i)+". La marcada está "+NOTE_PLACE[target]+". Probá otra vez, sin apuro.",false);
     }
     wireStaff(function(i){
       if(solved)return;
+      try{if("speechSynthesis" in window)speechSynthesis.cancel()}catch(e){}
       playNote(NOTES[i].f);
-      msg("Esa nota es el "+noteDisplay(i)+". Ahora tocá el nombre de la nota marcada.");
+      msg("Esa nota es el "+noteDisplay(i)+". Ahora tocá el nombre de la nota marcada.",false);
     });
     card().querySelectorAll(".notebtn").forEach(function(b){
       b.onclick=function(){
