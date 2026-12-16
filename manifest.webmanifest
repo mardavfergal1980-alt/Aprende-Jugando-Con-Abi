@@ -1,20 +1,17 @@
 {
-  "name": "Aprende Jugando con Abi",
-  "short_name": "Aprende con Abi",
-  "description": "Juego educativo para aprender letras, palabras y matemáticas jugando.",
+  "name": "Aprende Jugando",
+  "short_name": "Aprende Jugando",
+  "description": "Juego educativo para aprender a leer, palabras y matemáticas jugando. Para celular, tablet y computadora.",
   "lang": "es",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
-  "orientation": "portrait",
   "background_color": "#a8e6ff",
   "theme_color": "#35b6ff",
   "icons": [
-    {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    }
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ]
 }
