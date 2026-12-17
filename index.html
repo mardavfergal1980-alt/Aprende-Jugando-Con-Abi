@@ -625,6 +625,65 @@ var toastT=null;
 function toast(msg){var t=$("toast");t.textContent=personalizeText(msg);t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("show")},2600)}
 
 /* ============ voz ============ */
+/* ===== pronunciación paraguaya para la voz (aprende-ll-elle-2026-12-17) =====
+   Lo escrito en pantalla no cambia: solo se adapta el texto que escucha el TTS.
+   La LL se llama «elle» y suena como Y: lla lle lli llo llu -> ya ye yi yo yu.
+   También: CH y Ñ con acento en sílabas sueltas, H muda en ha he hi ho hu,
+   QUE/QUI como ke/ki, GUE/GUI sin sonar la u, CE/CI y ZA/ZE/ZI/ZO/ZU con seseo
+   (ce/ci -> se/si, za -> sa), GE/GI -> je/ji, y la V con sonido de B. */
+function phoneticEs(text){
+  if(!text)return text;
+  var t=String(text);
+  var NAMES={A:"a",B:"be",C:"se",D:"de",E:"e",F:"efe",G:"je",H:"\uE001",I:"i",J:"jota",K:"ka",L:"ele",M:"eme",N:"ene","\u00d1":"e\u00f1e",O:"o",P:"pe",Q:"cu",R:"erre",S:"ese",T:"te",U:"u",V:"be",W:"doble be",X:"equis",Y:"ye",Z:"seta",CH:"che",LL:"\uE000"};
+  /* nombres de letras que no hay que transformar (elle no debe volverse eye) */
+  t=t.replace(/\belle\b/gi,"\uE000").replace(/\bhache\b/gi,"\uE001")
+     .replace(/e\u00f1e/gi,"\uE005")
+     .replace(/\b([bcdfgjklmnpqrstvxyz])\1{2,}\b/gi,"\uE006$1");
+  /* gue/gui: la u no suena; se protege para que ge/gi no lo convierta en je/ji */
+  t=t.replace(/g\u00fc([ei])/gi,function(m,v){return "\uE004"+v}); /* güe/güi: la ü sí suena */
+  t=t.replace(/gue/gi,"\uE002").replace(/gui/gi,"\uE003");
+  /* nombre de la letra en contexto: «la letra LL», «sílabas con la Y», «LL de llave» */
+  t=t.replace(/\b(letra\s+)(LL|CH|[A-Z\u00d1])(?![A-Z\u00d1])/g,function(m,pre,L){return pre+(NAMES[L]||L)});
+  t=t.replace(/\b(con la\s+)(LL|CH|[A-Z\u00d1])(?![A-Z\u00d1])/g,function(m,pre,L){return pre+(NAMES[L]||L)});
+  t=t.replace(/(^|[\s,.:;¡!¿?()«])(LL|CH|[A-Z\u00d1])(\s+de\s+)/g,function(m,pre,L,post){return pre+(NAMES[L]||L)+post});
+  t=t.replace(/\bLL\b/g,"elle").replace(/\bll\b/g,"elle");
+  /* LL suena como Y, también dentro de palabras: llave->yabe, lluvia->yubia, caballo->cabayo */
+  t=t.replace(/LL/g,"Y").replace(/Ll/g,"Y").replace(/ll/g,"y");
+  /* QUE/QUI suenan ke/ki; sílabas sueltas qa qe qi qo qu -> ka ke ki ko ku */
+  t=t.replace(/QUE/g,"KE").replace(/Que/g,"Ke").replace(/que/g,"ke")
+     .replace(/QUI/g,"KI").replace(/Qui/g,"Ki").replace(/qui/g,"ki");
+  t=t.replace(/\bq([aeiou])\b/g,"k$1").replace(/\bQ([AEIOU])\b/g,"K$1");
+  /* seseo paraguayo y GE/GI */
+  t=t.replace(/CE/g,"SE").replace(/Ce/g,"Se").replace(/ce/g,"se")
+     .replace(/CI/g,"SI").replace(/Ci/g,"Si").replace(/ci/g,"si")
+     .replace(/GE/g,"JE").replace(/Ge/g,"Je").replace(/ge/g,"je")
+     .replace(/GI/g,"JI").replace(/Gi/g,"Ji").replace(/gi/g,"ji")
+     .replace(/Z([AEIOU])/g,"S$1").replace(/Z([aeiou])/g,"S$1").replace(/z([aeiou])/g,"s$1");
+  /* la V suena como B */
+  t=t.replace(/V/g,"B").replace(/v/g,"b");
+  /* sílabas sueltas con acento para que no las deletree: cha, ña, ya, ja... */
+  var SYL={cha:"ch\xe1",che:"ch\xe9",chi:"ch\xed",cho:"ch\xf3",chu:"ch\xfa",
+    "ña":"\xf1\xe1","\xf1e":"\xf1\xe9","\xf1i":"\xf1\xed","\xf1o":"\xf1\xf3","\xf1u":"\xf1\xfa",
+    ye:"y\xe9",yi:"y\xed",yu:"y\xfa",
+    ja:"j\xe1",je:"j\xe9",ji:"j\xed",jo:"j\xf3",ju:"j\xfa",
+    xa:"s\xe1",xe:"s\xe9",xi:"s\xed",xo:"s\xf3",xu:"s\xfa",
+    wa:"gu\xe1",we:"gu\xe9",wi:"gu\xed",wo:"gu\xf3",wu:"g\xfa",
+    ha:"a",he:"e",hi:"i",ho:"o",hu:"u"};
+  t=t.replace(/\b(cha|che|chi|cho|chu|ye|yi|yu|ja|je|ji|jo|ju|xa|xe|xi|xo|xu|wa|we|wi|wo|wu|ha|he|hi|ho|hu)\b/gi,
+    function(m){var r=SYL[m.toLowerCase()];if(!r)return m;
+      return m===m.toUpperCase()?r.toUpperCase():(m[0]===m[0].toUpperCase()?r[0].toUpperCase()+r.slice(1):r)});
+  t=t.replace(/(^|[\s,.:;\u00a1!\u00bf?()\u00ab])(\u00f1[aeiou])(?![a-z\u00e1\u00e9\u00ed\u00f3\u00fa\u00f1])/gi,
+    function(m,pre,sy){var ACC={a:"\u00e1",e:"\u00e9",i:"\u00ed",o:"\u00f3",u:"\u00fa"};
+      var r="\u00f1"+ACC[sy[1].toLowerCase()];
+      return pre+(sy===sy.toUpperCase()?r.toUpperCase():r)});
+  /* restaurar protegidos */
+  t=t.replace(/\uE000/g,"elle").replace(/\uE001/g,"hache")
+     .replace(/\uE002/g,"gue").replace(/\uE003/g,"gui")
+     .replace(/\uE004([ei])/g,"g\u00fc$1")
+     .replace(/\uE005/g,"e\u00f1e")
+     .replace(/\uE006([a-z])/gi,"$1$1$1");
+  return t;
+}
 function speak(text){
   text=personalizeText(text);
   if(sectionIntroPending&&kidName()&&text&&text.length>=28){
@@ -635,7 +694,7 @@ function speak(text){
   if(!voiceOn||!("speechSynthesis" in window))return;
   try{
     speechSynthesis.cancel();
-    var u=new SpeechSynthesisUtterance(text);
+    var u=new SpeechSynthesisUtterance(phoneticEs(text));
     u.lang="es-ES";u.rate=0.82;u.pitch=1.12;
     var vs=speechSynthesis.getVoices(),v=null;
     for(var i=0;i<vs.length;i++){if(/^es/i.test(vs[i].lang)){v=vs[i];if(/es[-_](ES|MX|AR|PY)/i.test(vs[i].lang))break}}
@@ -707,7 +766,7 @@ var ABC=[
  ["A","a","a","abeja","🐝"],["B","be","bbb","bebé","👶"],["C","ce","ccc","casa","🏠"],
  ["D","de","ddd","dedo","☝️"],["E","e","e","elefante","🐘"],["F","efe","fff","flor","🌸"],
  ["G","ge","ggg","gato","🐱"],["H","hache","no suena","huevo","🥚"],["I","i","i","isla","🏝️"],
- ["J","jota","jjj","jirafa","🦒"],["K","ka","kkk","kiwi","🥝"],["L","ele","lll","luna","🌙"],
+ ["J","jota","jjj","jirafa","🦒"],["K","ka","kkk","kiwi","🥝"],["L","ele","lll","luna","🌙"],["LL","elle","ya, ye, yi, yo, yu","llave","🔑"],
  ["M","eme","mmm","mamá","👩"],["N","ene","nnn","nube","☁️"],["Ñ","eñe","ñññ","ñandú","🪶"],
  ["O","o","o","oso","🐻"],["P","pe","ppp","papá","👨"],["Q","cu","qqq","queso","🧀"],
  ["R","erre","rrr","rana","🐸"],["S","ese","sss","sol","☀️"],["T","te","ttt","tortuga","🐢"],
@@ -728,6 +787,7 @@ var ABC_WORDS={
  J:[["jirafa","🦒"],["jugo","🧃"],["jabón","🧼"],["jamón","🍖"],["juguete","🧸"],["jardín","🌷"]],
  K:[["kiwi","🥝"],["koala","🐨"],["kayak","🛶"],["kiosco","🏪"],["karate","🥋"],["kilo","⚖️"]],
  L:[["luna","🌙"],["león","🦁"],["libro","📚"],["lápiz","✏️"],["leche","🥛"],["loro","🦜"]],
+ LL:[["llave","🔑"],["lluvia","🌧️"],["gallo","🐓"],["silla","🪑"],["estrella","⭐"],["caballo","🐴"]],
  M:[["mamá","👩"],["manzana","🍎"],["mono","🐵"],["mesa","🪑"],["mariposa","🦋"],["mochila","🎒"]],
  N:[["nube","☁️"],["nariz","👃"],["naranja","🍊"],["nene","🧒"],["noche","🌙"],["nido","🪺"]],
  "Ñ":[["ñandú","🪶"],["ñoquis","🍝"],["ñandutí","🧶"],["ñame","🍠"],["ñu","🐃"],["ñandú bebé","🐣"]],
@@ -5032,7 +5092,7 @@ function openStory(idx){
       return;
     }
     st.pos=pos;highlight(pos);
-    var u=new SpeechSynthesisUtterance(sentences[pos]);
+    var u=new SpeechSynthesisUtterance(phoneticEs(sentences[pos]));
     u.lang="es-ES";u.rate=0.88;u.pitch=1.05;
     var vs=speechSynthesis.getVoices();
     for(var i=0;i<vs.length;i++){
@@ -5062,7 +5122,7 @@ function openStory(idx){
     speechSynthesis.cancel();
     st.playing=true;st.paused=false;setButtons();
     if(kidName()){
-      var intro=new SpeechSynthesisUtterance("¡Hola, "+kidName()+"! Te cuento: "+c[0]+".");
+      var intro=new SpeechSynthesisUtterance(phoneticEs("¡Hola, "+kidName()+"! Te cuento: "+c[0]+"."));
       intro.lang="es-ES";intro.rate=0.88;intro.pitch=1.05;
       var vs2=speechSynthesis.getVoices();
       for(var i2=0;i2<vs2.length;i2++){if(/^es/i.test(vs2[i2].lang)){intro.voice=vs2[i2];break}}
