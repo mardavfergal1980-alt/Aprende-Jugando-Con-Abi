@@ -423,6 +423,60 @@ body{
 .storytext p:last-child{margin-bottom:0}
 @media(max-width:430px){.profilepill .pname{max-width:24vw}.pill{font-size:18px;padding:8px 12px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+
+/* ===== Modo Smart TV (aprende-tv-2026-12-17) ===== */
+#tvBtn{width:auto;padding:0 16px;font-size:19px;font-weight:900;color:var(--ink);font-family:inherit}
+body.tv-mode{font-size:22px}
+body.tv-mode .wrap{max-width:1500px;padding:26px 42px 90px}
+body.tv-mode .pill{font-size:28px;padding:12px 24px}
+body.tv-mode .iconbtn{width:76px;height:76px;font-size:36px;border-radius:24px}
+body.tv-mode #tvBtn{width:auto;font-size:24px;padding:0 22px}
+body.tv-mode .profilepill{font-size:24px;min-height:76px;padding:8px 22px 8px 8px}
+body.tv-mode .miniavatar{width:58px;height:58px;font-size:34px}
+body.tv-mode .hero .mascot,body.tv-mode .avatarcircle{font-size:96px}
+body.tv-mode .avatarcircle{width:168px;height:168px}
+body.tv-mode .hero h1{font-size:64px}
+body.tv-mode .hero p{font-size:28px}
+body.tv-mode .brand{font-size:34px;padding:10px 30px}
+body.tv-mode .bigbtn{font-size:44px;padding:30px 24px;border-radius:34px}
+body.tv-mode .bigbtn small{font-size:23px}
+body.tv-mode .menu{grid-template-columns:repeat(4,1fr);gap:22px}
+body.tv-mode .tile{min-height:190px;padding:26px 14px 20px;border-radius:32px}
+body.tv-mode .tile .ic{font-size:72px}
+body.tv-mode .tile .t{font-size:28px}
+body.tv-mode .tile .s{font-size:19px}
+body.tv-mode .gtitle{font-size:46px}
+body.tv-mode .backbtn{min-width:84px;height:84px;font-size:40px;border-radius:26px}
+body.tv-mode .card{padding:30px 34px;border-radius:38px}
+body.tv-mode .instr{font-size:32px}
+body.tv-mode .sub{font-size:23px}
+body.tv-mode .btn{font-size:28px;min-height:80px;padding:20px 30px;border-radius:26px}
+body.tv-mode .chip{font-size:32px;min-height:78px;padding:18px 28px}
+body.tv-mode .abc{grid-template-columns:repeat(7,1fr);gap:18px}
+body.tv-mode .abcbtn{min-height:140px;border-radius:28px}
+body.tv-mode .abcbtn .L{font-size:56px}
+body.tv-mode .abcbtn .l{font-size:28px}
+body.tv-mode .abcbtn .e{font-size:38px}
+body.tv-mode .pic{font-size:150px}
+body.tv-mode .lbox{width:88px;height:102px;font-size:58px}
+body.tv-mode .ltile{width:92px;height:92px;font-size:48px}
+body.tv-mode .opt{min-width:140px;font-size:50px;padding:24px 16px}
+body.tv-mode .eq{font-size:84px}
+body.tv-mode .scell{width:72px;height:72px;font-size:38px}
+body.tv-mode .witem{font-size:26px;min-height:64px;padding:14px 22px}
+body.tv-mode .storybtn{min-height:96px}
+body.tv-mode .storybtn .st{font-size:27px}
+body.tv-mode .storytext{font-size:36px;line-height:1.7;padding:30px}
+body.tv-mode .nameinput{font-size:38px;padding:24px}
+body.tv-mode .footer-note{font-size:20px}
+body.tv-mode .tv-focus{outline:7px solid #ff2e7e!important;outline-offset:4px;
+  box-shadow:0 0 0 12px rgba(255,217,61,.9),0 14px 34px rgba(38,48,107,.45)!important;
+  transform:scale(1.06);position:relative;z-index:5;transition:transform .12s}
+#tvHint{display:none}
+body.tv-mode #tvHint{display:block;position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:999;
+  background:rgba(38,48,107,.92);color:#fff;font-weight:900;font-size:21px;border-radius:999px;padding:12px 28px;
+  box-shadow:0 10px 30px rgba(0,0,0,.35);white-space:nowrap}
+@media(max-width:900px){body.tv-mode .menu{grid-template-columns:1fr 1fr}body.tv-mode .abc{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
@@ -5332,6 +5386,175 @@ if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("sw.js").catch(function () {});
   });
 }
+</script>
+
+<script>
+/* ===== Modo Smart TV: flechas del control + OK (aprende-tv-2026-12-17) ===== */
+(function(){
+"use strict";
+var LS="aprendeJugandoModoTV";
+function param(name){try{return new URLSearchParams(location.search).get(name)}catch(e){return null}}
+function autoTV(){
+  var ua=(navigator.userAgent||"").toLowerCase();
+  if(/smarttv|smart-tv|tizen|webos|netcast|googletv|android tv|bravia|viera|hbbtv/.test(ua))return true;
+  var big=Math.max(window.innerWidth||0,document.documentElement.clientWidth||0)>=1024;
+  var noTouch=!('ontouchstart' in window)&&(navigator.maxTouchPoints||0)===0;
+  var noHover=false;try{noHover=window.matchMedia('(hover: none)').matches}catch(e){}
+  return big&&(noTouch||noHover);
+}
+var tvOn=false,current=null,hint=null,btn=null;
+
+/* --- elección espacial pura (probable sin DOM) --- */
+function tvPick(cands,cur,dir){
+  if(!cands.length)return null;
+  if(!cur)return cands[0];
+  var cx=cur.left+cur.width/2,cy=cur.top+cur.height/2,best=null,bestScore=Infinity;
+  for(var i=0;i<cands.length;i++){
+    var r=cands[i];if(r===cur)continue;
+    var x=r.left+r.width/2,y=r.top+r.height/2,dx=x-cx,dy=y-cy;
+    var primary,perp;
+    if(dir==="right"){if(dx<=4)continue;primary=dx;perp=Math.abs(dy)}
+    else if(dir==="left"){if(dx>=-4)continue;primary=-dx;perp=Math.abs(dy)}
+    else if(dir==="down"){if(dy<=4)continue;primary=dy;perp=Math.abs(dx)}
+    else{if(dy>=-4)continue;primary=-dy;perp=Math.abs(dx)}
+    /* castigar fuerte el desvío lateral: quedarse en la misma fila/columna */
+    var score=primary+perp*3;
+    if(score<bestScore){bestScore=score;best=r}
+  }
+  return best;
+}
+window.__tvPick=tvPick;
+
+function visible(el){
+  if(!el||el.disabled)return false;
+  if(el.type==="hidden"||el.type==="file")return false;
+  var st=window.getComputedStyle(el);
+  if(st.display==="none"||st.visibility==="hidden"||st.opacity==="0")return false;
+  var r=el.getBoundingClientRect();
+  return r.width>4&&r.height>4;
+}
+function clickables(){
+  var nodes=document.querySelectorAll('button,a[href],input,select,textarea,[role="button"],[tabindex]');
+  var out=[];
+  for(var i=0;i<nodes.length;i++){
+    var el=nodes[i];
+    if(el.getAttribute&&el.getAttribute("tabindex")==="-1")continue;
+    if(visible(el))out.push(el);
+  }
+  return out;
+}
+function setFocus(el){
+  if(current&&current.classList)current.classList.remove("tv-focus");
+  current=el||null;
+  if(!current)return;
+  current.classList.add("tv-focus");
+  try{current.focus({preventScroll:true})}catch(e){try{current.focus()}catch(e2){}}
+  try{current.scrollIntoView({block:"center",inline:"center",behavior:"smooth"})}catch(e){
+    try{current.scrollIntoView()}catch(e2){}
+  }
+}
+function firstFocus(){
+  var list=clickables();
+  /* preferir el botón principal de la pantalla visible */
+  var pref=null;
+  for(var i=0;i<list.length;i++){
+    var el=list[i];
+    if(el.id==="adventureBtn"||el.classList.contains("bigbtn")){pref=el;break}
+  }
+  setFocus(pref||list[0]||null);
+}
+function move(dir){
+  var list=clickables();
+  if(!list.length)return;
+  if(!current||list.indexOf(current)<0){firstFocus();return}
+  var rects=list.map(function(el){return el.getBoundingClientRect()});
+  var curRect=current.getBoundingClientRect();
+  var picked=tvPick(rects,curRect,dir);
+  if(picked)setFocus(list[rects.indexOf(picked)]);
+}
+function goBack(){
+  var backs=document.querySelectorAll('.backbtn');
+  for(var i=0;i<backs.length;i++)if(visible(backs[i])){backs[i].click();return true}
+  var btns=document.querySelectorAll('button');
+  for(var j=0;j<btns.length;j++){
+    if(visible(btns[j])&&/volver/i.test(btns[j].textContent||"")){btns[j].click();return true}
+  }
+  return false;
+}
+function onKey(e){
+  if(!tvOn)return;
+  var k=e.key||"";
+  var code=e.keyCode||e.which||0;
+  var dirs={ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right",
+            Up:"up",Down:"down",Left:"left",Right:"right"};
+  if(dirs[k]||(code>=37&&code<=40)){
+    e.preventDefault();e.stopPropagation();
+    move(dirs[k]||{37:"left",38:"up",39:"right",40:"down"}[code]);
+    return;
+  }
+  if(k==="Enter"||k===" "||code===13||code===32){
+    if(current&&visible(current)){
+      /* en el input del nombre, Enter ya guarda: dejar pasar */
+      if(current.tagName==="INPUT"&&current.type==="text"&&k===" ")return;
+      e.preventDefault();e.stopPropagation();
+      current.click();
+      setTimeout(ensureFocus,350);
+    }
+    return;
+  }
+  if(k==="Backspace"||k==="Escape"||k==="GoBack"||k==="BrowserBack"||code===8||code===27||code===461||code===10009){
+    if(current&&current.tagName==="INPUT"&&current.type==="text"&&k==="Backspace")return;
+    e.preventDefault();e.stopPropagation();
+    if(goBack())setTimeout(ensureFocus,350);
+  }
+}
+function ensureFocus(){
+  if(!tvOn)return;
+  var list=clickables();
+  if(!current||list.indexOf(current)<0)firstFocus();
+  else setFocus(current);
+}
+function setTV(on,save){
+  tvOn=!!on;
+  document.body.classList.toggle("tv-mode",tvOn);
+  if(btn)btn.textContent=tvOn?"📱 Salir TV":"📺 Modo TV";
+  if(save){try{localStorage.setItem(LS,tvOn?"1":"0")}catch(e){}}
+  if(tvOn){setTimeout(firstFocus,60)}
+  else if(current&&current.classList){current.classList.remove("tv-focus");current=null}
+}
+function init(){
+  var top=document.querySelector(".topbar");
+  if(top){
+    btn=document.createElement("button");
+    btn.className="iconbtn";btn.id="tvBtn";btn.type="button";
+    btn.setAttribute("aria-label","Activar o salir del modo Smart TV");
+    btn.textContent="📺 Modo TV";
+    btn.addEventListener("click",function(){setTV(!tvOn,true)});
+    top.appendChild(btn);
+  }
+  hint=document.createElement("div");hint.id="tvHint";
+  hint.textContent="📺 Flechas para moverte · OK para elegir · Atrás para volver";
+  document.body.appendChild(hint);
+  document.addEventListener("keydown",onKey,true);
+  /* si la pantalla cambia (nuevo juego), recuperar un foco válido */
+  var mo=null,timer=null;
+  try{
+    mo=new MutationObserver(function(){
+      if(!tvOn)return;
+      clearTimeout(timer);timer=setTimeout(ensureFocus,180);
+    });
+    mo.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["class","style","hidden","disabled"]});
+  }catch(e){}
+  var p=param("tv"),saved=null;
+  try{saved=localStorage.getItem(LS)}catch(e){}
+  if(p==="1")setTV(true,false);
+  else if(p==="0")setTV(false,false);
+  else if(saved==="1")setTV(true,false);
+  else if(saved!=="0"&&autoTV())setTV(true,false);
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);
+else init();
+})();
 </script>
 </body>
 </html>
