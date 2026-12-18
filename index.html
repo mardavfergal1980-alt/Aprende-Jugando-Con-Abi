@@ -528,6 +528,8 @@ body.tv-mode input[type="text"]:focus{outline:7px solid #ff2e7e!important;outlin
       <p id="heroSub">Jugá, practicá lectura y completá las palabras</p>
     </div>
     <button class="bigbtn" id="adventureBtn">▶ ¡EMPEZAR LA AVENTURA!<small>Un juego, después las letras que faltan y una cuenta</small></button>
+    <div style="text-align:center;margin:14px 0 4px"><button class="btn blue" id="testSoundBtn" type="button">🔊 Probar sonido</button></div>
+    <p id="voiceNotice" role="alert" style="display:none;text-align:center;font-weight:800;color:#b0004d;background:#ffe3ef;border-radius:18px;padding:14px 18px;margin:12px auto;max-width:900px"></p>
     <div class="menu" id="menu"></div>
     <p class="footer-note">Aprende Jugando, para todos los niños. Tocá el parlante 🔊 para escuchar y repetí en voz alta.</p>
   </section>
@@ -764,6 +766,87 @@ function phoneticEs(text){
      .replace(/\uE006([a-z])/gi,"$1$1$1");
   return t;
 }
+/* ===== voz robusta para Smart TV (aprende-tv-voz-2026-12-18) =====
+   En teles el TTS suele quedar mudo si: habla antes del primer toque/tecla,
+   no hay voz en español y se pide lang es-ES igual, la cola queda pausada,
+   o se cancela y se habla en el mismo instante. Por eso: desbloqueo con el
+   primer gesto, resume() antes de hablar, voz en español si existe y si no
+   CUALQUIER voz disponible con su propio idioma, reintento sin voz forzada
+   si no arranca, y aviso en pantalla si el aparato no tiene voz. */
+var voiceCache=[], speechUnlocked=false, speechEverStarted=false,
+    speechToken=0, speechWarned=false, speechResumeTimer=null;
+function refreshVoices(){
+  try{voiceCache=("speechSynthesis" in window)?(speechSynthesis.getVoices()||[]):[]}catch(e){voiceCache=[]}
+  return voiceCache;
+}
+function pickVoice(){
+  var vs=voiceCache.length?voiceCache:refreshVoices(), i, v=null;
+  for(i=0;i<vs.length;i++){if(/^es[-_](PY|ES|MX|AR|US)/i.test(vs[i].lang||""))return vs[i]}
+  for(i=0;i<vs.length;i++){if(/^es/i.test(vs[i].lang||""))return vs[i]}
+  for(i=0;i<vs.length;i++){if(vs[i].default)return vs[i]}
+  return vs.length?vs[0]:null; /* sin español: cualquier voz, mejor que silencio */
+}
+function voiceNoticeShow(msg){
+  var n=document.getElementById("voiceNotice");
+  if(n){n.textContent=msg;n.style.display="block"}
+  if(!speechWarned){speechWarned=true;try{toast(msg)}catch(e){}}
+}
+function voiceNoticeHide(){
+  var n=document.getElementById("voiceNotice");
+  if(n)n.style.display="none";
+  speechWarned=false;
+}
+function speechFailNotice(){
+  voiceNoticeShow("🔇 No se escuchó la voz. Subí el volumen de la tele y tocá otra vez «🔊 Probar sonido». Si sigue sin hablar, el navegador de esta tele no tiene voz; en el celular la app sí habla.");
+}
+function stopResumeTimer(){if(speechResumeTimer){clearInterval(speechResumeTimer);speechResumeTimer=null}}
+function speakNow(text,token,attempt){
+  if(token!==speechToken||!voiceOn)return;
+  try{
+    if(speechSynthesis.paused)speechSynthesis.resume();
+    var u=new SpeechSynthesisUtterance(phoneticEs(text));
+    var v=attempt?null:pickVoice();
+    if(v){u.voice=v;u.lang=v.lang||"es-ES"} /* idioma de la voz real: clave en TV sin español */
+    else u.lang=(navigator.language||"es-ES");
+    u.rate=attempt?1:0.82;u.pitch=attempt?1:1.12;u.volume=1;
+    var started=false;
+    u.onstart=function(){started=true;speechEverStarted=true;speechUnlocked=true;voiceNoticeHide()};
+    u.onend=function(){if(token===speechToken)stopResumeTimer()};
+    u.onerror=function(ev){
+      if(token!==speechToken)return;
+      var err=ev&&ev.error?String(ev.error):"";
+      if(err==="interrupted"||err==="canceled")return;
+      stopResumeTimer();
+      if(!started&&attempt<1)speakAttempt(text,token,attempt+1);
+      else if(!started)speechFailNotice();
+    };
+    speechSynthesis.speak(u);
+    if(speechSynthesis.paused)speechSynthesis.resume();
+    /* algunas teles/Chrome pausan frases largas: resume periódico */
+    stopResumeTimer();
+    speechResumeTimer=setInterval(function(){
+      try{
+        if(!speechSynthesis.speaking&&!speechSynthesis.pending){stopResumeTimer();return}
+        if(speechSynthesis.paused)speechSynthesis.resume();
+      }catch(e){stopResumeTimer()}
+    },4000);
+    /* si en 1,6 s no arrancó, reintentar sin voz forzada; si tampoco, avisar */
+    setTimeout(function(){
+      if(token!==speechToken||started)return;
+      if(attempt<1)speakAttempt(text,token,attempt+1);
+      else speechFailNotice();
+    },1600);
+  }catch(e){
+    if(attempt<1)speakAttempt(text,token,attempt+1);
+    else speechFailNotice();
+  }
+}
+function speakAttempt(text,token,attempt){
+  try{speechSynthesis.cancel()}catch(e){}
+  try{if(speechSynthesis.paused)speechSynthesis.resume()}catch(e){}
+  /* cancelar y hablar en el mismo instante deja mudas a varias teles */
+  setTimeout(function(){speakNow(text,token,attempt)},attempt?120:40);
+}
 function speak(text){
   text=personalizeText(text);
   if(sectionIntroPending&&kidName()&&text&&text.length>=28){
@@ -771,18 +854,48 @@ function speak(text){
     if(text.indexOf(kidName())<0)text="¡Vamos, "+kidName()+"! "+text;
   }
   lastSay=text;
-  if(!voiceOn||!("speechSynthesis" in window))return;
-  try{
-    speechSynthesis.cancel();
-    var u=new SpeechSynthesisUtterance(phoneticEs(text));
-    u.lang="es-ES";u.rate=0.82;u.pitch=1.12;
-    var vs=speechSynthesis.getVoices(),v=null;
-    for(var i=0;i<vs.length;i++){if(/^es/i.test(vs[i].lang)){v=vs[i];if(/es[-_](ES|MX|AR|PY)/i.test(vs[i].lang))break}}
-    if(v)u.voice=v;
-    speechSynthesis.speak(u);
-  }catch(e){}
+  if(!voiceOn)return;
+  if(!("speechSynthesis" in window)||typeof SpeechSynthesisUtterance==="undefined"){
+    speechFailNotice();return;
+  }
+  var token=++speechToken;
+  speakAttempt(text,token,0);
 }
-if("speechSynthesis" in window){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){speechSynthesis.getVoices()}}
+/* Desbloqueo con el primer clic/toque/tecla (control KEEN incluido):
+   utterance silenciosa + repetir la última frase si nunca llegó a sonar. */
+function unlockSpeech(){
+  if(speechUnlocked)return;
+  speechUnlocked=true;
+  ["pointerdown","touchstart","keydown","click"].forEach(function(ev){
+    document.removeEventListener(ev,unlockSpeech,true);
+  });
+  if(!("speechSynthesis" in window))return;
+  try{
+    refreshVoices();
+    if(speechSynthesis.paused)speechSynthesis.resume();
+    var u=new SpeechSynthesisUtterance(" ");
+    u.volume=0;u.rate=1;
+    var v=pickVoice();if(v){u.voice=v;u.lang=v.lang||"es-ES"}
+    speechSynthesis.speak(u);
+    if(speechSynthesis.paused)speechSynthesis.resume();
+  }catch(e){}
+  if(voiceOn&&lastSay&&!speechEverStarted){
+    var replay=lastSay;
+    setTimeout(function(){if(!speechEverStarted&&lastSay===replay)speak(replay)},180);
+  }
+}
+["pointerdown","touchstart","keydown","click"].forEach(function(ev){
+  document.addEventListener(ev,unlockSpeech,true);
+});
+if("speechSynthesis" in window){
+  refreshVoices();
+  var prevVoicesChanged=speechSynthesis.onvoiceschanged;
+  var onVoices=function(){refreshVoices();if(typeof prevVoicesChanged==="function")try{prevVoicesChanged()}catch(e){}};
+  try{speechSynthesis.addEventListener("voiceschanged",onVoices)}catch(e){}
+  speechSynthesis.onvoiceschanged=onVoices;
+  /* las voces de la tele a veces tardan en aparecer */
+  [300,1000,2500].forEach(function(ms){setTimeout(refreshVoices,ms)});
+}
 
 /* ============ sonidos ============ */
 var AC=null;
@@ -5300,6 +5413,16 @@ $("voiceBtn").onclick=function(){
   if(!voiceOn&&"speechSynthesis" in window)speechSynthesis.cancel();
   toast(voiceOn?"Voz activada 🔊":"Voz apagada 🔇");
   if(voiceOn)speak(kidName()?("¡Hola, "+kidName()+"! ¿Qué querés jugar hoy?"):"Hola. Tocá un juego para empezar.");
+};
+$("testSoundBtn").onclick=function(){
+  voiceOn=true;$("voiceBtn").textContent="🔊";
+  lastSay="";speechUnlocked=false;unlockSpeech();
+  sfx("good"); /* campanita: si esto suena, el parlante anda y falta la voz */
+  if(!("speechSynthesis" in window)||typeof SpeechSynthesisUtterance==="undefined"){
+    speechFailNotice();return;
+  }
+  refreshVoices();
+  speak("¡Hola"+(kidName()?", "+kidName():"")+"! Si escuchás esta frase, el sonido de Aprende Jugando anda bien. Tocá un juego para empezar.");
 };
 $("soundBtn").onclick=function(){
   soundOn=!soundOn;
