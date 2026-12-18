@@ -477,6 +477,19 @@ body.tv-mode #tvHint{display:block;position:fixed;left:50%;transform:translateX(
   background:rgba(38,48,107,.92);color:#fff;font-weight:900;font-size:21px;border-radius:999px;padding:12px 28px;
   box-shadow:0 10px 30px rgba(0,0,0,.35);white-space:nowrap}
 @media(max-width:900px){body.tv-mode .menu{grid-template-columns:1fr 1fr}body.tv-mode .abc{grid-template-columns:repeat(4,1fr)}}
+
+/* ===== mini teclado KEEN: cursor, hover y foco con Tab (aprende-keen-2026-12-17) ===== */
+body{cursor:auto}
+button,a,input,select,textarea,[role="button"]{cursor:pointer}
+input[type="text"],textarea{cursor:text}
+:focus-visible{outline:5px solid #ff2e7e;outline-offset:3px}
+body.tv-mode{cursor:auto}
+body.tv-mode button:hover,body.tv-mode a:hover,body.tv-mode [role="button"]:hover,
+body.tv-mode input:hover,body.tv-mode select:hover,body.tv-mode textarea:hover{
+  outline:6px solid #35b6ff;outline-offset:3px;filter:brightness(1.07)}
+body.tv-mode :focus-visible{outline:7px solid #ff2e7e!important;outline-offset:4px;
+  box-shadow:0 0 0 12px rgba(255,217,61,.9),0 14px 34px rgba(38,48,107,.45)!important}
+body.tv-mode input[type="text"]:focus{outline:7px solid #ff2e7e!important;outline-offset:2px;background:#fffbe8}
 </style>
 </head>
 <body>
@@ -5481,29 +5494,64 @@ function goBack(){
   }
   return false;
 }
+function isTyping(el){
+  if(!el)return false;
+  if(el.isContentEditable)return true;
+  var tag=el.tagName;
+  if(tag==="TEXTAREA")return true;
+  if(tag==="INPUT"){
+    var t=(el.type||"text").toLowerCase();
+    return ["text","search","email","tel","url","password","number",""].indexOf(t)>=0;
+  }
+  return false;
+}
 function onKey(e){
-  if(!tvOn)return;
   var k=e.key||"";
   var code=e.keyCode||e.which||0;
+  var active=document.activeElement;
+  var typing=isTyping(active);
+  var isBack=(k==="Escape"||k==="GoBack"||k==="BrowserBack"||k==="Back"||code===27||code===461||code===10009);
+  /* Esc/BACK vuelve también fuera del modo TV (mini teclado) */
+  if(isBack){
+    if(typing&&k==="Escape"){active.blur();if(tvOn)setFocus(active);e.preventDefault();return}
+    e.preventDefault();e.stopPropagation();
+    if(goBack()&&tvOn)setTimeout(ensureFocus,350);
+    return;
+  }
+  if(!tvOn)return;
+  /* Escribiendo en un campo: flechas, Tab, Enter, espacio y Backspace
+     quedan para el texto, sin robar el foco. */
+  if(typing)return;
+  if(k==="Tab"||code===9){
+    /* Tab/Shift+Tab nativo, pero sincronizar el foco visual al llegar */
+    setTimeout(function(){
+      var a=document.activeElement;
+      if(a&&visible(a)&&clickables().indexOf(a)>=0)setFocus(a);
+    },0);
+    return;
+  }
   var dirs={ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right",
             Up:"up",Down:"down",Left:"left",Right:"right"};
   if(dirs[k]||(code>=37&&code<=40)){
     e.preventDefault();e.stopPropagation();
+    /* si el foco real está en otro elemento (Tab/mouse), partir de ahí */
+    if(active&&visible(active)&&clickables().indexOf(active)>=0&&active!==current){
+      if(current&&current.classList)current.classList.remove("tv-focus");
+      current=active;current.classList.add("tv-focus");
+    }
     move(dirs[k]||{37:"left",38:"up",39:"right",40:"down"}[code]);
     return;
   }
   if(k==="Enter"||k===" "||code===13||code===32){
-    if(current&&visible(current)){
-      /* en el input del nombre, Enter ya guarda: dejar pasar */
-      if(current.tagName==="INPUT"&&current.type==="text"&&k===" ")return;
+    var target=(active&&visible(active)&&clickables().indexOf(active)>=0)?active:current;
+    if(target&&visible(target)){
       e.preventDefault();e.stopPropagation();
-      current.click();
+      target.click();
       setTimeout(ensureFocus,350);
     }
     return;
   }
-  if(k==="Backspace"||k==="Escape"||k==="GoBack"||k==="BrowserBack"||code===8||code===27||code===461||code===10009){
-    if(current&&current.tagName==="INPUT"&&current.type==="text"&&k==="Backspace")return;
+  if(k==="Backspace"||code===8){
     e.preventDefault();e.stopPropagation();
     if(goBack())setTimeout(ensureFocus,350);
   }
@@ -5533,9 +5581,31 @@ function init(){
     top.appendChild(btn);
   }
   hint=document.createElement("div");hint.id="tvHint";
-  hint.textContent="📺 Flechas para moverte · OK para elegir · Atrás para volver";
+  hint.textContent="📺 Flechas o mouse para moverte · OK/Enter para elegir · BACK/Esc para volver";
   document.body.appendChild(hint);
   document.addEventListener("keydown",onKey,true);
+  /* mouse/touchpad y Tab: el foco visual sigue al elemento real */
+  document.addEventListener("focusin",function(e){
+    if(!tvOn)return;
+    var a=e.target;
+    if(a&&a!==current&&visible(a)&&clickables().indexOf(a)>=0){
+      if(current&&current.classList)current.classList.remove("tv-focus");
+      current=a;a.classList.add("tv-focus");
+    }
+  });
+  document.addEventListener("mouseover",function(e){
+    if(!tvOn)return;
+    var a=e.target&&e.target.closest?e.target.closest('button,a[href],input,select,textarea,[role="button"]'):null;
+    if(a&&visible(a)&&a!==current){
+      if(current&&current.classList)current.classList.remove("tv-focus");
+      current=a;a.classList.add("tv-focus");
+    }
+  });
+  document.addEventListener("click",function(e){
+    if(!tvOn)return;
+    var a=e.target&&e.target.closest?e.target.closest('button,a[href],input,select,textarea,[role="button"]'):null;
+    if(a&&visible(a)){current=a;setTimeout(ensureFocus,350)}
+  },true);
   /* si la pantalla cambia (nuevo juego), recuperar un foco válido */
   var mo=null,timer=null;
   try{
