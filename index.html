@@ -481,6 +481,39 @@ body.tv-mode .tarea-result{font-size:34px;padding:22px}
   .tarea-key{min-width:54px;height:60px;font-size:30px}
 }
 
+
+/* ===== Inglés con imágenes y voz (aprende-ingles-2026-12-19) ===== */
+.ing-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+@media(min-width:640px){.ing-grid{grid-template-columns:1fr 1fr 1fr}}
+.ing-card{border:none;cursor:pointer;font-family:inherit;background:#fff;border-radius:26px;padding:18px 8px 14px;
+  box-shadow:0 7px 0 rgba(38,48,107,.18);text-align:center;color:var(--ink);min-height:158px}
+.ing-card:active{transform:translateY(4px)}
+.ing-card .e{font-size:64px;line-height:1.15;display:block;filter:drop-shadow(0 5px 0 rgba(38,48,107,.12))}
+.ing-card .en{font-size:30px;font-weight:900;display:block;color:#174a7c;line-height:1.1}
+.ing-card .es{font-size:17px;font-weight:800;display:block;color:#5a67a8}
+.ing-card .dots{font-size:17px;letter-spacing:2px;display:block;line-height:1.3;word-break:break-all}
+.ing-detail{text-align:center}
+.ing-detail .e{font-size:150px;line-height:1.15;display:block;filter:drop-shadow(0 10px 0 rgba(38,48,107,.14))}
+.ing-detail .en{font-size:clamp(48px,13vw,76px);font-weight:900;color:#174a7c;line-height:1.05}
+.ing-detail .es{font-size:26px;font-weight:800;color:#5a67a8;margin:4px 0 10px}
+.ing-detail .dots{font-size:30px;letter-spacing:4px;line-height:1.4;word-break:break-all}
+.ing-game{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
+.ing-opt{border:none;cursor:pointer;font-family:inherit;background:#fff;border-radius:28px;padding:22px 8px;
+  font-size:92px;line-height:1.15;box-shadow:0 8px 0 rgba(38,48,107,.18);min-height:170px}
+.ing-opt:active{transform:translateY(4px)}
+.ing-opt.good{background:#d9f9e3;outline:6px solid #3ecf6e}
+.ing-opt.bad{opacity:.45}
+body.tv-mode .ing-grid{grid-template-columns:repeat(4,1fr);gap:22px}
+body.tv-mode .ing-card{min-height:230px;padding:26px 12px 20px;border-radius:34px}
+body.tv-mode .ing-card .e{font-size:96px}
+body.tv-mode .ing-card .en{font-size:44px}
+body.tv-mode .ing-card .es{font-size:26px}
+body.tv-mode .ing-detail .e{font-size:220px}
+body.tv-mode .ing-detail .en{font-size:96px}
+body.tv-mode .ing-detail .es{font-size:38px}
+body.tv-mode .ing-game{grid-template-columns:repeat(4,1fr);gap:22px}
+body.tv-mode .ing-opt{font-size:140px;min-height:250px;border-radius:36px}
+
 /* ===== Modo Smart TV (aprende-tv-2026-12-17) ===== */
 #tvBtn{width:auto;padding:0 16px;font-size:19px;font-weight:900;color:var(--ink);font-family:inherit}
 body.tv-mode{font-size:22px}
@@ -5785,10 +5818,212 @@ function tareaInicial(){
   });
 }
 
+
+/* ============ INGLÉS con imágenes y voz (aprende-ingles-2026-12-19) ============
+   Inglés básico para niños chiquitos: tarjetas grandes con imagen, la
+   palabra en inglés, su significado en español y la voz pronunciando en
+   inglés. Categorías: números, colores, animales, naturaleza, casa,
+   comida y familia/cuerpo. Mini juego suave «Tocá el tree». */
+/*__INGLES_DATA_START__*/
+var INGLES=[
+ {id:"numbers",ic:"🔢",t:"Numbers",s:"números del 1 al 10",cls:"c-blue",words:[
+  {en:"one",es:"uno",e:"1️⃣",n:1},{en:"two",es:"dos",e:"2️⃣",n:2},{en:"three",es:"tres",e:"3️⃣",n:3},
+  {en:"four",es:"cuatro",e:"4️⃣",n:4},{en:"five",es:"cinco",e:"5️⃣",n:5},{en:"six",es:"seis",e:"6️⃣",n:6},
+  {en:"seven",es:"siete",e:"7️⃣",n:7},{en:"eight",es:"ocho",e:"8️⃣",n:8},{en:"nine",es:"nueve",e:"9️⃣",n:9},
+  {en:"ten",es:"diez",e:"🔟",n:10}]},
+ {id:"colors",ic:"🌈",t:"Colors",s:"colores",cls:"c-pink",words:[
+  {en:"red",es:"rojo",e:"🔴"},{en:"blue",es:"azul",e:"🔵"},{en:"green",es:"verde",e:"🟢"},
+  {en:"yellow",es:"amarillo",e:"🟡"},{en:"orange",es:"naranja",e:"🟠"},{en:"pink",es:"rosa",e:"🩷"},
+  {en:"purple",es:"violeta",e:"🟣"},{en:"black",es:"negro",e:"⚫"},{en:"white",es:"blanco",e:"⚪"},
+  {en:"brown",es:"marrón",e:"🟤"}]},
+ {id:"animals",ic:"🐶",t:"Animals",s:"animales",cls:"c-orange",words:[
+  {en:"dog",es:"perro",e:"🐶"},{en:"cat",es:"gato",e:"🐱"},{en:"bird",es:"pájaro",e:"🐦"},
+  {en:"fish",es:"pez",e:"🐠"},{en:"cow",es:"vaca",e:"🐮"},{en:"pig",es:"cerdo",e:"🐷"},
+  {en:"horse",es:"caballo",e:"🐴"},{en:"duck",es:"pato",e:"🦆"},{en:"lion",es:"león",e:"🦁"},
+  {en:"frog",es:"rana",e:"🐸"},{en:"monkey",es:"mono",e:"🐵"},{en:"bear",es:"oso",e:"🐻"}]},
+ {id:"nature",ic:"🌳",t:"Nature",s:"naturaleza",cls:"c-green",words:[
+  {en:"tree",es:"árbol",e:"🌳"},{en:"sun",es:"sol",e:"☀️"},{en:"moon",es:"luna",e:"🌙"},
+  {en:"star",es:"estrella",e:"⭐"},{en:"flower",es:"flor",e:"🌸"},{en:"water",es:"agua",e:"💧"},
+  {en:"rain",es:"lluvia",e:"🌧️"},{en:"cloud",es:"nube",e:"☁️"},{en:"mountain",es:"montaña",e:"⛰️"},
+  {en:"river",es:"río",e:"🏞️"},{en:"leaf",es:"hoja",e:"🍃"},{en:"rainbow",es:"arcoíris",e:"🌈"}]},
+ {id:"home",ic:"🏠",t:"Home",s:"la casa",cls:"c-violet",words:[
+  {en:"house",es:"casa",e:"🏠"},{en:"door",es:"puerta",e:"🚪"},{en:"window",es:"ventana",e:"🪟"},
+  {en:"bed",es:"cama",e:"🛏️"},{en:"chair",es:"silla",e:"🪑"},{en:"book",es:"libro",e:"📚"},
+  {en:"ball",es:"pelota",e:"⚽"},{en:"car",es:"auto",e:"🚗"},{en:"key",es:"llave",e:"🔑"},
+  {en:"clock",es:"reloj",e:"🕐"}]},
+ {id:"food",ic:"🍎",t:"Food",s:"comida",cls:"c-red",words:[
+  {en:"apple",es:"manzana",e:"🍎"},{en:"banana",es:"banana",e:"🍌"},{en:"bread",es:"pan",e:"🍞"},
+  {en:"milk",es:"leche",e:"🥛"},{en:"cheese",es:"queso",e:"🧀"},{en:"egg",es:"huevo",e:"🥚"},
+  {en:"orange",es:"naranja",e:"🍊"},{en:"strawberry",es:"frutilla",e:"🍓"},{en:"cake",es:"torta",e:"🍰"},
+  {en:"juice",es:"jugo",e:"🧃"}]},
+ {id:"family",ic:"👨‍👩‍👧",t:"Family & body",s:"familia y cuerpo",cls:"c-teal",words:[
+  {en:"mom",es:"mamá",e:"👩"},{en:"dad",es:"papá",e:"👨"},{en:"baby",es:"bebé",e:"👶"},
+  {en:"hand",es:"mano",e:"✋"},{en:"eye",es:"ojo",e:"👁️"},{en:"nose",es:"nariz",e:"👃"},
+  {en:"mouth",es:"boca",e:"👄"},{en:"foot",es:"pie",e:"🦶"},{en:"hair",es:"pelo",e:"💇"},
+  {en:"heart",es:"corazón",e:"❤️"}]}
+];
+/*__INGLES_DATA_END__*/
+/* Opciones del mini juego: la correcta + 3 de su misma categoría,
+   todas con dibujo distinto, barajadas. */
+function inglesGameOptions(catWords,target,rng){
+  rng=rng||Math.random;
+  var pool=catWords.filter(function(w){return w!==target&&w.e!==target.e});
+  var opts=[target];
+  while(opts.length<4&&pool.length){
+    opts.push(pool.splice(Math.floor(rng()*pool.length),1)[0]);
+  }
+  for(var i=opts.length-1;i>0;i--){var j=Math.floor(rng()*(i+1)),t=opts[i];opts[i]=opts[j];opts[j]=t}
+  return opts;
+}
+/* Voz en inglés: busca voz en-US/en-GB/inglesa; si el aparato no tiene,
+   igual lo intenta con la voz disponible en idioma inglés, sin romper. */
+function speakEn(text){
+  lastSay="Escuchá la palabra en inglés y repetila.";
+  if(!voiceOn)return;
+  if(!("speechSynthesis" in window)||typeof SpeechSynthesisUtterance==="undefined"){
+    toast("Este aparato no tiene voz 😢");return;
+  }
+  try{
+    speechSynthesis.cancel();
+    if(speechSynthesis.paused)speechSynthesis.resume();
+    var vs=refreshVoices(),v=null,i;
+    for(i=0;i<vs.length;i++){if(/^en[-_]US/i.test(vs[i].lang||"")){v=vs[i];break}}
+    if(!v)for(i=0;i<vs.length;i++){if(/^en[-_]GB/i.test(vs[i].lang||"")){v=vs[i];break}}
+    if(!v)for(i=0;i<vs.length;i++){if(/^en/i.test(vs[i].lang||"")){v=vs[i];break}}
+    var u=new SpeechSynthesisUtterance(text);
+    if(v){u.voice=v;u.lang=v.lang||"en-US"}else u.lang="en-US";
+    u.rate=0.78;u.pitch=1.1;u.volume=1;
+    u.onstart=function(){speechEverStarted=true;speechUnlocked=true;voiceNoticeHide()};
+    setTimeout(function(){
+      try{speechSynthesis.speak(u);if(speechSynthesis.paused)speechSynthesis.resume()}catch(e){}
+    },60);
+  }catch(e){}
+}
+function inglesMenu(){
+  $("gameTitle").textContent="🇬🇧 Inglés";
+  var tiles=INGLES.map(function(c){
+    return '<button class="tile '+c.cls+'" data-cat="'+c.id+'"><span class="ic">'+c.ic+'</span>'
+      +'<span class="t">'+esc(c.t)+'</span><span class="s">'+esc(c.s)+' · '+c.words.length+' palabras</span></button>';
+  }).join("");
+  card().innerHTML='<p class="instr">🇬🇧 English! Inglés con dibujos</p>'
+    +'<p class="sub">Tocá una tarjeta y escuchá cómo se dice en inglés.</p>'
+    +'<div class="menu" style="margin-top:6px">'+tiles
+    +'<button class="tile c-yellow" data-cat="game" style="grid-column:span 2"><span class="ic">🎮</span>'
+    +'<span class="t">Tocá el… ¡a jugar!</span><span class="s">escuchá en inglés y tocá el dibujo</span></button>'
+    +'</div>';
+  speak("Inglés con dibujos. Tocá una tarjeta y escuchá cómo se dice en inglés: números, colores, animales y muchas palabras más.");
+  card().querySelectorAll("[data-cat]").forEach(function(b){
+    b.onclick=function(){
+      sfx("click");
+      var id=b.getAttribute("data-cat");
+      if(id==="game"){inglesGame(0);return}
+      var cat=INGLES.filter(function(c){return c.id===id})[0];
+      if(cat)inglesCards(cat);
+    };
+  });
+}
+function inglesDots(w){
+  if(!w.n)return "";
+  var d="";for(var i=0;i<w.n;i++)d+="⭐";
+  return '<span class="dots" aria-hidden="true">'+d+'</span>';
+}
+function inglesCards(cat){
+  $("gameTitle").textContent="🇬🇧 "+cat.t;
+  card().innerHTML='<p class="instr">'+cat.ic+' '+esc(cat.t)+' <span style="color:#5a67a8">('+esc(cat.s)+')</span></p>'
+    +'<p class="sub">Tocá un dibujo para escucharlo en inglés 🔊</p>'
+    +'<div class="ing-grid">'
+    +cat.words.map(function(w,i){
+      return '<button type="button" class="ing-card" data-i="'+i+'" aria-label="'+esc(w.en)+', '+esc(w.es)+'">'
+        +'<span class="e">'+w.e+'</span>'+inglesDots(w)
+        +'<span class="en">'+esc(w.en)+'</span><span class="es">'+esc(w.es)+'</span></button>';
+    }).join("")
+    +'</div><div class="row" style="margin-top:16px">'
+    +'<button class="btn grey" id="ingBack">🇬🇧 Elegir otra categoría</button></div>';
+  speak(cat.s+". Tocá un dibujo para escucharlo en inglés.");
+  card().querySelectorAll(".ing-card").forEach(function(b){
+    b.onclick=function(){sfx("click");inglesDetail(cat,+b.getAttribute("data-i"))};
+  });
+  $("ingBack").onclick=function(){sfx("click");inglesMenu()};
+}
+function inglesDetail(cat,i){
+  var w=cat.words[i];
+  $("gameTitle").textContent="🇬🇧 "+cat.t;
+  card().innerHTML='<div class="ing-detail">'
+    +'<span class="e">'+w.e+'</span>'+inglesDots(w)
+    +'<div class="en">'+esc(w.en)+'</div>'
+    +'<p class="es">en español: '+esc(w.es)+'</p>'
+    +'<div class="row">'
+    +'<button class="btn blue" id="ingSay" style="font-size:23px;padding:16px 30px">🔊 Escuchar: '+esc(w.en)+'</button>'
+    +'<button class="btn green" id="ingSaid">🗣️ ¡Ya lo dije!</button>'
+    +'</div><div class="row" style="margin-top:12px">'
+    +'<button class="btn grey" id="ingBack">⬅ Volver a las tarjetas</button>'
+    +'<button class="btn orange" id="ingNext">Siguiente ➡️</button>'
+    +'</div></div>';
+  speakEn(w.en+"! "+w.en+".");
+  $("ingSay").onclick=function(){sfx("click");speakEn(w.en+"! "+w.en+".")};
+  $("ingSaid").onclick=function(){
+    sfx("good");addStars(1);confetti();
+    speak(praisePhrase()+" Se dice "+w.en+".");
+    setTimeout(function(){speakEn(w.en)},1400);
+  };
+  $("ingBack").onclick=function(){sfx("click");inglesCards(cat)};
+  $("ingNext").onclick=function(){sfx("click");inglesDetail(cat,(i+1)%cat.words.length)};
+}
+function inglesGame(round){
+  var total=5;
+  if(round>=total){
+    celebrate("¡Inglés genial!","Escuchaste y tocaste los dibujos en inglés.",
+      "¡Inglés genial! Repetí una palabra en inglés en voz alta.",
+      "🎮 Jugar otra vez",function(){inglesGame(0)});
+    var row=document.createElement("div");row.className="row";row.style.marginTop="10px";
+    row.innerHTML='<button class="btn grey" id="ingMenuBtn">🇬🇧 Volver a Inglés</button>';
+    card().appendChild(row);
+    $("ingMenuBtn").onclick=function(){sfx("click");inglesMenu()};
+    return;
+  }
+  $("gameTitle").textContent="🇬🇧 Tocá el…";
+  var cat=bolsaPick("ingles-cat",INGLES);
+  var target=bolsaPick("ingles-word-"+cat.id,cat.words);
+  var opts=inglesGameOptions(cat.words,target);
+  var done=false;
+  card().innerHTML='<p class="instr">🎧 Escuchá y tocá: <span style="color:#174a7c">'+esc(target.en)+'</span></p>'
+    +'<p class="sub">Ronda '+(round+1)+' de '+total+' · tocá el dibujo correcto</p>'
+    +'<div class="row"><button class="btn blue" id="ingHear">🔊 Escuchar otra vez</button></div>'
+    +'<div class="ing-game">'
+    +opts.map(function(w,i){
+      return '<button type="button" class="ing-opt" data-i="'+i+'" aria-label="Dibujo '+(i+1)+'">'+w.e+'</button>';
+    }).join("")
+    +'</div><div class="row" style="margin-top:16px">'
+    +'<button class="btn grey" id="ingBack">🇬🇧 Volver a Inglés</button></div>';
+  speakEn("Touch the "+target.en+"! "+target.en+".");
+  $("ingHear").onclick=function(){speakEn("Touch the "+target.en+"! "+target.en+".")};
+  $("ingBack").onclick=function(){sfx("click");inglesMenu()};
+  card().querySelectorAll(".ing-opt").forEach(function(b){
+    b.onclick=function(){
+      if(done)return;
+      var w=opts[+b.getAttribute("data-i")];
+      if(w===target){
+        done=true;b.classList.add("good");sfx("win");confetti();addStars(2);
+        speak(praisePhrase()+" Es "+target.en+", "+target.es+".");
+        setTimeout(function(){speakEn(target.en+"!")},1500);
+        setTimeout(function(){inglesGame(round+1)},2400);
+      }else{
+        b.classList.add("bad","shake");sfx("bad");
+        var name=kidName();
+        toast("Ese es "+w.en+" ("+w.es+"). Buscá "+target.en+" 💡");
+        speak("Ese es "+w.es+". "+(name?name+", ":"")+"buscá "+target.es+". Escuchá:");
+        setTimeout(function(){speakEn(target.en+"!")},1600);
+      }
+    };
+  });
+}
+
 /* ============ MENÚ PRINCIPAL ============ */
 var MENU=[
  {ic:"📝",t:"Tarea",s:"hoja de lengua y mates · 10 ejercicios",cls:"c-blue",title:"📝 Tarea",
   run:function(){tareaMenu()}},
+ {ic:"🇬🇧",t:"Inglés",s:"números, colores y palabras con voz",cls:"c-red",title:"🇬🇧 Inglés",
+  run:function(){inglesMenu()}},
  {ic:"🎲",t:"Ludo de las letras",s:"dado, fichas y desafíos",cls:"c-violet",title:"🎲 Ludo de las letras",
   run:function(){var again=function(){gameLudo(false,function(){finishGame("¡Ganaste el Ludo!","Completaste los desafíos del tablero.","¡Ganaste el Ludo de las letras!",again)})};again()}},
  {ic:"🔤",t:"Abecedario",s:"todas las letras con voz",cls:"c-pink",title:"🔤 El abecedario",
