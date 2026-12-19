@@ -424,6 +424,63 @@ body{
 @media(max-width:430px){.profilepill .pname{max-width:24vw}.pill{font-size:18px;padding:8px 12px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 
+
+/* ===== Tarea: hoja de ejercicios (aprende-tarea-2026-12-19) ===== */
+.tarea-sheet{background:linear-gradient(180deg,#fffdf4,#fff6da);border:3px dashed #ffb400;border-radius:24px;padding:14px 12px 8px}
+.tarea-head{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-bottom:8px}
+.tarea-name{font-weight:900;font-size:19px;color:#8a5a00;background:#fff;border-radius:999px;padding:8px 16px;box-shadow:0 4px 0 rgba(38,48,107,.14)}
+.tarea-row{display:flex;align-items:center;gap:8px;background:#fff;border:3px solid #eef2ff;border-radius:20px;
+  padding:10px 10px;margin:0 0 10px;box-shadow:0 5px 0 rgba(38,48,107,.10);flex-wrap:wrap}
+.tarea-row.ok{border-color:#3ecf6e;background:#eafff0}
+.tarea-row.try{border-color:#ffb400;background:#fff8e6}
+.tarea-num{font-weight:900;color:#fff;background:#8b6cff;border-radius:50%;width:34px;height:34px;flex:0 0 34px;
+  display:flex;align-items:center;justify-content:center;font-size:18px}
+.tarea-row.ok .tarea-num{background:#2fbf5a}
+.tarea-pic{font-size:40px;line-height:1;flex:0 0 auto}
+.tarea-word{display:flex;gap:4px;flex-wrap:wrap;align-items:center;flex:1;min-width:0}
+.tarea-ch{font-size:32px;font-weight:900;color:var(--ink);min-width:24px;text-align:center;line-height:1.15}
+.tarea-blank{font-family:inherit;font-size:30px;font-weight:900;color:#c98a00;background:#fff3c4;
+  border:4px dashed #ffb400;border-radius:14px;min-width:48px;height:56px;padding:0 6px;cursor:pointer;line-height:1}
+.tarea-blank.filled{color:#177245;background:#d9f9e3;border:4px solid #3ecf6e}
+.tarea-blank.sel{outline:5px solid #ff2e7e;outline-offset:2px;transform:scale(1.08)}
+.tarea-blank.wrong{color:#b0004d;background:#ffe3ef;border-color:#ff5d8f}
+.tarea-eq{font-size:34px;font-weight:900;color:var(--ink);letter-spacing:1px}
+.tarea-listen{border:none;cursor:pointer;font-family:inherit;font-size:24px;background:#eef2ff;border-radius:16px;
+  min-width:52px;height:52px;box-shadow:0 4px 0 rgba(38,48,107,.16);flex:0 0 auto}
+.tarea-mark{font-size:28px;min-width:34px;text-align:center}
+.tarea-keys{position:sticky;bottom:8px;z-index:6;background:rgba(255,255,255,.96);border-radius:24px;
+  padding:12px 10px 10px;margin-top:14px;box-shadow:0 10px 26px rgba(38,48,107,.28);border:3px solid #eef2ff}
+.tarea-keys .sub{margin:0 0 8px}
+.tarea-keyrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.tarea-key{border:none;cursor:pointer;font-family:inherit;font-size:34px;font-weight:900;color:#fff;border-radius:18px;
+  min-width:62px;height:66px;padding:0 12px;box-shadow:0 6px 0 rgba(38,48,107,.28)}
+.tarea-key:active{transform:translateY(4px)}
+.tarea-key.erase{background:linear-gradient(180deg,#aeb8dd,#8492c4);font-size:28px}
+.tarea-key.next{background:linear-gradient(180deg,#63e08a,#2fbf5a);font-size:26px}
+.tarea-result{text-align:center;font-size:22px;font-weight:900;border-radius:20px;padding:14px 16px;margin:14px 0 4px;display:none}
+.tarea-result.show{display:block}
+.tarea-result.good{background:#d9f9e3;color:#177245}
+.tarea-result.soft{background:#fff3c4;color:#8a5a00}
+body.tv-mode .tarea-name{font-size:28px;padding:12px 24px}
+body.tv-mode .tarea-row{padding:16px 18px;margin-bottom:16px;border-radius:28px}
+body.tv-mode .tarea-num{width:52px;height:52px;flex-basis:52px;font-size:28px}
+body.tv-mode .tarea-pic{font-size:64px}
+body.tv-mode .tarea-ch{font-size:52px;min-width:38px}
+body.tv-mode .tarea-blank{font-size:48px;min-width:76px;height:88px;border-radius:20px}
+body.tv-mode .tarea-eq{font-size:56px}
+body.tv-mode .tarea-listen{font-size:36px;min-width:84px;height:84px;border-radius:24px}
+body.tv-mode .tarea-mark{font-size:44px;min-width:52px}
+body.tv-mode .tarea-key{font-size:52px;min-width:100px;height:104px;border-radius:26px}
+body.tv-mode .tarea-key.erase,body.tv-mode .tarea-key.next{font-size:38px}
+body.tv-mode .tarea-result{font-size:34px;padding:22px}
+@media(max-width:430px){
+  .tarea-ch{font-size:27px;min-width:19px}
+  .tarea-blank{font-size:26px;min-width:42px;height:50px}
+  .tarea-pic{font-size:34px}
+  .tarea-eq{font-size:29px}
+  .tarea-key{min-width:54px;height:60px;font-size:30px}
+}
+
 /* ===== Modo Smart TV (aprende-tv-2026-12-17) ===== */
 #tvBtn{width:auto;padding:0 16px;font-size:19px;font-weight:900;color:var(--ink);font-family:inherit}
 body.tv-mode{font-size:22px}
@@ -5346,8 +5403,392 @@ function openStory(idx){
 }
 
 
+
+/* ============ TAREA: hoja de ejercicios (aprende-tarea-2026-12-19) ============
+   Hoja aparte tipo tarea de la escuela: 10 ejercicios en la misma hoja.
+   Lengua (completar todas las vocales), Matemáticas (resultado o número
+   que falta) y Letra inicial. Revisar marca con suavidad, sin castigo:
+   se puede corregir y volver a revisar. Otra hoja trae ejercicios nuevos
+   con bolsa sin repetición. */
+/*__TAREA_LOGIC_START__*/
+function tareaBaseVowel(ch){
+  var map={"á":"a","é":"e","í":"i","ó":"o","ú":"u","ü":"u"};
+  return map[ch]||ch;
+}
+function tareaVowelBlanks(word){
+  var out=[],letters=String(word||"").split("");
+  letters.forEach(function(ch,i){
+    if("aeiouáéíóúü".indexOf(ch)>=0)out.push({i:i,ch:ch,base:tareaBaseVowel(ch)});
+  });
+  return out;
+}
+function tareaMakeMath(kind,rng){
+  rng=rng||Math.random;
+  function ri(min,max){return min+Math.floor(rng()*(max-min+1))}
+  var a,b,ans,eq;
+  if(kind==="suma"){a=ri(1,9);b=ri(1,Math.min(9,12-a));ans=a+b;eq=a+" + "+b+" = __"}
+  else if(kind==="resta"){a=ri(3,12);b=ri(1,a);ans=a-b;eq=a+" − "+b+" = __"}
+  else if(kind==="falta-suma"){var total=ri(3,10);a=ri(1,total-1);ans=total-a;b=total;eq=a+" + __ = "+total}
+  else{kind="falta-resta";a=ri(4,12);b=ri(0,a-1);ans=a-b;eq=a+" − __ = "+b}
+  return {kind:kind,a:a,b:b,ans:ans,eq:eq};
+}
+function tareaMathSheet(rng){
+  var kinds=["suma","suma","suma","resta","resta","resta","falta-suma","falta-suma","falta-resta","falta-resta"];
+  /* barajar con el rng recibido (en la app, Math.random) */
+  rng=rng||Math.random;
+  for(var i=kinds.length-1;i>0;i--){var j=Math.floor(rng()*(i+1)),t=kinds[i];kinds[i]=kinds[j];kinds[j]=t}
+  var out=[],seen={};
+  kinds.forEach(function(kind){
+    var ex,tries=0;
+    do{ex=tareaMakeMath(kind,rng);tries++}while(seen[ex.eq]&&tries<40);
+    seen[ex.eq]=true;out.push(ex);
+  });
+  return out;
+}
+function tareaInitialOptions(word,rng){
+  rng=rng||Math.random;
+  var first=String(word||"").charAt(0).toLowerCase();
+  var pool="bcdfglmnprstvz".split("").filter(function(c){return c!==first});
+  var opts=[first];
+  while(opts.length<4&&pool.length){
+    var c=pool.splice(Math.floor(rng()*pool.length),1)[0];
+    opts.push(c);
+  }
+  for(var i=opts.length-1;i>0;i--){var j=Math.floor(rng()*(i+1)),t=opts[i];opts[i]=opts[j];opts[j]=t}
+  return opts;
+}
+function tareaGrade(items){
+  var results=items.map(function(it){
+    return it.given!==null&&it.given!==undefined&&it.given!==""&&String(it.given)===String(it.ans);
+  });
+  var ok=results.filter(Boolean).length;
+  return {results:results,ok:ok,total:items.length,all:ok===items.length};
+}
+/*__TAREA_LOGIC_END__*/
+var TAREA_WORDS=(function(){
+  var seen={},out=[];
+  WORDS.forEach(function(w){
+    if(seen[w.w])return;seen[w.w]=true;
+    var blanks=tareaVowelBlanks(w.w);
+    if(w.w.length>=3&&w.w.length<=8&&blanks.length>=1&&blanks.length<=4&&w.w.indexOf(" ")<0)out.push(w);
+  });
+  return out;
+})();
+var TAREA_INITIAL_WORDS=TAREA_WORDS.filter(function(w){
+  return /^[bcdfglmnprstvz]/.test(w.w)&&w.w.length>=3;
+});
+function tareaMenu(){
+  $("gameTitle").textContent="📝 Tarea";
+  card().innerHTML='<p class="instr">📝 Hoja de tarea</p>'
+    +'<p class="sub">Elegí una hoja. Son 10 ejercicios en la misma hoja, como en la escuela.</p>'
+    +'<div class="menu" style="margin-top:6px">'
+    +'<button class="tile c-orange" data-t="lengua"><span class="ic">🔤</span><span class="t">Lengua</span><span class="s">completar las vocales · m_nz_n_</span></button>'
+    +'<button class="tile c-green" data-t="mates"><span class="ic">🧮</span><span class="t">Matemáticas</span><span class="s">sumas, restas y el número que falta</span></button>'
+    +'<button class="tile c-blue" data-t="inicial" style="grid-column:span 2"><span class="ic">🅰️</span><span class="t">Letra inicial</span><span class="s">¿con qué letra empieza?</span></button>'
+    +'</div>';
+  speak("Hoja de tarea. Elegí: lengua, para completar las vocales que faltan; matemáticas, con sumas y restas; o letra inicial.");
+  card().querySelectorAll("[data-t]").forEach(function(b){
+    b.onclick=function(){
+      sfx("click");
+      var t=b.getAttribute("data-t");
+      if(t==="lengua")tareaLengua();
+      else if(t==="mates")tareaMates();
+      else tareaInicial();
+    };
+  });
+}
+/* Motor común de la hoja: filas, huecos tocables, teclado grande abajo,
+   revisar suave y otra hoja. Cada hoja arma sus ejercicios como
+   {ans, given, rowHTML(state)} y define su teclado. */
+function tareaSheet(cfg){
+  $("gameTitle").textContent=cfg.title;
+  var items=cfg.make();
+  var sel={row:0,blank:0};
+  var checked=null, rewarded=false;
+  function blankCount(it){return it.blanks?it.blanks.length:1}
+  function firstEmpty(){
+    for(var r=0;r<items.length;r++){
+      var it=items[r];
+      if(it.blanks){for(var b=0;b<it.blanks.length;b++)if(!it.given[b])return{row:r,blank:b}}
+      else if(it.given===""||it.given===null)return{row:r,blank:0};
+    }
+    return null;
+  }
+  function advance(){
+    var fe=firstEmpty();
+    if(fe){sel=fe;return}
+    /* todo lleno: quedarse donde está para poder revisar */
+  }
+  function render(keepFocus){
+    var name=kidName();
+    var rows=items.map(function(it,r){
+      var cls="tarea-row",mark="";
+      if(checked){
+        cls+=checked.results[r]?" ok":" try";
+        mark=checked.results[r]?"⭐":"💡";
+      }
+      return '<div class="'+cls+'" data-row="'+r+'">'
+        +'<span class="tarea-num">'+(r+1)+'</span>'
+        +cfg.rowHTML(it,r,sel,checked)
+        +'<span class="tarea-mark" aria-hidden="true">'+mark+'</span></div>';
+    }).join("");
+    card().innerHTML='<p class="instr">'+esc(cfg.instr)+'</p>'
+      +'<p class="sub">'+esc(cfg.sub)+'</p>'
+      +'<div class="tarea-sheet">'
+      +'<div class="tarea-head"><span class="tarea-name">📝 Tarea de '+(name?esc(name):"mí")+'</span>'
+      +'<span class="tarea-name">'+esc(cfg.sheetName)+' · 10 ejercicios</span></div>'
+      +rows
+      +'<div class="tarea-result" id="tareaResult" role="status"></div>'
+      +'<div class="row" style="margin:14px 0 6px">'
+      +'<button class="btn green" id="tareaCheck" style="font-size:23px;padding:16px 30px">✅ Revisar tarea</button>'
+      +'<button class="btn orange" id="tareaAgain">🔄 Otra hoja</button>'
+      +'<button class="btn grey" id="tareaMenuBtn">📝 Elegir hoja</button>'
+      +'</div></div>'
+      +'<div class="tarea-keys"><p class="sub">'+esc(cfg.keysLabel)+'</p>'
+      +'<div class="tarea-keyrow" id="tareaKeys">'+cfg.keysHTML(items[sel.row])+'</div></div>';
+    wire();
+    if(keepFocus){
+      var el=card().querySelector('.tarea-blank.sel');
+      if(el&&document.body.classList.contains("tv-mode")){
+        try{el.focus({preventScroll:true})}catch(e){try{el.focus()}catch(e2){}}
+      }
+    }
+  }
+  function setGiven(value){
+    var it=items[sel.row];
+    if(it.blanks)it.given[sel.blank]=value;
+    else it.given=value;
+    checked=null;
+  }
+  function wire(){
+    card().querySelectorAll(".tarea-blank").forEach(function(b){
+      b.onclick=function(){
+        sel={row:+b.getAttribute("data-r"),blank:+b.getAttribute("data-b")};
+        sfx("click");render(true);
+      };
+    });
+    card().querySelectorAll("[data-listen]").forEach(function(b){
+      b.onclick=function(){
+        var it=items[+b.getAttribute("data-listen")];
+        if(it.say)speak(it.say);
+      };
+    });
+    card().querySelectorAll("[data-key]").forEach(function(b){
+      b.onclick=function(){cfg.onKey(b.getAttribute("data-key"),api)};
+    });
+    $("tareaCheck").onclick=check;
+    $("tareaAgain").onclick=function(){
+      sfx("click");items=cfg.make();sel={row:0,blank:0};checked=null;rewarded=false;
+      render(false);speak(cfg.againSay);
+      window.scrollTo(0,0);
+    };
+    $("tareaMenuBtn").onclick=function(){sfx("click");tareaMenu()};
+  }
+  function check(){
+    var gradeItems=items.map(function(it){
+      if(it.blanks){
+        return {ans:it.blanks.map(function(x){return x.base}).join(""),
+                given:it.given.map(function(g){return g||"·"}).join("")};
+      }
+      return {ans:it.ans,given:it.given};
+    });
+    checked=tareaGrade(gradeItems);
+    render(false);
+    var res=$("tareaResult");
+    var name=kidName();
+    if(checked.all){
+      res.className="tarea-result show good";
+      res.textContent="🎉 ¡Tarea completa! 10 de 10 ⭐⭐⭐"+(name?" ¡Excelente, "+name+", lo hacés muy bien!":"");
+      sfx("win");confetti();
+      if(!rewarded){addStars(5);rewarded=true}
+      speak(praisePhrase()+" ¡Tarea completa! Diez de diez. "+cfg.doneSay);
+    }else{
+      res.className="tarea-result show soft";
+      res.textContent="💪 ¡Muy bien"+(name?", "+name:"")+"! Tenés "+checked.ok+" de 10 bien. "
+        +"Mirá las filas con 💡, corregí los espacios marcados y tocá otra vez «Revisar tarea». Sin apuro.";
+      sfx("good");
+      speak("¡Muy bien"+(name?", "+name:"")+"! Tenés "+numWord(checked.ok)+" de diez bien. "
+        +"Mirá las filas marcadas, corregí y revisá otra vez. Sin apuro, vos podés.");
+      /* llevar la selección al primer ejercicio para corregir */
+      for(var r=0;r<items.length;r++)if(!checked.results[r]){sel={row:r,blank:0};break}
+      render(false);
+      var res2=$("tareaResult");
+      res2.className=res.className;res2.textContent=res.textContent;
+      var rowEl=card().querySelector('[data-row="'+sel.row+'"]');
+      if(rowEl)try{rowEl.scrollIntoView({block:"center",behavior:"smooth"})}catch(e){}
+    }
+  }
+  var api={
+    get sel(){return sel},
+    item:function(){return items[sel.row]},
+    setGiven:setGiven,
+    advance:advance,
+    render:render,
+    nextBlank:function(){
+      var it=items[sel.row];
+      if(it.blanks&&sel.blank<it.blanks.length-1)sel.blank++;
+      else if(sel.row<items.length-1)sel={row:sel.row+1,blank:0};
+    }
+  };
+  render(false);
+  speak(cfg.introSay);
+}
+function tareaBlankBtn(r,b,label,state){
+  return '<button type="button" class="tarea-blank'+state+'" data-r="'+r+'" data-b="'+b+'" '
+    +'aria-label="Espacio para completar">'+esc(label||"_")+'</button>';
+}
+function tareaLengua(){
+  tareaSheet({
+    title:"📝 Tarea de Lengua",
+    sheetName:"Lengua",
+    instr:"Completá las vocales que faltan",
+    sub:"Tocá un espacio y después tocá la vocal: a, e, i, o, u. El dibujo y el parlante te ayudan.",
+    keysLabel:"Tocá la vocal que va en el espacio marcado 👇",
+    introSay:"Hoja de tarea de lengua. Son diez palabras. Completá todas las vocales que faltan. Tocá un espacio y después tocá la vocal. Cuando termines, tocá Revisar tarea.",
+    againSay:"Otra hoja de lengua, con palabras nuevas. Completá las vocales que faltan.",
+    doneSay:"Completaste todas las vocales.",
+    make:function(){
+      return bolsaTake("tarea-lengua",TAREA_WORDS,10).map(function(w){
+        var blanks=tareaVowelBlanks(w.w);
+        return {word:w,blanks:blanks,given:blanks.map(function(){return ""}),
+                say:w.s.replace(/-/g,", ")+". "+w.w};
+      });
+    },
+    rowHTML:function(it,r,sel,checked){
+      var blankAt={};
+      it.blanks.forEach(function(bl,b){blankAt[bl.i]=b});
+      var html='<span class="tarea-pic" aria-hidden="true">'+it.word.e+'</span><span class="tarea-word">';
+      it.word.w.split("").forEach(function(ch,i){
+        if(blankAt[i]!==undefined){
+          var b=blankAt[i],given=it.given[b];
+          var state="";
+          if(given)state+=" filled";
+          if(sel.row===r&&sel.blank===b)state+=" sel";
+          if(checked&&given!==it.blanks[b].base)state+=" wrong";
+          /* si puso la vocal correcta se muestra con su acento, como se escribe */
+          var label=given?(given===it.blanks[b].base?it.blanks[b].ch:given):"_";
+          html+=tareaBlankBtn(r,b,label,state);
+        }else{
+          html+='<span class="tarea-ch">'+esc(ch)+'</span>';
+        }
+      });
+      html+='</span><button type="button" class="tarea-listen" data-listen="'+r+'" aria-label="Escuchar la palabra">🔊</button>';
+      return html;
+    },
+    keysHTML:function(){
+      return "aeiou".split("").map(function(v,i){
+        return '<button type="button" class="tarea-key" data-key="'+v+'" style="background:'+COLORS[i%COLORS.length]+'">'+v+'</button>';
+      }).join("")
+      +'<button type="button" class="tarea-key erase" data-key="borrar" aria-label="Borrar">⌫</button>';
+    },
+    onKey:function(key,api){
+      if(key==="borrar"){api.setGiven("");sfx("click");api.render(true);return}
+      api.setGiven(key);sfx("pop");speak(key);
+      api.advance();api.render(true);
+    }
+  });
+}
+function tareaMates(){
+  var pics=["🍎","⭐","🎈","🍌","🐸","🌸","⚽","🦋","🍓","🚀"];
+  tareaSheet({
+    title:"📝 Tarea de Matemáticas",
+    sheetName:"Matemáticas",
+    instr:"Completá el número que falta",
+    sub:"Tocá un espacio y escribí el número con el teclado grande. Si es de dos cifras, tocá los dos números.",
+    keysLabel:"Tocá los números para escribir tu respuesta 👇",
+    introSay:"Hoja de tarea de matemáticas. Son diez cuentas: sumas, restas y el número que falta. Tocá un espacio y escribí el número. Cuando termines, tocá Revisar tarea.",
+    againSay:"Otra hoja de matemáticas, con cuentas nuevas.",
+    doneSay:"Resolviste todas las cuentas.",
+    make:function(){
+      return tareaMathSheet().map(function(ex,i){
+        return {ex:ex,ans:String(ex.ans),given:"",pic:pics[i%pics.length],
+                say:tareaMathSay(ex)};
+      });
+    },
+    rowHTML:function(it,r,sel,checked){
+      var parts=it.ex.eq.split("__");
+      var state="";
+      if(it.given)state+=" filled";
+      if(sel.row===r)state+=" sel";
+      if(checked&&it.given!==it.ans)state+=" wrong";
+      return '<span class="tarea-pic" aria-hidden="true">'+it.pic+'</span>'
+        +'<span class="tarea-word"><span class="tarea-eq">'+esc(parts[0])+'</span>'
+        +tareaBlankBtn(r,0,it.given||"_",state)
+        +'<span class="tarea-eq">'+esc(parts[1]||"")+'</span></span>'
+        +'<button type="button" class="tarea-listen" data-listen="'+r+'" aria-label="Escuchar la cuenta">🔊</button>';
+    },
+    keysHTML:function(){
+      var html="";
+      for(var d=0;d<=9;d++){
+        html+='<button type="button" class="tarea-key" data-key="'+d+'" style="background:'+COLORS[d%COLORS.length]+'">'+d+'</button>';
+      }
+      html+='<button type="button" class="tarea-key erase" data-key="borrar" aria-label="Borrar">⌫</button>'
+        +'<button type="button" class="tarea-key next" data-key="siguiente">Siguiente ➡️</button>';
+      return html;
+    },
+    onKey:function(key,api){
+      var it=api.item();
+      if(key==="borrar"){api.setGiven(String(it.given||"").slice(0,-1));sfx("click");api.render(true);return}
+      if(key==="siguiente"){sfx("click");api.nextBlank();api.render(true);return}
+      var cur=String(it.given||"");
+      if(cur.length>=2)cur="";
+      cur+=key;
+      api.setGiven(cur);sfx("pop");
+      if(cur.length>=2)api.advance();
+      api.render(true);
+    }
+  });
+}
+function tareaMathSay(ex){
+  if(ex.kind==="suma")return numWord(ex.a)+" más "+numWord(ex.b)+", ¿cuánto es?";
+  if(ex.kind==="resta")return numWord(ex.a)+" menos "+numWord(ex.b)+", ¿cuánto es?";
+  if(ex.kind==="falta-suma")return numWord(ex.a)+" más ¿cuánto? es "+numWord(ex.b)+". ¿Qué número falta?";
+  return numWord(ex.a)+" menos ¿cuánto? es "+numWord(ex.b)+". ¿Qué número falta?";
+}
+function tareaInicial(){
+  tareaSheet({
+    title:"📝 Tarea: letra inicial",
+    sheetName:"Letra inicial",
+    instr:"¿Con qué letra empieza?",
+    sub:"Mirá el dibujo, tocá el espacio y elegí la letra con la que empieza la palabra.",
+    keysLabel:"Elegí la letra inicial 👇",
+    introSay:"Hoja de tarea de letra inicial. Son diez palabras. Mirá el dibujo y elegí con qué letra empieza cada palabra. Cuando termines, tocá Revisar tarea.",
+    againSay:"Otra hoja de letra inicial, con palabras nuevas.",
+    doneSay:"Encontraste todas las letras iniciales.",
+    make:function(){
+      return bolsaTake("tarea-inicial",TAREA_INITIAL_WORDS,10).map(function(w){
+        return {word:w,ans:w.w.charAt(0),given:"",opts:tareaInitialOptions(w.w),
+                say:w.s.replace(/-/g,", ")+". "+w.w+". ¿Con qué letra empieza "+w.w+"?"};
+      });
+    },
+    rowHTML:function(it,r,sel,checked){
+      var state="";
+      if(it.given)state+=" filled";
+      if(sel.row===r)state+=" sel";
+      if(checked&&it.given!==it.ans)state+=" wrong";
+      return '<span class="tarea-pic" aria-hidden="true">'+it.word.e+'</span>'
+        +'<span class="tarea-word">'
+        +tareaBlankBtn(r,0,it.given||"_",state)
+        +'<span class="tarea-ch">'+esc(it.word.w.slice(1))+'</span></span>'
+        +'<button type="button" class="tarea-listen" data-listen="'+r+'" aria-label="Escuchar la palabra">🔊</button>';
+    },
+    keysHTML:function(it){
+      if(!it||!it.opts)return "";
+      return it.opts.map(function(c,i){
+        return '<button type="button" class="tarea-key" data-key="'+c+'" style="background:'+COLORS[i%COLORS.length]+'">'+c+'</button>';
+      }).join("");
+    },
+    onKey:function(key,api){
+      api.setGiven(key);sfx("pop");speak(key);
+      api.advance();api.render(true);
+    }
+  });
+}
+
 /* ============ MENÚ PRINCIPAL ============ */
 var MENU=[
+ {ic:"📝",t:"Tarea",s:"hoja de lengua y mates · 10 ejercicios",cls:"c-blue",title:"📝 Tarea",
+  run:function(){tareaMenu()}},
  {ic:"🎲",t:"Ludo de las letras",s:"dado, fichas y desafíos",cls:"c-violet",title:"🎲 Ludo de las letras",
   run:function(){var again=function(){gameLudo(false,function(){finishGame("¡Ganaste el Ludo!","Completaste los desafíos del tablero.","¡Ganaste el Ludo de las letras!",again)})};again()}},
  {ic:"🔤",t:"Abecedario",s:"todas las letras con voz",cls:"c-pink",title:"🔤 El abecedario",

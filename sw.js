@@ -1,4 +1,4 @@
-const CACHE = "aprende-jugando-con-abi-v16";
+const CACHE = "aprende-jugando-con-abi-v17";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./Icono%20192.png", "./Icono%20512.png"];
 
 self.addEventListener("install", (event) => {
