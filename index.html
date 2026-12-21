@@ -514,6 +514,115 @@ body.tv-mode .ing-detail .es{font-size:38px}
 body.tv-mode .ing-game{grid-template-columns:repeat(4,1fr);gap:22px}
 body.tv-mode .ing-opt{font-size:140px;min-height:250px;border-radius:36px}
 
+
+/* ===== El Impostor: juego de pistas tranquilo (aprende-impostor-2026-12-21) ===== */
+.imp-stage{background:linear-gradient(180deg,#eaf6ff,#fff6da);border:3px solid #d7e9ff;border-radius:26px;padding:16px 12px;margin:10px 0}
+.imp-room{font-size:clamp(54px,14vw,84px);text-align:center;line-height:1.15}
+.imp-friends{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+@media(min-width:640px){.imp-friends{grid-template-columns:repeat(6,1fr)}}
+.imp-friend{border:none;cursor:pointer;font-family:inherit;background:#fff;border-radius:22px;padding:12px 4px 10px;
+  box-shadow:0 6px 0 rgba(38,48,107,.16);color:var(--ink);text-align:center;min-height:128px}
+.imp-friend:active{transform:translateY(4px)}
+.imp-friend.tried{opacity:.4}
+.imp-friend.good{outline:6px solid #3ecf6e;background:#eafff0}
+.imp-blob{position:relative;display:block;width:64px;height:72px;margin:0 auto;border-radius:34px 34px 26px 26px;
+  box-shadow:inset 0 -10px 0 rgba(0,0,0,.14),0 5px 0 rgba(38,48,107,.18)}
+.imp-eye{position:absolute;top:26px;width:13px;height:16px;border-radius:50%;background:#fff}
+.imp-eye:after{content:"";position:absolute;left:4px;top:5px;width:6px;height:7px;border-radius:50%;background:#26306b}
+.imp-eye.l{left:16px}.imp-eye.r{right:16px}
+.imp-mouth{position:absolute;left:50%;top:46px;width:22px;height:12px;transform:translateX(-50%);
+  border-bottom:4px solid #26306b;border-radius:0 0 22px 22px}
+.imp-cheek{position:absolute;top:42px;width:11px;height:8px;border-radius:50%;background:rgba(255,255,255,.55)}
+.imp-cheek.l{left:7px}.imp-cheek.r{right:7px}
+.imp-name{display:block;font-size:19px;font-weight:900;margin-top:7px;line-height:1.1}
+.imp-color{display:block;font-size:14px;font-weight:800;color:#5a67a8}
+.imp-badge{display:block;font-size:24px;line-height:1.2;min-height:29px}
+.imp-clues{background:#fff;border:3px dashed #ffb400;border-radius:22px;padding:12px 16px;margin:12px auto;max-width:760px}
+.imp-clue{font-size:21px;font-weight:900;text-align:center;margin:7px 0;line-height:1.3}
+.imp-opts{display:grid;grid-template-columns:1fr;gap:12px;margin:14px auto;max-width:760px}
+@media(min-width:640px){.imp-opts{grid-template-columns:1fr 1fr 1fr}}
+.imp-opt{border:none;cursor:pointer;font-family:inherit;background:#fff;color:var(--ink);border-radius:24px;
+  padding:18px 12px;font-size:23px;font-weight:900;min-height:104px;box-shadow:0 7px 0 rgba(38,48,107,.18);line-height:1.25}
+.imp-opt:active{transform:translateY(4px)}
+.imp-opt .e{display:block;font-size:52px;line-height:1.15}
+.imp-opt.bad{opacity:.45}
+.imp-msg{text-align:center;font-size:22px;font-weight:900;border-radius:20px;padding:14px 16px;margin:12px auto;max-width:760px;display:none}
+.imp-msg.show{display:block}
+.imp-msg.soft{background:#fff3c4;color:#8a5a00}
+.imp-msg.good{background:#d9f9e3;color:#177245}
+.imp-progress{text-align:center;font-size:26px;letter-spacing:5px;margin:4px 0}
+body.tv-mode .imp-friend{min-height:190px}
+body.tv-mode .imp-blob{width:96px;height:108px}
+body.tv-mode .imp-name{font-size:28px}
+body.tv-mode .imp-clue{font-size:30px}
+body.tv-mode .imp-opt{font-size:32px;min-height:150px}
+body.tv-mode .imp-opt .e{font-size:76px}
+body.tv-mode .imp-msg{font-size:30px}
+
+
+/* ===== El Impostor: diseño moderno, redondeado y fluido (aprende-impostor-moderno-2026-12-21) ===== */
+.imp-stage{position:relative;overflow:hidden;border:none;border-radius:32px;padding:40px 14px 18px;
+  background:
+    radial-gradient(circle at 12% 18%,rgba(255,255,255,.95) 0 26px,transparent 27px),
+    radial-gradient(circle at 88% 12%,rgba(255,255,255,.85) 0 20px,transparent 21px),
+    radial-gradient(circle at 78% 30%,rgba(255,255,255,.6) 0 13px,transparent 14px),
+    linear-gradient(180deg,#bfe9ff 0%,#e3f6ff 46%,#fff3cf 78%,#ffe3a8 100%);
+  box-shadow:inset 0 -14px 0 rgba(255,180,0,.28),inset 0 2px 0 rgba(255,255,255,.9),0 14px 28px rgba(38,48,107,.16);
+  animation:impFadeUp .45s ease both}
+.imp-stage:before{content:"✨ ⭐ ✨";position:absolute;top:8px;left:0;right:0;text-align:center;
+  font-size:19px;letter-spacing:14px;opacity:.85;animation:impTwinkle 1.8s ease-in-out infinite;pointer-events:none}
+.imp-room{filter:drop-shadow(0 10px 8px rgba(38,48,107,.22));animation:impBob 2.4s ease-in-out infinite}
+.imp-friend{border-radius:28px;background:linear-gradient(180deg,#ffffff,#f2f7ff);
+  box-shadow:0 8px 0 rgba(38,48,107,.14),0 16px 24px rgba(38,48,107,.13);
+  transition:transform .16s ease,box-shadow .16s ease,opacity .2s ease;
+  animation:impPop .5s cubic-bezier(.2,1.6,.4,1) both}
+.imp-friends .imp-friend:nth-child(2){animation-delay:.06s}
+.imp-friends .imp-friend:nth-child(3){animation-delay:.12s}
+.imp-friends .imp-friend:nth-child(4){animation-delay:.18s}
+.imp-friends .imp-friend:nth-child(5){animation-delay:.24s}
+.imp-friends .imp-friend:nth-child(6){animation-delay:.3s}
+.imp-friend:hover{transform:translateY(-4px) scale(1.03)}
+.imp-friend:active{transform:translateY(3px) scale(.97);box-shadow:0 3px 0 rgba(38,48,107,.14)}
+.imp-friend.good{animation:impWinBounce .7s cubic-bezier(.2,1.8,.4,1) both}
+.imp-blob{border-radius:50% 50% 46% 46%/58% 58% 42% 42%;
+  box-shadow:inset -8px -12px 0 rgba(0,0,0,.12),inset 6px 10px 0 rgba(255,255,255,.35),0 10px 16px rgba(38,48,107,.25);
+  animation:impFloat 2.6s ease-in-out infinite}
+.imp-friends .imp-friend:nth-child(2) .imp-blob{animation-delay:.35s}
+.imp-friends .imp-friend:nth-child(3) .imp-blob{animation-delay:.7s}
+.imp-friends .imp-friend:nth-child(4) .imp-blob{animation-delay:1.05s}
+.imp-friends .imp-friend:nth-child(5) .imp-blob{animation-delay:1.4s}
+.imp-friends .imp-friend:nth-child(6) .imp-blob{animation-delay:1.75s}
+.imp-blob:before{content:"";position:absolute;top:7px;left:11px;width:20px;height:13px;border-radius:50%;
+  background:rgba(255,255,255,.75);transform:rotate(-18deg)}
+.imp-eye{box-shadow:inset 0 -2px 0 rgba(38,48,107,.15)}
+.imp-clues{border:none;border-radius:26px;background:linear-gradient(180deg,#fffdf4,#fff3cf);
+  box-shadow:0 8px 0 rgba(255,180,0,.35),0 16px 24px rgba(38,48,107,.12);animation:impFadeUp .45s ease both}
+.imp-opt{border-radius:28px;background:linear-gradient(180deg,#ffffff,#eef6ff);
+  box-shadow:0 8px 0 rgba(38,48,107,.16),0 16px 24px rgba(38,48,107,.12);
+  transition:transform .16s ease,box-shadow .16s ease,opacity .2s ease;
+  animation:impPop .45s cubic-bezier(.2,1.6,.4,1) both}
+.imp-opts .imp-opt:nth-child(2){animation-delay:.07s}
+.imp-opts .imp-opt:nth-child(3){animation-delay:.14s}
+.imp-opts .imp-opt:nth-child(4){animation-delay:.21s}
+.imp-opt:hover{transform:translateY(-4px) scale(1.03)}
+.imp-opt:active{transform:translateY(3px) scale(.97);box-shadow:0 3px 0 rgba(38,48,107,.16)}
+.imp-opt .e{filter:drop-shadow(0 6px 5px rgba(38,48,107,.2))}
+.imp-opt.good{background:linear-gradient(180deg,#eafff0,#c9f7d4);animation:impWinBounce .6s cubic-bezier(.2,1.8,.4,1) both}
+.imp-msg{border-radius:24px;box-shadow:0 8px 18px rgba(38,48,107,.12)}
+.imp-msg.show{animation:impFadeUp .35s ease both}
+.imp-progress{animation:impTwinkle 1.6s ease-in-out infinite}
+.imp-win .big{display:inline-block;animation:impWinBounce .8s cubic-bezier(.2,1.8,.4,1) both}
+.imp-win .stars3{animation:impTwinkle 1.2s ease-in-out infinite}
+@keyframes impFloat{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-8px) rotate(1.5deg)}}
+@keyframes impBob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-9px) scale(1.04)}}
+@keyframes impPop{0%{transform:scale(.6) translateY(16px);opacity:0}100%{transform:scale(1) translateY(0);opacity:1}}
+@keyframes impFadeUp{0%{transform:translateY(14px);opacity:0}100%{transform:translateY(0);opacity:1}}
+@keyframes impTwinkle{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.07)}}
+@keyframes impWinBounce{0%{transform:scale(.7)}55%{transform:scale(1.14) rotate(-2deg)}100%{transform:scale(1) rotate(0)}}
+@media(prefers-reduced-motion:reduce){
+  .imp-blob,.imp-room,.imp-friend,.imp-opt,.imp-stage,.imp-clues,.imp-progress{animation:none!important}
+}
+
 /* ===== Modo Smart TV (aprende-tv-2026-12-17) ===== */
 #tvBtn{width:auto;padding:0 16px;font-size:19px;font-weight:900;color:var(--ink);font-family:inherit}
 body.tv-mode{font-size:22px}
@@ -1649,7 +1758,7 @@ function wireRepeat(sayText,onDone){
 function celebrate(title,msg,sayText,nextLabel,onNext){
   sfx("win");confetti();addStars(3);
   if(kidName()&&msg.indexOf(kidName())<0)msg=msg+" ¡Excelente, "+kidName()+", lo hacés muy bien!";
-  card().innerHTML='<div class="cele"><span class="big">🏆</span>'
+  card().innerHTML='<div class="cele imp-win"><span class="big">🏆</span>'
     +'<div class="stars3">⭐⭐⭐</div><h2>'+esc(title)+'</h2>'
     +'<p class="instr">'+esc(msg)+'</p>'
     +repeatBox(sayText)
@@ -6018,12 +6127,321 @@ function inglesGame(round){
   });
 }
 
+
+/* ============ EL IMPOSTOR: juego de pistas (aprende-impostor-2026-12-21) ============
+   Personajes originales de colores. Sin violencia ni sustos: el impostor
+   hace travesuras suaves y equivocarse solo da una pista más. */
+var IMP_FRIENDS=[
+ {id:"rubi",name:"Rubí",color:"rojo",bg:"#ff5d5d",bg2:"#ffb3b3",room:"la cocina",roomIc:"🍳"},
+ {id:"celeste",name:"Celeste",color:"azul",bg:"#35b6ff",bg2:"#aee6ff",room:"el jardín",roomIc:"🌻"},
+ {id:"lima",name:"Lima",color:"verde",bg:"#3ecf6e",bg2:"#b8f4c9",room:"la sala de juegos",roomIc:"🧸"},
+ {id:"rosita",name:"Rosita",color:"rosa",bg:"#ff8fb3",bg2:"#ffd3e2",room:"la biblioteca",roomIc:"📚"},
+ {id:"sol",name:"Sol",color:"amarillo",bg:"#ffb400",bg2:"#ffe29a",room:"el patio",roomIc:"☀️"},
+ {id:"lila",name:"Lila",color:"violeta",bg:"#8b6cff",bg2:"#d3c6ff",room:"la sala de música",roomIc:"🎵"}
+];
+function impBlob(f){
+  return '<span class="imp-blob" style="background:linear-gradient(160deg,'+(f.bg2||f.bg)+' 0%,'+f.bg+' 62%)" aria-hidden="true">'
+    +'<span class="imp-eye l"></span><span class="imp-eye r"></span>'
+    +'<span class="imp-cheek l"></span><span class="imp-cheek r"></span>'
+    +'<span class="imp-mouth"></span></span>';
+}
+function impFriendBtn(f,badge,extra){
+  return '<button type="button" class="imp-friend'+(extra||"")+'" data-imp="'+f.id+'" aria-label="'+esc(f.name)+', de color '+esc(f.color)+'">'
+    +impBlob(f)+'<span class="imp-name">'+esc(f.name)+'</span>'
+    +'<span class="imp-color">color '+esc(f.color)+'</span>'
+    +'<span class="imp-badge">'+(badge||"")+'</span></button>';
+}
+function impFriendsRow(badges){
+  return '<div class="imp-friends">'+IMP_FRIENDS.map(function(f){
+    return impFriendBtn(f,badges?badges[f.id]:"");
+  }).join("")+'</div>';
+}
+function impDots(done,total){
+  var out="";
+  for(var i=0;i<total;i++)out+=(i<done?"⭐":"☆");
+  return '<div class="imp-progress" aria-hidden="true">'+out+'</div>';
+}
+function impostorMenu(){
+  $("gameTitle").textContent="🕵️ El Impostor";
+  var name=kidName();
+  card().innerHTML='<p class="instr">🕵️ ¡A descubrir al travieso!</p>'
+    +'<p class="sub">En la casita de colores alguien hace travesuras suaves. '
+    +'Hacé tareítas, mirá las pistas y descubrí quién es.</p>'
+    +impFriendsRow(null)
+    +'<div class="menu" style="margin-top:6px">'
+    +'<button class="tile c-blue" data-mode="crew"><span class="ic">🔎</span><span class="t">Soy detective</span><span class="s">hago tareítas y busco pistas</span></button>'
+    +'<button class="tile c-violet" data-mode="imp"><span class="ic">😜</span><span class="t">Soy la impostora</span><span class="s">travesuras suaves sin que me vean</span></button>'
+    +'</div>';
+  speak("El Impostor. En la casita de colores alguien hace travesuras suaves. "
+    +(name?name+", ":"")+"elegí: soy detective, para hacer tareítas y buscar pistas; "
+    +"o soy la impostora, para hacer travesuras sin que te vean.");
+  card().querySelectorAll("[data-mode]").forEach(function(b){
+    b.onclick=function(){
+      sfx("click");
+      if(b.getAttribute("data-mode")==="crew")impostorCrewStart();
+      else impostorImpStart();
+    };
+  });
+}
+/* ---- Modo detective ---- */
+function impostorCrewStart(){
+  var st={impostor:pick(IMP_FRIENDS),round:0,tasks:shuffle(["estrellas","contar","patron"]),clues:[],tried:{}};
+  impostorCrewTask(st);
+}
+function impostorCrewTask(st){
+  $("gameTitle").textContent="🔎 Soy detective";
+  var kind=st.tasks[st.round],name=kidName();
+  var head=impDots(st.round,3)
+    +'<p class="instr">Tareíta '+(st.round+1)+' de 3</p>';
+  if(kind==="estrellas"){
+    var need=3,got=0;
+    var items=shuffle(["⭐","🌙","⭐","☁️","⭐","🌈","☁️","🌙"]);
+    card().innerHTML=head
+      +'<div class="imp-stage"><div class="imp-room">🏠✨</div>'
+      +'<p class="instr">Tocá las 3 estrellas ⭐ para encender la casita</p>'
+      +'<div class="imp-opts" style="grid-template-columns:repeat(4,1fr)">'
+      +items.map(function(e,i){return '<button type="button" class="imp-opt" data-i="'+i+'" data-e="'+e+'" style="min-height:84px"><span class="e">'+e+'</span></button>'}).join("")
+      +'</div><div class="imp-msg" id="impMsg"></div></div>';
+    speak("Tareíta "+(st.round+1)+". Tocá las tres estrellas para encender la casita.");
+    card().querySelectorAll(".imp-opt").forEach(function(b){
+      b.onclick=function(){
+        if(b.disabled)return;
+        if(b.getAttribute("data-e")==="⭐"){
+          b.disabled=true;b.classList.add("good");b.style.outline="6px solid #3ecf6e";got++;sfx("pop");
+          if(got>=need)impostorCrewClue(st);
+          else speak("¡Bien! Van "+got+" estrellas. Faltan "+(need-got)+".");
+        }else{
+          b.classList.add("bad");sfx("bad");
+          var m=$("impMsg");m.className="imp-msg show soft";
+          m.textContent="Ese no es una estrella 💡 Buscá la ⭐";
+          speak("Ese no es una estrella. Buscá la estrella.");
+        }
+      };
+    });
+  }else if(kind==="contar"){
+    var n=3+rnd(4); /* 3 a 6 */
+    var opts=shuffle([n,n+1,Math.max(1,n-1)]);
+    card().innerHTML=head
+      +'<div class="imp-stage"><p class="instr">🍎 ¿Cuántas manzanas hay para la merienda?</p>'
+      +'<div class="imp-room" style="letter-spacing:6px">'+Array(n+1).join("🍎")+'</div>'
+      +'<div class="imp-opts">'
+      +opts.map(function(o){return '<button type="button" class="imp-opt" data-v="'+o+'" data-ok="'+(o===n?1:0)+'"><span class="e">'+o+'</span></button>'}).join("")
+      +'</div><div class="imp-msg" id="impMsg"></div></div>';
+    speak("Tareíta "+(st.round+1)+". Contá las manzanas. ¿Cuántas hay?");
+    impostorWireOpts(function(){impostorCrewClue(st)},
+      "Contalas despacito, tocando cada manzana con el dedo.");
+  }else{
+    var pats=[["🔴","🔵"],["🟢","🟡"],["🟣","🟠"]];
+    var pat=pick(pats);
+    var seq=[pat[0],pat[1],pat[0],pat[1],pat[0]];
+    var opts2=shuffle([pat[1],pat[0],"⭐"]);
+    card().innerHTML=head
+      +'<div class="imp-stage"><p class="instr">🎨 Completá el dibujo de colores</p>'
+      +'<div class="imp-room" style="letter-spacing:8px">'+seq.join("")+'<span style="color:#c98a00">?</span></div>'
+      +'<div class="imp-opts">'
+      +opts2.map(function(o){return '<button type="button" class="imp-opt" data-v="'+o+'" data-ok="'+(o===pat[1]?1:0)+'"><span class="e">'+o+'</span></button>'}).join("")
+      +'</div><div class="imp-msg" id="impMsg"></div></div>';
+    speak("Tareíta "+(st.round+1)+". Mirá el dibujo de colores. ¿Cuál sigue?");
+    impostorWireOpts(function(){impostorCrewClue(st)},
+      "Mirá el orden: uno y otro, uno y otro. ¿Cuál sigue?");
+  }
+}
+function impostorWireOpts(onOk,hint){
+  card().querySelectorAll(".imp-opt").forEach(function(b){
+    b.onclick=function(){
+      if(b.disabled)return;
+      if(b.getAttribute("data-ok")==="1"){
+        b.classList.add("good");b.style.outline="6px solid #3ecf6e";sfx("good");addStars(1);
+        setTimeout(onOk,650);
+      }else{
+        b.classList.add("bad");b.disabled=true;sfx("bad");
+        var m=$("impMsg");
+        if(m){m.className="imp-msg show soft";m.textContent="Casi 💡 "+hint}
+        speak("Casi. "+hint);
+      }
+    };
+  });
+}
+function impostorCrewClue(st){
+  var f=st.impostor,clue,badges=null;
+  if(st.round===0){
+    clue="👣 ¡Pista! Hay huellitas de color "+f.color+" en el piso.";
+  }else if(st.round===1){
+    clue="🚪 ¡Pista! Alguien estuvo en "+f.room+" "+f.roomIc+" y no hizo su tareíta.";
+    badges={};IMP_FRIENDS.forEach(function(x){badges[x.id]=x.roomIc});
+  }else{
+    clue="✅ ¡Pista! Todos hicieron su tareíta… menos uno. Mirá quién tiene 💤";
+    badges={};IMP_FRIENDS.forEach(function(x){badges[x.id]=(x.id===f.id?"💤":"✅")});
+  }
+  st.clues.push(clue);
+  var last=st.round>=2;
+  card().innerHTML=impDots(st.round+1,3)
+    +'<p class="instr">🎉 ¡Tareíta lista!</p>'
+    +'<div class="imp-clues">'+st.clues.map(function(c){return '<p class="imp-clue">'+esc(c)+'</p>'}).join("")+'</div>'
+    +(badges?impFriendsRow(badges):"")
+    +'<div class="row"><button class="btn green" id="impNext" style="font-size:23px;padding:16px 30px">'
+    +(last?"🕵️ ¿Quién es el impostor?":"▶ Otra tareíta")+'</button></div>';
+  speak("¡Tareíta lista! "+clue+(last?" Ahora a descubrir quién es el impostor.":""));
+  $("impNext").onclick=function(){
+    sfx("click");
+    if(last)impostorAccuse(st);
+    else{st.round++;impostorCrewTask(st)}
+  };
+}
+function impostorAccuse(st){
+  $("gameTitle").textContent="🕵️ ¿Quién es el impostor?";
+  card().innerHTML='<p class="instr">🕵️ ¿Quién hizo las travesuras?</p>'
+    +'<div class="imp-clues">'+st.clues.map(function(c){return '<p class="imp-clue">'+esc(c)+'</p>'}).join("")+'</div>'
+    +'<div class="imp-friends">'+IMP_FRIENDS.map(function(f){
+        return impFriendBtn(f,"",st.tried[f.id]?" tried":"");
+      }).join("")+'</div>'
+    +'<div class="imp-msg" id="impMsg"></div>';
+  speak("¿Quién hizo las travesuras? Mirá las pistas y tocá a tu sospechoso.");
+  card().querySelectorAll("[data-imp]").forEach(function(b){
+    b.onclick=function(){
+      var id=b.getAttribute("data-imp");
+      if(st.tried[id])return;
+      if(id===st.impostor.id){
+        b.classList.add("good");sfx("win");confetti();addStars(3);
+        setTimeout(function(){impostorCrewWin(st)},700);
+      }else{
+        st.tried[id]=true;b.classList.add("tried");sfx("bad");
+        var who=IMP_FRIENDS.filter(function(x){return x.id===id})[0];
+        var m=$("impMsg");m.className="imp-msg show soft";
+        m.textContent="No es "+who.name+" 💡 Acordate: las huellitas son de color "+st.impostor.color+". ¡Probá otra vez!";
+        speak("No es "+who.name+". Acordate: las huellitas son de color "+st.impostor.color+". Probá otra vez, sin apuro.");
+      }
+    };
+  });
+}
+function impostorCrewWin(st){
+  var f=st.impostor,name=kidName();
+  card().innerHTML='<div class="cele imp-win"><span class="big">🏆</span>'
+    +'<div class="stars3">⭐⭐⭐</div>'
+    +'<h2>¡Lo descubriste!</h2>'
+    +'<div style="max-width:220px;margin:0 auto">'+impFriendBtn(f,"😜")+'</div>'
+    +'<p class="instr">Era '+esc(f.name)+', de color '+esc(f.color)+'. '
+    +'Escondió una estrella y se rió mucho. ¡Ya la devolvió! ⭐</p>'
+    +(name?'<p class="instr">¡Excelente detective, '+esc(name)+'!</p>':"")
+    +'<div class="row" style="margin-top:10px">'
+    +'<button class="btn pink" id="impAgain" style="font-size:23px;padding:16px 30px">▶ Jugar otra vez</button>'
+    +'<button class="btn violet" id="impSwap">😜 Soy la impostora</button>'
+    +'<button class="btn grey" id="impMenuBtn">🕵️ El Impostor</button></div></div>';
+  speak("¡Lo descubriste! Era "+f.name+", de color "+f.color+". Escondió una estrella y ya la devolvió. "
+    +(name?"¡Excelente detective, "+name+"!":"¡Excelente detective!"));
+  $("impAgain").onclick=function(){sfx("click");impostorCrewStart()};
+  $("impSwap").onclick=function(){sfx("click");impostorImpStart()};
+  $("impMenuBtn").onclick=function(){sfx("click");impostorMenu()};
+}
+/* ---- Modo impostora traviesa ---- */
+var IMP_TRICKS=[
+ {ic:"⭐",q:"Escondé la estrella brillante. ¿Dónde la ponés para que no te vean?",
+  opts:[["🧺","Debajo de la canasta, despacito",1],["📣","En el medio de la sala, gritando",0],["🪟","En la ventana, a la vista de todos",0]],
+  ok:"¡Bien escondida! Nadie te vio. 🤫"},
+ {ic:"💡",q:"Apagá una lucecita de la casita. ¿Cómo lo hacés?",
+  opts:[["👟","Corriendo y haciendo ruido",0],["🤫","Despacito, en puntitas de pie",1],["🎺","Tocando la trompeta",0]],
+  ok:"¡En puntitas! La lucecita se apagó y nadie se dio cuenta. 🤫"},
+ {ic:"🪧",q:"Cambiá los carteles de las salas. ¿Cuándo lo hacés?",
+  opts:[["😴","Cuando todos duermen la siesta",1],["👀","Justo enfrente de tus amigos",0],["🍽️","En la mesa, mientras comen",0]],
+  ok:"¡Carteles cambiados! Todos van a reírse cuando los vean. 😄"}
+];
+function impostorImpStart(){
+  var st={round:0,tricks:shuffle(IMP_TRICKS)};
+  impostorImpRound(st);
+}
+function impostorImpRound(st){
+  $("gameTitle").textContent="😜 Soy la impostora";
+  var t=st.tricks[st.round],name=kidName();
+  card().innerHTML=impDots(st.round,3)
+    +'<p class="instr">Travesura '+(st.round+1)+' de 3</p>'
+    +'<div class="imp-stage"><div class="imp-room">'+t.ic+'</div>'
+    +'<p class="instr">'+esc(t.q)+'</p>'
+    +'<div class="imp-opts">'
+    +shuffle(t.opts).map(function(o){
+        return '<button type="button" class="imp-opt" data-ok="'+o[2]+'"><span class="e">'+o[0]+'</span>'+esc(o[1])+'</button>';
+      }).join("")
+    +'</div><div class="imp-msg" id="impMsg"></div></div>';
+  speak("Travesura "+(st.round+1)+". "+t.q);
+  card().querySelectorAll(".imp-opt").forEach(function(b){
+    b.onclick=function(){
+      if(b.disabled)return;
+      if(b.getAttribute("data-ok")==="1"){
+        b.classList.add("good");b.style.outline="6px solid #3ecf6e";sfx("good");addStars(1);
+        var m=$("impMsg");m.className="imp-msg show good";m.textContent=t.ok;
+        speak(t.ok);
+        setTimeout(function(){
+          if(st.round>=2)impostorImpAsk(st);
+          else{st.round++;impostorImpRound(st)}
+        },1400);
+      }else{
+        b.classList.add("bad");b.disabled=true;sfx("bad");
+        var m2=$("impMsg");m2.className="imp-msg show soft";
+        m2.textContent="¡Uy, casi te ven! 🙈 Probá de otra manera, despacito.";
+        speak("¡Uy, casi te ven! Probá de otra manera, despacito.");
+      }
+    };
+  });
+}
+function impostorImpAsk(st){
+  var name=kidName();
+  var opts=shuffle([
+    ["🧺","¡Yo estaba ordenando la casita!",1],
+    ["😂","¡Fui yo! ¡Era una broma!",0],
+    ["⭐","¡Miren, acá está la estrella!",0]
+  ]);
+  card().innerHTML=impDots(3,3)
+    +'<p class="instr">😲 Tus amigos preguntan:</p>'
+    +'<div class="imp-stage"><div class="imp-room">🤔⭐</div>'
+    +'<p class="instr">“¿Quién escondió la estrella?”<br>¿Qué respondés para que no te descubran?</p>'
+    +'<div class="imp-opts">'
+    +opts.map(function(o){
+        return '<button type="button" class="imp-opt" data-ok="'+o[2]+'"><span class="e">'+o[0]+'</span>'+esc(o[1])+'</button>';
+      }).join("")
+    +'</div><div class="imp-msg" id="impMsg"></div></div>';
+  speak("Tus amigos preguntan: ¿quién escondió la estrella? ¿Qué respondés para que no te descubran?");
+  card().querySelectorAll(".imp-opt").forEach(function(b){
+    b.onclick=function(){
+      if(b.disabled)return;
+      if(b.getAttribute("data-ok")==="1"){
+        b.classList.add("good");b.style.outline="6px solid #3ecf6e";sfx("win");confetti();addStars(3);
+        setTimeout(function(){impostorImpWin(st)},800);
+      }else{
+        b.classList.add("bad");b.disabled=true;sfx("bad");
+        var m=$("impMsg");m.className="imp-msg show soft";
+        m.textContent="¡Casi te descubren! 🙈 Pensá una respuesta tranquila.";
+        speak("¡Casi te descubren! Pensá una respuesta tranquila.");
+      }
+    };
+  });
+}
+function impostorImpWin(st){
+  var name=kidName();
+  card().innerHTML='<div class="cele imp-win"><span class="big">😜</span>'
+    +'<div class="stars3">⭐⭐⭐</div>'
+    +'<h2>¡Nadie te descubrió!</h2>'
+    +impFriendsRow(null)
+    +'<p class="instr">Hiciste tus travesuras suaves y después devolviste la estrella. '
+    +'Todos se rieron mucho. 😄</p>'
+    +(name?'<p class="instr">¡Qué impostora traviesa, '+esc(name)+'!</p>':"")
+    +'<div class="row" style="margin-top:10px">'
+    +'<button class="btn pink" id="impAgain" style="font-size:23px;padding:16px 30px">▶ Jugar otra vez</button>'
+    +'<button class="btn blue" id="impSwap">🔎 Soy detective</button>'
+    +'<button class="btn grey" id="impMenuBtn">🕵️ El Impostor</button></div></div>';
+  speak("¡Nadie te descubrió! Hiciste tus travesuras suaves y después devolviste la estrella. "
+    +(name?"¡Qué impostora traviesa, "+name+"!":""));
+  $("impAgain").onclick=function(){sfx("click");impostorImpStart()};
+  $("impSwap").onclick=function(){sfx("click");impostorCrewStart()};
+  $("impMenuBtn").onclick=function(){sfx("click");impostorMenu()};
+}
+
 /* ============ MENÚ PRINCIPAL ============ */
 var MENU=[
  {ic:"📝",t:"Tarea",s:"hoja de lengua y mates · 10 ejercicios",cls:"c-blue",title:"📝 Tarea",
   run:function(){tareaMenu()}},
  {ic:"🇬🇧",t:"Inglés",s:"números, colores y palabras con voz",cls:"c-red",title:"🇬🇧 Inglés",
   run:function(){inglesMenu()}},
+ {ic:"🕵️",t:"El Impostor",s:"descubrí al travieso con pistas",cls:"c-violet",title:"🕵️ El Impostor",
+  run:function(){impostorMenu()}},
  {ic:"🎲",t:"Ludo de las letras",s:"dado, fichas y desafíos",cls:"c-violet",title:"🎲 Ludo de las letras",
   run:function(){var again=function(){gameLudo(false,function(){finishGame("¡Ganaste el Ludo!","Completaste los desafíos del tablero.","¡Ganaste el Ludo de las letras!",again)})};again()}},
  {ic:"🔤",t:"Abecedario",s:"todas las letras con voz",cls:"c-pink",title:"🔤 El abecedario",
